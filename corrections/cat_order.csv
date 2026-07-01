@@ -1,0 +1,24 @@
+Patient identifiers,1
+Demography,2
+Habits,3
+Family history,4
+Comorbidities,5
+IHC Details,6
+Molecular Details,7
+Details of Progression,8
+Node involvement details,9
+Treatment Summary,10
+Clinical Course,11
+Chemotherapy Details,12
+Hormone Therapy Details,13
+CT/MR/PET CHEST DATA,14
+Other Therapy Details,15
+Pathology Biopsy Details,16
+Pathology Resection Details,17
+Pathology identifiers,18
+Slide Details,19
+Primary tumor presentation,20
+Radiology minimum data,21
+Radiotherapy Details,22
+Surgery Details,23
+Targetted Therapy Details,24

@@ -1,0 +1,7 @@
+/* styling for the upload Form (Step 3 of submit data) */
+#upload-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 70px;
+    width:75%;
+}

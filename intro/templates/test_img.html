@@ -1,0 +1,75 @@
+{% extends 'base_website.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-title">
+        
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="block">
+         
+          <ul class="list-inline">
+            <li class="list-inline-item">
+              <a href="#">Home</a>
+            </li>
+             <li class="list-inline-item">/</li>
+            <li class="list-inline-item">
+                Help
+            </li>
+          </ul>
+           <h1>Help</h1>
+        </div>
+      </div>
+    </div>
+ 
+</section>
+<section id="main">
+  <div class="container">
+    <br>
+
+  <center>
+    <!--h6 align='center'>(<a href="{{ MEDIA_URL }}example_files/IBIA_SOP_final.pdf" style='color: blue;' download>Download SOP for Images Data Submission to IBIA</a>)</h6-->
+    <br>
+<div id="viewer" style="width: 800px; height: 600px;"></div>
+  <!--img src="/static/images/IBIA_overall_workflow2.png" alt="" class="img-fluid w-100" style="max-width: 80%;"-->
+    <br>
+    <br>
+  <h4>Data submission workflow to be used by the submitters to submit data on IBIA portal.</h4>
+  <!--p style="font-size: 18px;text-align: justify; color: black;">As depicted in the figure above, the data submission on IBIA is a simple ten step process. The submitter has to Register on IBIA (if not already registered) which is followed by Login. After successful Login, the submitter need to submit/upload Project, Study, Samples and Experiments information on IBIA. Thereafter, actual image files are uploaded by submitter, through the IBIA "Upload Images" module, using the FTP credentials. As soon as all the images are uploaded successfully on IBIA, "Uploaded Images Status" option is used to verify the upload size (in terms of server disk space utilized). The submitter has to press "Start Validation" button to start and ensure the integrity and accuracy of upload. After successful validation of all the uploaded images, submitter should ensure about the upload of all required data through "Overall Upload Status" option provided on IBIA website. If all the required information is filled completely on "Project", "Study", "Sample", "Experiment" and "Upload Images"/"File Upload" sections, the submitter will finally confirm the submission on IBIA through "Complete Submission". An automatically generated email will be send to inform all the Authors/Collaborators and IBIA review committee, about the submission of the a new Study (only after the successful submission). Finally, submitted study passes through various quality, suitability, and integrity checks of IBIA to match the archive standards. Thus, the decision on a finally submitted study (approval/rejection) is made within seven working days by the IBIA review committee. After the decision, an approved study will be available in the IBIA's "Study Browse" list and an email will be sent immediately to the submitters about the review decision (approval/rejection) for the study. The studies with "Open Access" licence type will be available for the public use (after the "Study Release Date"). If the submitted study is Rejected, this will be unavailable to IBIA users. </p-->
+  </center>
+
+  <!--img src="/static/images/IBIA_overall_workflow.png" alt="" class="img-fluid w-100" style="max-width: 100%;">
+  <h4>Overall workflow depicting the data submission and download process by users through IBIA portal.</h4>
+<p style="font-size: 18px;text-align: justify; color: black;">As depicted in the figure above, the data submitter / user may have data from one or more sources (such as patients, animals, agriculture, etc.). Registration on IBIA is a mandatory process (to submit any biological images data) which is followed by "Project" and "Study" data submission. A data submission request is sent (through an automatically generated email) to IBDC's submission review committee. A submission request is either "Approved" or "Rejected" by the review committee, based on the utility of the data for scientific community. After getting approval from the committee, the user has to submit "Samples", "Experiments" and "Upload Images" data on the Indian Biological Images Archive (IBIA) portal. The images data can be uploaded on the IBIA after login through a FTP client such as FileZilla. Data submission will be followed by quality chekcs (QCs) and validation by the submitter and IBDC staff. Thus, after passing the QCs and validation steps the data will be completely uploaded on the IBIA server. The download access for any uploaded data (if having controlled access) can be retrieved by IBIA user(s) after sending the data access request to IBIA review committee and geting approval (in a time bound manner) for the same. </p-->
+    
+    <br>
+    <br>
+    <br>
+    <br>
+ 
+  </div>
+</section>
+<br>
+
+<script src="{% static 'js/openseadragon.min.js' %}"></script>
+<script type="text/javascript">
+var viewer =  OpenSeadragon({
+    id: "viewer",
+    prefixUrl: "{{ MEDIA_URL }}images/",
+    tileSources: "{{ MEDIA_URL }}images/image.dzi",
+        sequenceMode: false,
+        autoHideControls: true,
+        animationTime: 1.0,
+        blendTime: 0.5,
+        constrainDuringPan: true,
+        maxZoomPixelRatio: 1.3,
+        visibilityRatio: 1,
+        zoomPerScroll: 6,
+        defaultZoomLevel: 1,
+        showReferenceStrip: false,
+        showNavigator:  true,
+	showFullPageControl: false
+  });
+</script>
+
+{% endblock %}

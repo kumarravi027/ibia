@@ -1,0 +1,859 @@
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#Patient_110#CECT of Neck and Chest#c/o Ca Larynx, on NACT Neck: Sinonasal cavities: Normal.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#Patient_109#CECT of Face & Neck.,chest#ca tongue T4aN3bM0,post CTRT Face & Neck Heterogenously
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- Supra glottis with extensions#N/A#Patient_3#CECT of Face, Neck & Chest#CA Larynx on chemotherapy
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#Patient_5#CECT of Face, neck and chest#C/O Carcinoma oropharynx T4AN2CM0. Baseline scan
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - supra glottis (false cords, para glottic space)#N/A#Patient_7#CECT of Face & Neck and Chest.#C/O CA larynx post CT/RT
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx with extension into oropharynx and larynx#N/A#Patient_9#CECT of Face & Neck.#Ca hypopharynx T3 N2c M0. Planned for RT.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- supra glottis#N/A#Patient_11#CECT of Neck, Chest, Abdomen & Pelvis.#CA supraglottic larynx, post- CT; Neck:
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - supraglottis (epiglottis, preepiglottic space, bilateral aryepiglottic folds)#N/A#Patient_13#CECT of Face, Neck and chest.#c/o Ca supraglottis. Post 3 cycles of chemotherapy.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- trans glottis#N/A#Patient_15#CECT of Face & Neck, Chest#Ca larynx post palliative CTRT – for response assessment
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx (trans glottis) with /recurrence disease#N/A#Patient_17#CECT of Neck, Chest, Abdomen & Pelvis.#k/c/o supraglottic Carcinoma c T3N0M0
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx  with /recurrence disease#N/A#Patient_19#CECT of Face, Neck & Chest.#Ca larynx pre op
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A# Patient_21#CECT of Head, Neck and Chest.#K/c/o Carcinoma Nasopharynx, post NACT status.
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx#N/A# Patient_23#Neck, Chest and Abdomen#Ca post cricoid area.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A# Patient_25#CECT of Face & Neck and chest#Ca nasopharynx post RT
+Head and neck cancer#Known case of cancer - Followup#2B61#oropharynx (base of the tongue)#N/A# Patient_27#CECT of Face & Neck.#Carcinoma BOT, post palliative CTRT
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A# Patient_29#CECT of Face,Neck & Chest#C/O Carcinoma nasopharynx on NACT followed by CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (left tonsillar fossa ) with local extension#N/A# Patient_31#CECT of Face & Neck.#Ca oropharynx, post CT/RT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_33#CECT of Face & Neck and chest#Ca oropharynx (Vallecula)
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx (with local extensions)#N/A# Patient_35#CECT of Face & Neck.#Carcinoma nasopharynx
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (right tonsil, soft palate)#N/A# Patient_37#CECT of  Face, Neck and Chest#Carcinoma oropharynx T3N0N0- staging
+Head and neck cancer#Known case of cancer - Followup#2B61, 2B64#Oropharynx (base of tongue and floor of mouth on right side #N/A# Patient_39#CECT of Face & Neck and Chest#C/O Ca oropharynx for reassessment
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_41#CECTofFace&Neck.#Carcinomanasopharynx, post CTRT,on followup Nasopharynx/oropharynx:
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_43#CECT of Face, neck and chest #C/O Carcinoma oropharynx T4AN2CM0.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Buccal mucosa with extension)#N/A#  Patient_45#CECT of Neck & Chest #CA buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_47#CECT of Head, Neck, Chest, Abdomen & Pelvis.#K/C/O Ca oropharynx.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A# Patient_305#CECT of Face & Neck.#ca parotid post op, PORT
+Head and neck cancer#Known case of cancer - Followup#2B66#oral cavity (lateral border of tongue)#N/A# Patient_320#CECT of Face-Neck-Chest#post op case of Ca tongue
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_324#CECT of Face-Neck-Chest#CA oropharynx  post CT RT
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of tongue)#N/A# Patient_323#CECT of Face-Neck-Chest#Ca bilateral base of tongue post radical CT-RT
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx - Right Pyriform sinus#N/A#Patient_375#CECT of Face-Neck-Chest#c/o ca right PFS.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A#Patient_374#CECT of Face-Neck-Chest#Ca right BM (T4bN3bM0). Post surgery
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (buccal mucosa)  with and recurrent disease#N/A#Patient_379#CECT of Face-Neck-Chest#c/o ca buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2B62#Oropharynx (base of tongue)#N/A#Patient_378#CECT of Face-Neck-Chest#recurrent carcinoma base of tongue
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral border of tongue#N/A#Patient_382#CECT of Face-Neck-Chest#right lateral border tongue, post op and CTRT, on f/u.
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (Hard palate) with and recurrent disease#N/A#Patient_381#CECT of Neck, Chest, Abdomen & Pelvis.#Ca hard palate s/p OMT for response evaluation
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- RMT left side#N/A#Patient_385#CECT of Face-Neck-Chest#ca RMT left side post surgery and CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B60#Oral cavity (Lip)#N/A#  Patient_549#CECT of Face-Neck-Chest#F/u/c/o Ca lip
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (Soft palate)#N/A#  Patient_548#CECT of Face & Neck.#CA Uvula
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_552#CECT of Face-Neck-Chest#k/c/o metastatic nasopharyngeal carcinoma.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa) with and recurrent disease#N/A#  Patient_551#CECT of Face-Neck-Chest#C/o CA right buccal mucosa - Post surgery - PORT, For response assessment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- alveolus#N/A#  Patient_556#CECT of Face-Neck-Chest#F/U/C recurrent CA alveolus, for response easement
+Head and neck cancer#Suspicious of malignancy#2B65#Oral cavity (hard palate)#N/A#  Patient_555#CECT of Face-Neck-Chest#k/c/o Ca oropharynx
+Head and neck cancer#Known case of cancer - Followup#2C30#Lymphnodes#N/A#  Patient_559#CECT of Neck, Chest, Abdomen & Pelvis.#C/o HL Stage  IV
+Head and neck cancer#Suspicious of malignancy#XH1X21#Lymphnodes#N/A#  Patient_558#CECT of Neck, Chest, Abdomen & Pelvis.#maltoma stage IV, on RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right GBS)#N/A#  Patient_586#CECT of Face-Neck-Chest#C/o CA right buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2C30#Skin (Left cheek)#N/A#  Patient_589#CECT of Face-Neck-Chest#Malignant melanoma left cheek post surgery.
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_588#CECT of Face & Neck.#k/c/o Adenocystic carcinoma of left submandibular gland post surgery and RT
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (left tongue)#N/A#  Patient_592#CECT of Neck, Chest, Abdomen & Pelvis.#Ca tongue, for staging
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_591#CECT of Face-Neck-Chest#C/o CA Right parotid (mucoepidermoid CA). Post PORT (20.06.24)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal#N/A#  Patient_595#CECT of Face-Neck-Chest#Left buccal cancer post RT
+Head and neck cancer#Suspicious of malignancy#2D0Z#Eye#N/A#  Patient_594#CECT of Face-Neck-Chest-Abdomen#K/c/o Ocular Ca, Post ISRT IN 2023, clinically proptosis seen
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_615#CECT of Face-Neck-Chest#Non-healing ulcer over right buccal mucosa  4 months
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right RMT#N/A#Patient_326#CECT of Face-Neck-Chest#F/u/c/o CA right RMT, Post surgery and RT (Oct 24). 1st follow-up imaging
+Head and neck cancer#Suspicious of malignancy#N/A#Oral cavity (left buccal mocosa)#N/A#Patient_332#CECT of Face-Neck-Chest#c/o ca left buccal mucosa.
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#Patient_331#CECT of Neck, Chest, Abdomen & Pelvis.#Follow up case of rhabdomyosarcoma of Nasopharynx, post CT, RT
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#Patient_366#CECT of Neck, Chest, Abdomen & Pelvis.#DLBCL, GCB - post CT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx #N/A#Patient_365#CECT of Face-Neck-Chest#C/O CA oropharynx s/p radical RT.
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity- lateral border of tongue#N/A#Patient_369#CECT of Face-Neck-Chest#Ca lat border of tongue, post op, Defaulted treatment -  for staging of recurrent disease.
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus with and recurrent diseaSE#N/A#Patient_368#CECT of Face-Neck-Chest#Post-op case of thymoma. Post Adj RT. On f/u.
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus with and recurrent disease#N/A#Patient_372#CECT of Chest, Abdomen & Pelvis.#F/U/C/O thymic carcinoma
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A#Patient_371#CECT of Face-Neck-Chest#Post-op case of left BM, post CTRT, on routine follow-up.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A# Patient_430#CECT of Face-Neck-Chest#c/o CA tongue, cT4aN0M0. Operated in 2024.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A# Patient_429#CECT of Neck, Chest, Abdomen & Pelvis.#Known case of DLBCL of retroperitoneum Post chemoradiation. For disease status
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear (temporal bone)#N/A#  Patient_486#CECT of Face-Neck-Chest#C/o SCC Ca temporal bone, post NACT, for response evaluation
+Head and neck cancer#Suspicious of malignancy#2B68#Submandibular gland#N/A#  Patient_487#CECT of Face-Neck-Chest#C/O Unknown primary with left cervical lymphadenopathy
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_482#CECT of Face-Neck-Chest#Ca right buccal mucosa lesion
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_483#CECT of Face-Neck-Chest#c/o ca nasopharynx, completed treatment June 2023, on follow up  
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_484#CECT of Face & Neck.#CA Left parotid post op and post RT on first radiological follow up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right lower alveolus#N/A#  Patient_485#CECT of Face-Neck-Chest#F/u/o right right lower alveolus s/p excision in 2023, currently no symptom
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_494#CECT of Face-Neck-Chest#c/o ca tongue s/p NACT hemiglossectomy, marginal mandibulectomy and PMMC flap, post PORT and Adj CT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_495#CECT of Face & Neck.#k/c/o Ca Left BM s/o total mandibulectomy in a k/c/o actinomycosis
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with and recurrent disease#N/A#  Patient_496#CECT of Face-Neck-Chest#CA left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)with  and recurrent disease#N/A#  Patient_497#CECT of Face-Neck-Chest#CA left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B60#Oral acvity (right lip) with  and recurrent disease#N/A#  Patient_498#CECT of Face-Neck-Chest#C/o CA right lip.
+Head and neck cancer#Suspicious of malignancy#2B64, 2B6A#Oral cavity (floor of the mouth, tongue); Oropharynx#N/A#  Patient_499#CECT of Face & Neck.#Tongue IV B, on palliative RT
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus#N/A#  Patient_500#CECT of Neck and Chest#Thymoma post op
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_502#CECT of Neck - Chest#Left benign PNST. Post op .Post RT
+Head and neck cancer#Suspicious of malignancy#N/A#Ear (external auditory canal)#N/A#  Patient_504#CECT of Face & Neck.#F/u/c/o CA left EAC + temporal region
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (RMT) with  and recurrent disease#N/A#  Patient_505#CECT of Face-Neck-Chest#CA left retromolar triagone, CT2N3b
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with  and recurrent disease#N/A#  Patient_506#N/A#Case of CA left buccal mucosa s/p CTRT (15.01.24). Compared with previous scan dated 17.09.24
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#  Patient_507#CECT of Face-Neck-Chest#Suspected nasopharyngeal Ca,PET CT done outside showing avid enhancement.
+Head and neck cancer#Suspicious of malignancy#2D10#Thyroid#N/A#  Patient_508#CECT of Neck, Chest, Abdomen & Pelvis.#CA thyroid / CA anal canal. Treatment completed . Under surveillance
+Head and neck cancer#Suspicious of malignancy#2C22#Paranasal sinus (Right maxillary sinus)#N/A#  Patient_509#NCCT of Face#Both Orbits: Normal
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (Soft tonsil)#N/A#  Patient_510#CECT of Neck and Chest#CA  Soft palate post CT RT last oct 2024.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_512#CECT of Face & Neck.#k/c/o ca tongue post surgery
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_513#CECT of Face-Neck-Chest#ca left Buccal mucosa
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_514#CECT of PNS and Face .#AML, with nasal crusting, ? MUCORMYCOSIS
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity- left GBS#N/A#  Patient_515#CECT of Face & Neck.#Ill defined nodularity in the left GBS.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx (subglottis)#N/A#  Patient_516#CECT of Face-Neck-Chest#Ca subglottis post radical RT ON f/u
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_519#CECT of Chest, Abdomen & Pelvis.#Current CA larynx; on OMT
+Head and neck cancer#Suspicious of malignancy#2C20#Salivary gland (hard palate)#N/A#  Patient_521#CECT of Face-Neck-Chest#k/c/o mucoepidermoid carcinoma of hard palate
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_491#CECT Face, Neck#C/o CA larynx post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_492#CECT of Face-Neck#Post-op case of mucoepidermoid carcinoma of the right parotid, post superficial parotidectomy
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_493#CECT of Face & Neck.#C/o mucoepidermoid of Rt SMG ( S/P Sx and RT) in 2023, clinically no gross pathology
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_530#CECT of Face-Neck-Chest#h/o ca glottis post CTRT 2017
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (Right tonsillar fossa)#N/A#  Patient_531#CECT of Face & Neck and chest.#CA left tonsil,post CTRT; To look for response.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left upper alveolus#N/A#  Patient_524#CECT of Face-Neck-Chest#Ca left upper alveolus post surgery and post RT, for response evaluation.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (buccal)#N/A#  Patient_527#CECT of Face-Neck-Chest#suspected case of buccal carcinoma
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus#N/A#  Patient_528#CECT of Chest, Abdomen & Pelvis.#NS - GCT post chemo.
+Head and neck cancer#Known case of cancer - Followup#2C20#Nasal cavity#N/A#  Patient_534#CECT of Face-Neck-Chest#K/C/O CA nasal cavity, post radical chemoradiotherapy and surgery
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_533#CECT of Face-Neck-Chest#k/c/o Recurrent adenoid cystic cancer of left submandibular gland, post op and post RT
+Head and neck cancer#Suspicious of malignancy#2B52#Mandible#N/A#  Patient_537#CECT of Face-Neck-Chest#Ewing sarcoma, post treatment completion, on observation
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_536#CECT of Face-Neck-Chest#KCO Ca L buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with  and recurrent disease#N/A#  Patient_539#CECT of Face-Neck-Chest-Abdomen and Pelvis#C/o Left buccal mucosa CA - Post op, On oral medical therapy
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- left lateral tongue#N/A#  Patient_543#CECT of Face-Neck-Chest#cancer left lateral border of tongue on chemo
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_542#CECT of Face-Neck-Chest#Right Ca buccal mucosa.
+Head and neck cancer#Known case of cancer - Followup#2D03#Lacrimal gland#N/A#  Patient_546#CECT of Head, neck and thorax#right lacrimal gland upper eye PD carcinoma post surgery (eventeration) to see residual.
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_545#CECT of Head, Neck, Chest, Abdomen & Pelvis.#Head Posterior fossa: normal
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (right tongue) with  and recurrent disease#N/A#  Patient_562#CECT of Face-Neck-Chest#K/c/o CA tongue - right
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (hard palate)#N/A#  Patient_565#CECT of Face-Neck-Chest#C/o CA hard palate
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  buccal#N/A#  Patient_564#CECT of Face-Neck-Chest#K/C/O buccal carcinoma left side
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_568#CECT of Chest, Abdomen & Pelvis.#Recurrent adenocarcinoma left submandibular and sublingual
+Head and neck cancer#Suspicious of malignancy#XH8FH7#Sinus cavity#N/A#  Patient_609#CECT of Face-Neck-Chest#recurrent sinonasal inverted papilloma - post OP RT in sep 2023 - for follow up.
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_630#CECT of Neck, Chest, Abdomen & Pelvis.#seminoma, response assessment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_629#CECT of Face-Neck-Chest#k/c/o CA oral cavity
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_633#CECT of Face-Neck-Chest#CA left buccal mucosa post surgery in January 2023 f/b CTRT. C/o tenderness in right neck.
+Head and neck cancer#Suspicious of malignancy#2D0Y#Orbit#N/A#  Patient_632#CECT of Face & Neck.#K/C/O Orbital B cell NHL
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_636#CECT of Face-Neck-Chest#Ca right buccal mucosa- Post surgery, MND, post RT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_635#CECT of Face-Neck-Chest#Ca right buccal mucosa- Post surgery, MND, post RT.
+Head and neck cancer#N/A#N/A#N/A#N/A#  Patient_639#CECT of Neck & Chest#C/o CA buccal mucosa on OMT
+Head and neck cancer#Known case of cancer - Followup#N/A#N/A#N/A#  Patient_638#CECT of Face-Neck-Chest#N/A
+Head and neck cancer#Known case of cancer - Followup#N/A#Mandible#N/A#Patient_356#CECT of Face & Neck.#c.o ca left mandible . S/p surgery now c.p surgery.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A#Patient_355#CECT of Face-Neck-Chest#Ca right buccal mucosa on chemotherapy.
+Head and neck cancer#Known case of cancer - Followup#2D0Y#Orbit (minor salivary gland)#N/A#Patient_359#CECT of Face & Neck including orbits and chest#right orbital adenoid cystic carcinoma on therapy
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue on right side) with  and recurrent disease#N/A#Patient_358#CECT of Face-Neck-Chest#CA BOT cT3N0M0. Post RT. Subjective response 50%. For response assessment. But no old imaging shown
+Head and neck cancer#Known case of cancer - Followup#2C31#Skin and scalp (left parietal region) #N/A#Patient_363#CECT of Head, Face-Neck-Chest#K/C/O Left parietal scalp sq. Cell carcinoma.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa) with and recurrent disease#N/A# Patient_420#CECT of Face-Neck-Chest#k/c/o Ca right BM s/p WLE + SSG - T0N0O/e ulcerative lesion in right  BM from commissure and RMT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - supraglottis#N/A# Patient_419#CECT of Face-Neck-Chest#Ca SGL, on treatment
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_423#CECT of Face & Neck.#Ca oropharynx base of tongue status post radical CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx- Base of the tongue#N/A# Patient_422#CECT of Face-Neck-Chest#c/o BOT for reassement
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx  with  and recurrent disease#N/A# Patient_443#CECT of Face-Neck-Chest#Ca oropharynx - post RT/CT status for response
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity#N/A# Patient_442#CT angiography of Head and  Neck.#Patient is a k/s/o CA oral cavity, post surgery, adj CTRT with ?residual disease. Ct angio done to find out cause of oral bleed.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - supraglottis and glottis with and recurrent disease#N/A#  Patient_573#CECT of Face-Neck-Chest#C/o CA larynx
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_577#CECT of Face-Neck-Chest#Ca right lateral border tongue - post - op status, Post CTRT. On follow up.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_580#CECT of Face & Neck and chest.#Ca right lateral border of tongue, and Ca right buccal mucosa post radical radiotherapy in 2023
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_583#CECT of Face & Neck and chest#ca parotid post op, PORT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right GBS)#N/A#  Patient_582#CECT of Face-Neck-Chest#CA right buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2A81#Lymphnodes#N/A#  Patient_598#CECT of Neck, Chest, Abdomen & Pelvis.#DLBCL post RCHOP
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_597#CECT of Face & Neck and chest.#Right maxilla SCC Face and neck, postop and post RT
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A#  Patient_601#CECT of Face-Neck-Chest#Ca oropharynx xT4aN0 post RT, for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_600#CECT of Face-Neck-Chest#CA  parotid - Post op, Post RT
+Head and neck cancer#Known case of cancer - Followup#2C30#Lymphnodes#N/A#  Patient_604#CECT of Neck, Chest, Abdomen & Pelvis.#K/c/o CHL S/P chemotherapy F/b radiotherapy in 2024
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_603#CECT of Face,  Neck & Chest#Mucoepidermoid carcinoma of parotid, post op status, PORT +, for response
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx - tonsil#N/A#  Patient_606#CECT of Neck, Chest, Abdomen & Pelvis.#CA tonsil . Post CT RT in 2023
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_617#CECT of Face-Neck-Chest#CA left temporal bone
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#  Patient_621#CECT of Face-Neck-Chest#Carcinoma hypopharynx, post CT/RT
+Head and neck cancer#Known case of cancer - Followup#2D10#Thyroid gland (Thyroid bed)#N/A#  Patient_620#CECT of Neck and Chest#N/A
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#  Patient_624#CECT of Neck-Chest#f/u/c of ca hypopharynx post RAD CT RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_623#CECT of Face-Neck-Chest#left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_627#CECT of Face-Neck-Chest#F/U/C of CA left parotid
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- buccal mucosa#N/A#  Patient_626#CECT of Face-Neck-Chest#K/C/O Ca buccal mucosa, s/p surgery 31/05/2024, and post RT last till 15/10/2024.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue)#N/A#  Patient_49#CECT of Face,Neck and chest #c/o ca oropharynx
+Head and neck cancer#Suspicious of malignancy#2B6C, 2C23#Hypo pharynx (pyriform sinus, posterior wall); Larynx- Supraglottis#N/A#  Patient_50#CECT of Face & Neck. #ca larynx cT3N0M0
+Head and neck cancer#Suspicious of malignancy#2B61#Oral cavity  (tongue)#N/A#  Patient_642#CECT of Face-Neck-Chest#Carcinoma tongue
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - supra glottis#N/A#  Patient_641#CECT of Neck, Chest, Abdomen & Pelvis.#CA glottis, cT3N0M0, post CTRT in November 2024.
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A#  Patient_52#CECT of HEAD, Face & Neck. #Case of ca oropharynx.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx (left valecullae)#N/A#  Patient_53#CECT of Face & Neck. #Ca oropharynx- for assessing disease
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (soft palate)#N/A#  Patient_645#CECT of Face & Neck.#C/o CA soft palate s/p CT-RT
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#  Patient_61#CECT of Face, Neck, Chest, Abdomen#Case of Nasopharyngeal CA T2 NOMO
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#  Patient_62#CECT of Face & Neck and Chest #CA nasopharynx, post CT/RT
+Head and neck cancer#N/A#2B68#Submandibular gland#N/A#  Patient_655#CECT of Face-Neck-Chest#Recurrent DFSP right submandibular region NECK USG: Normal study
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_654#CECT of Face,Neck and Chest.#K/C/O CA left buccal mucosa post chemo/surgery
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_64#CECT of Face & Neck. #case of nasopharyngeal carcinoma
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_65#CECT of Neck and Chest#c/o Ca Larynx, on NACT; Neck:
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx - base of tongue#N/A#  Patient_658#CECT of Face & Neck and chest#carcinoma base of tongue post CT RT
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_657#CECT of Face-Neck#Ca left parotid- post op and post RT
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) #N/A#  Patient_67#CECT of Face & Neck + chest#K/c/o Ca oropharynx; post palliative CTRT.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- Transglottis with local extension#N/A#  Patient_68#CECT of Face, Neck & Chest #CA Larynx on chemotherapy Heterogenously
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx  (posterior aspect of tongue)#N/A#  Patient_661#CECT of Face-Neck-Chest#Ca right BM post RT.
+Head and neck cancer#Known case of cancer - Followup#2B60#Oral cavity- upper lip#N/A#  Patient_660#CECT of Neck-Chest#CA upper lip, post op, post RT
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx with local extensions into oropharynx and larynx#N/A#  Patient_70#CECT of Face & Neck.#Ca hypopharynx T3 N2c M0. Planned for RT.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_71#CECT of Face & Neck. #k/c/o Ca glottis. Paranasal sinuses/ nasal cavity
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_664#CECT of Face-Neck-Chest#CA right buccal mucosa s/p Surgery and PORT ( Last in oct 2024)
+Head and neck cancer#Known case of cancer - Followup#2C20#Nasal cavity#N/A#  Patient_663#CECT of Face-Neck-Chest-abdomen#of recurrent esthesioneuroblastoma, Post NACT
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx #N/A#  Patient_79#CECT of Face & Neck and chest.#k/c/o ca nasopharyx
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx #N/A#  Patient_80#CECT of Face & Neck.#K/c/o ca ororpharynx post chemotherapy
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_672#CECT of Face-Neck-Chest#C/o CA right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hyopharynx#N/A#  Patient_82#CECT of Head and neck .#k/c/o ca hypopharynx (T3) CECT of Head Posterior fossa:
+Head and neck cancer#Known case of cancer - Followup#2B6A, 2B6B#Oropharynx (Soft palate); Nasopharynx#N/A#  Patient_83#CECT of Face & Neck and chest.#carcinoma oropharynx on follow up
+Head and neck cancer#Known case of cancer - Followup#XH3FS7#Neck#N/A#  Patient_676#CECT of Face & Neck.#K/C/O Carotid body tumor for response assessment
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_675#CECT of Face & Neck and chest#Ca oropharynx, post treatment.
+Head and neck cancer#Known case of cancer - Followup#2B6A#oropharynx#N/A#  Patient_85#CECT of Face & Neck and chest. #carcinoma oropharynx on follow up.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - supraglottis#N/A#  Patient_86#CECT of Face, Neck and chest.#ca supraglottis post RT Face & Neck
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- buccal mucosa#N/A#  Patient_679#CECT of Face-Neck-Chest#CA buccal mucosa. Post left CR, PORT.
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx#N/A#  Patient_88#CECT of Face, Neck, Chest and Abdomen#Ca post cricoid area.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_89#CECT of Neck, Chest, Abdomen & Pelvis.# K/C/O Nasopharyngeal CA post chemo.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- lower GBS#N/A#  Patient_682#CECT of Face-Neck-Chest#CA lower GBS, post surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - trans glottis#N/A#  Patient_681#CECT of Face-Neck-Chest#C/o CA Transglottis post CT RT
+Head and neck cancer#Known case of cancer - Followup#2B6C,2C23#Hypopharynx (left pyriform fossa); Larynx- Supraglottis (left aryepiglottic fold)#N/A#Patient_91#CECT of Neck, Chest.#C/o Ca supraglottis, Neck: Enhancing mass measuring ~1.5cm LAD
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx with extension#N/A#Patient_92#CECT of Head, Neck and Chest.#K/c/o Carcinoma Nasopharynx, post NACT status.
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus#N/A#  Patient_614#CECT of Neck, Chest#Post surgical status of thymectomy
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A#Patient_139#CECT of Face-Neck-Chest#Ca left BOT post CTRT Face-Neck Ill defined enhancing soft tissue seen
+Head and neck cancer#Known case of cancer - Followup#2B61#Oral cavity#N/A# Patient_140#CECT of Face &amp; Neck.#K/C/O Ca oral cavity - post chemotherapy for response assessment
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (tongue)#N/A#  Patient_730#CECT of Face-Neck-Chest#C/o Ca Left Tongue cT2N0M0,
+Head and neck cancer#Known case of cancer - Followup#2B51,#Mandible#N/A#  Patient_729#CECT of face, neck and chest of#Right mandibular osteosarcoma, post surgery, post RT,survelliance
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx#N/A# Patient_142#CECT of Face-Neck-Chest#K/C/o ca Hypo pharynx,Post Palliative CT RT
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx (Transglottis)#N/A# Patient_143#CECT of Face-Neck-Chest#Transglottic mass.Baseline scan.
+Head and neck cancer#Known case of cancer - Followup#2B64#Oral cavity (floor of the mouth)#N/A#  Patient_733#N/A#Carcinoma central arch recurrence
+Head and neck cancer#Suspicious of malignancy#2B67#Parotid gland#N/A#  Patient_732#CECT of Face-Neck-Chest#Right parotid mass under evaluation
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx (Pyriform sinus)#N/A# Patient_157#CECT of Face &amp; Neck.#Ca right PFS, post surgery and CTRT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  left Buccal mucosa#N/A# Patient_158#CECT of Face-Neck-Chest#H/O left buccal mucosa ulceration since 4 month
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear (right EAC)with  and recurrent disease#N/A#  Patient_748#CECT of Face & Neck.#Case of CA Right EAC post radical RT in October 2024
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_747#N/A#C/O lymphoproliferative disorder. ? CLL.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa) #N/A# Patient_160#CECT of Face-Neck-Chest#Ca right Buccal Mucosa
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_685#CECT of Face & Neck.#k/c/o Adenocystic carcinoma of left submandibular gland post surgery and RT
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx with extensions#N/A#  Patient_684#CECT of Face-Neck-Chest#case of Ca oropharynx - post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B51#Mandible#N/A#Patient_96#CECT of Neck, Chest, Abdomen & Pelvis.#c/o right sided jaw osteosarcoma Neck:
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (right tonsil)#N/A#Patient_97#CECT of Face & Neck, chest#K/C/O CA right tonsil post NACT Findings:
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_688#CECT of Face-Neck-Chest#F/U/C/O Left paravertebral neuroblastoma(mediastinum), completed Rx in 2019
+Head and neck cancer#N/A#N/A#N/A#N/A#  Patient_687#CECT of Neck & Chest#K/C/O Right shoulder MPNST.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- trasn glottis#N/A#  Patient_697#CECT of Neck-Chest#Ca transglottic larynx post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A#  Patient_696#CECT of Face-Neck-Chest#Post CT/RT case of Ca Base of tongue- last CT/RT IN NOV,2019
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_700#CECT of Face-Neck-Chest#Right parotid mucoepidermoid CA, post WLE, PORT. O/e Right level IB and V LN.
+Head and neck cancer#Suspicious of malignancy#XH9G49#Skin- Face (eyebrow)#N/A#  Patient_699#CECT of Face & Neck.#k/c/o Pilomatrix carcinoma - eye brow - recurrence s/p sx - RT Now for follow up. 
+Head and neck cancer#Known case of cancer - Followup#N/A#Oral cavity- right upper alveolus#N/A#Patient_112#CECT of Neck, Chest,#c/o carcinoma right upper alveolus, post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#Patient_113#CECT of Face & Neck and Chest#Carcinoma Hypopharynx Heterogenously
+Head and neck cancer#Known case of cancer - Followup#2C32#Orbit#N/A#  Patient_703#CECT of Face & Neck.#Right orbit BCC post exenteration.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left RMT#N/A#  Patient_702#CECT of Face-Neck-Chest#k/c/o CA left RMT post op
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (posterior one third of tongue) #N/A#Patient_115#CECT of Face, Neck,chest#c/o ca base of tongue post CTRT Paranasal sinuses/ nasal cavity:
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa ) #N/A#Patient_116#CECT of Face & Neck.#Ca left buccal mucosa. 
+Head and neck cancer#Known case of cancer - Followup#N/A#N/A#N/A#  Patient_706#CECT of Neck, Chest#ca left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Right RMT)#N/A#  Patient_705#CECT of Face-Neck-Chest#F/u/c/o Ca right RMT, Post surgery and RT (Oct 24). On follow up.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - glottis (true vocal cords)#N/A#Patient_118#CECT of Face & Neck with Chest.#Ca glottis Paranasal sinuses/ nasal cavity:
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#Patient_119#CECT of Neck, Chest#Carcinoma nasopharynx Suboptimal study of thorax due to motion artefacts
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx  (base of tongue)#N/A#  Patient_709#CECT of Face-Neck-Chest#Case of CA oropharynx for reassessment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- central arch#N/A#  Patient_708#CECT of Chest, Face & Neck.#Carcinoma central arch post op, s/p RT 1 year back
+Head and neck cancer#Known case of tumour - Followup#2.00E+81#Mandible (benign)#N/A#Patient_121#CECT of Face & Neck with CT angio face neck#K/C/O Left mandibular haemangioma on Sirolimus.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#Patient_122#CECT of Face & Neck, Chest#Ca hypopharynx cT3N3bM0 post NACT Paranasal sinuses/ nasal cavity:
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (buccal mucosa, GBS, lower lip)#N/A#  Patient_711#CECT of Face-Neck-Chest#Ca left lower alveolus, T4a, N0M0, treatment naive
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#Patient_124#CECT of Face & Neck and chest#k/c/o ca nasopharyx post NACT There is an irregular
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#Patient_125#CECT of Neck, Chest, Abdomen & Pelvis.#K/c/o carcinoma nasopharynx Neck: Sinonasal cavities: 
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (lower alveolar arch)#N/A#  Patient_715#CECT of Head, Face-Neck-Chest#carcinoma oral cavity
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left lateral border of tongue) with and recurrent disease#N/A#  Patient_714#CECT of Face-Neck-Chest#Ca left lateral border of tongue- surgery - PORT (Last dose  18/02/2025)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left upper alveolus)#N/A#Patient_133#CECT of Face, Neck chest#k/c of left upper alveolus,post palliative RT Heterogeneously enhancing soft tissue is seen
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - Supraglottis (arytenoid cartilage) & glottis#N/A#Patient_134#CECT of Neck, Chest#Cracinoma Larynx Neck: Sinonasal cavities: Normal.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa ) and extensions#N/A#  Patient_724#CECT of Face & Neck, chest and abdomen#carcinoma head and neck, On OMT
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (tonsil)#N/A#  Patient_723#CECT of Face-Neck-Chest#K/C/O Ca tonsil post radical CT RT (16/12/2024) - 3 month assessment scan 
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A#Patient_136#CECT of Face, Neck and chest#Ca BOT post RT An irregular approx 2cm ulcerated mass is seen 
+Head and neck cancer#Known case of cancer - Followup#2B61#Oral cavity (tongue); oropharynx (base of tongue)#N/A#Patient_137#CECT of Chest, Face & Neck.#Ca base of tongue, post RT. Paranasal sinuses/ nasal cavity: B/l maxillary sinusitis.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx with and recurrent disease#N/A#  Patient_727#CECT of Face-Neck-Chest#C/o Ca oropharynx cT4aN1M0, post definitive CTRT - completed on  10-3-25. For responce assesment.
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (left lateral border of tongue)#N/A#  Patient_726#CECT of Face & Neck. Chest#carcinoma left lateral tongue
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A# Patient_145#CECT of Face-Neck-Chest#ca BOT cT3N0M0. Post RT. Subjective response 50%. For response assessment. But no old imaging shown
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - Transglottis #N/A# Patient_146#CECT of Face-Neck-Chest#k/c/o ca supraglottis, diagnosed in 2020, pt defaulted for 2 years
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx - Base of tongue#N/A#  Patient_736#CECT of Face, neck and Chest#Ca base of tongue post radical CT/RT - last dose in October 2023
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- Supraglottis)with  and recurrent disease#N/A#  Patient_735#CECT of Face-Neck-Chest-abdomen#k/c/o head and neck carcinoma(?supraglottic carcinoma), on OMT, response assessment
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa, GBS)#N/A# Patient_148#CECT of Face-Neck-Chest#Growth in left buccal mucosa.
+Head and neck cancer#Suspicious of malignancy#2B64, 2B61, 2C23#Oral cavity (floor of mouth); Oropharynx (Base of the tongue); Larynx- supraglottis (epiglottis), glottis & extensions#N/A# Patient_149#CECT of Face-Neck-Chest#Known case of carcinoma base of tongue; Post 2 cycles of chemotherapy
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left lower GBS#N/A#  Patient_739#N/A#K/C/O CA left lower GBS, post complete resection with nasolabial flap recurrence. Now C/O  Purulent discharge from upper gums.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_738#NCCT of Face & Neck.#Case of NSGCT on chemotherapy with febrile neutropenia and AKI with facial swelling
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa, GBS)#N/A# Patient_163#CECT of Face-Neck-Chest#Ca right GBS (cT4aN0Mx)
+Head and neck cancer#Suspicious of malignancy#2B62, 2B69#Oral cavity (Tongue); Oropharynx (tonsil )#N/A# Patient_164#CECT of Face-Neck-Chest#Ca left lateral border of tongue
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (right tonsillar fossa )#N/A# Patient_166#CECT of Face-Neck-Chest#k/c/o Ca right tonsil; For baseline extent of disease
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left RMT)#N/A# Patient_167#CECT of Face & Neck.#Ca left RMT to see extent
+Head and neck cancer#Known case of cancer - Followup#N/A#Lymphnodes#N/A#  Patient_758#CECT of Neck, Chest, Abdomen & Pelvis.#K/C/O cervical LNP/mediastinal lympadenopathy with SVC obstruction (? hodgkin lymphoma ) post cyclo / dexa status.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of tongue)with  and recurrent disease#N/A#  Patient_757#CECT of Face-Neck-Chest and abdomen#Ca oropharynx; Recived radical CTRT .on OMT
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (right lateral border of tongue)#N/A# Patient_175#CECT of Face-Neck-Chest#Ca tongue for staging
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_176#CECT of Face-Neck-Chest#k/c/o ca right buccal mucosa cT4bN2bM0. 
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_767#CECT of Face-Neck-Chest#C/o left buccal mucosa - pT4aN0M0 - PORT - 3 month assessment
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of tongue)#N/A#  Patient_766#CECT of Face-Neck-Chest#C/o CA BOT. Post CTRT
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (right lateral border of tongue)#N/A# Patient_178#CECT of Face-Neck-Chest#Ca right lateral border of tongue
+Head and neck cancer#Suspicious of malignancy#2B61#Oropharynx (base of the tongue on left side)#N/A# Patient_179#CECT of Face-Neck-Chest#Carcinoma bas of tongue . For baseline extent.
+Head and neck cancer#Suspicious of malignancy#2B68#Submandibular gland#N/A#  Patient_773#CECT of Face-Neck-Chest#C/O Right neck swelling x 2 years. ?salivary gland mass
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_181#CECT of Face-Neck-Chest#Ca right Buccal Mucosa
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity- Buccal mucosa#N/A# Patient_182#CECT of Face-Neck-Chest#Ca buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx on left side#N/A# Patient_184#CECT of Face-Neck-Chest#Ca oropharynx cT4N2M0 post CTRT.
+Head and neck cancer#Suspicious of malignancy#2B64#Oral cavity (Floor of the mouth)#N/A# Patient_185#CECT of Face-Neck-Chest#Carcinoma floor of mouth; palliative RT
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - Transglottis with extensions#N/A# Patient_187#CECT of Face-Neck-Chest#Follow up case of CA larynx
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (right lateral border of tongue)#N/A# Patient_188#CECT of Face-Neck-Chest#k/c/o ca right lateral border tongue cT4b N2aM0. For baseline extent of disease
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal#N/A#  Patient_778#CECT of Face-Neck-Chest#carcinoma right alveolar buccal
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx with and recurrent disease#N/A#  Patient_777#CECT of Face-Neck-Chest#K/C/O CA nasopharynx post NACT & CTRT (L.D - 2/6/2021). On follow up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left lower alveolus)#N/A# Patient_196#CECT of Face-Neck-Chest#C/o left Ca buccal mucosa.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_197#CECT of Face-Neck-Chest#Ca left BM extending to GBS and RMT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Left RMT) with and recurrent disease#N/A#  Patient_787#CECT of Face-Neck-Chest#C/o Ca left RMT post Sx post RT on follow up, c/o mouth dryness.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_161#CECT of Face & Neck; Chest and Abdomen#c/o carcinoma right buccal mucosa, now c/o swelling in right cheek? recurrence
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_751#CECT of Neck, Chest, Abdomen & Pelvis.#f/u/c/o CHL, post ABVD and IFRT (last Neck
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_750#CECT of Face-Neck-Chest#C/O CA oropharynx s/p radical RT.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral border of tongue#N/A# Patient_233#CECT of Face-Neck-Chest#k/c/o of lateral border of tongue
+Head and neck cancer#Known case of cancer - Followup#2E0Y#Thyroid gland#N/A# Patient_234#CECT of Head-Face-Neck-Chest#C/O Anaplastic thyroid carcinoma on lenvatinib
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx with and recurrent disease#N/A#  Patient_826#CECT of Face & Neck.#Ca right lateral border of tongue - post-op, PORT, last dose Jan 2025.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_825#CECT of Face-Neck-Chest#C/O CA right buccal mucosa p/o surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2C33#Lacrimal gland (Left side)#N/A# Patient_236#CECT of Head, Face & Neck.#Adenoid Cystic Carcinoma of Left lacrimal gland. Post-NACT / surgery. - on surveillance
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A# Patient_237#CECT of Face & Neck, Chest.#K/C/O Mucoepidermoid ca right parotid region post op (recurrence) with right superficial parotidectomy(3/5/24)
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx with and recurrent disease#N/A#  Patient_844#CECT of Face-Neck-Chest#K/C/O Ca larynx S/P surgery post RT 30/8/2024
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right buccal mucosa)#N/A#  Patient_55#CECT of Face & Neck and chest#K/c/o carcinoma right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Right buccal mucosa)#N/A#  Patient_56#CECT of Face & Neck. #K/c/o carcinoma right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx - soft palate#N/A#  Patient_648#CECT of Face-Neck-Chest#CA soft palate, completed treatment in Jan 23, for response.
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx (Right pyriform sinus)#N/A#  Patient_58#CECT of Face & Neck. #Right pyriform sinus ca, not on any treatment
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_59#CECT of Face, neck and chest #C/O Carcinoma oropharynx T4AN2CM0.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx- FOM#N/A#  Patient_652#CECT of Face-Neck-Chest#CA FOM cT3N1.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left lower alveolus#N/A#  Patient_651#CECT of Face-Neck-Chest#CA left lower alveolus post RT
+Head and neck cancer#Suspicious of malignancy#N/A#Nasopharynx#N/A#  Patient_73#CECT of Face, Neck chest and abdomen.#Nasopharangeal carcinoma. 
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - glottis (bilateral vocal cords, anterior commissure) and subglottis #N/A#  Patient_74#CECT of Face & Neck and Chest #c/o dysphonia Findings:
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - trans glottis#N/A#  Patient_667#CECT of Face-Neck-Chest#K/C/O Ca larynx. For vasculature involvement and lung mets.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_666#CECT of Face-Neck-Chest#H&N squamous cell carcinoma
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx #N/A#  Patient_76#CECT of Head, Neck, Chest, Abdomen & Pelvis.#c/o carcinoma Nasopharynx
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx #N/A#  Patient_77#CECT of Face, Neck & Chest#C/O Carcinoma nasopharynx on NACT followed by CTRT
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_670#CECT of Face-Neck-Chest#C/O CA Nasopharynx - cT1N1M0 post CT RT on follow up. Clinically no abnormality
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (left tonsil and left pharyngeal wall)#N/A#Patient_99#CECT of Face and Neck,chest#CA left pharyngeal wall, post CTRT. Findings:
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx with mets#N/A#Patient_102#CECT of Neck, Chest#CA Glottis. c/o swallowing difficulty Neck: Right sided SGL mass right
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_691#CECT of Face-Neck-Chest#Recurrent CA tongue cT1N0, post op, PORT.
+Head and neck cancer#Known case of cancer - Followup#2C24#Trachea#N/A#  Patient_690#CECT of Face-Neck-Chest#Tracheal salivary gland tumor, s/p laser  on 1/11/24
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (Tonsil)#N/A#  Patient_694#CECT of Face-Neck#CA tonsil (cT1N0M0); post surgery, PORT. Now c/o cervical level II LN.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_693#CECT of Face-Neck-Chest#CA Parotid, post Sx-PORT, on follow up.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (GBS) & extensions#N/A#Patient_107#CECT of Face-Neck-Chest#Ca left upper alveolus, left sup. GBS Face-Neck There is heterogenously
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (GBS) & extensions#N/A#Patient_108#CECT of Face & Neck.#F/U/c of ca left buccal mucosa post op
+Head and neck cancer#Suspicious of malignancy#2B64, 2B61#Oral cavity (floor of the mouth); Oropharynx (base of the tongue)#N/A#Patient_127#CECT of Face, Neck and chest.#Ca oropharynx. Homogenously 
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A#Patient_128#CECT of Face & Neck. chest#ca left buccal mucosa on treatment Large irregular left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_718#CECT of Face-Neck-Chest#follow up case of right buccal mucosa lesion,to know extent &  resectability.
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (left lateral border of tongue)#N/A#Patient_130#CECT of Face-Neck-Chest#Ca left lateral border of tongue.
+Head and neck cancer#Suspicious of malignancy#2B62, 2B61#Oral cavity (tongue); oropharynx  (base of tongue)#N/A#Patient_131#CECT of Face & Neck. chest #ca right lateral border of tongue on treatment.
+Head and neck cancer#Suspicious of malignancy#2B65#Oropharynx (Soft palate)#N/A#  Patient_721#CECT of Face-Neck-Chest#Ca soft palate cT3N0 post treatment for response assessment
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear - EAC#N/A#  Patient_720#NCCT of Face-Neck (H/o contrast allergy)#Case of CA Rt EAC. Post CTRT for response assessment
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_151#CECT of Head, Face-Neck-Chest#SCC of right buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2B60#Oral cavity- lower lip#N/A# Patient_152#CECT of Face-Neck-Chest#Ca lower lip, MDSCC
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#  Patient_741#N/A#Ca SGL, on treatment, for response assessment
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left lower GBS, gingivolingual sulcus ) and extensions#N/A# Patient_154#CECT of Face-Neck-Chest#left lower alveolar mass under evaluation; c/o pain in left cheek x 2-3 months
+Head and neck cancer#Known case of cancer - Followup#2B6C,2C23#Hypopharynx (Left pirifrom sinus); Larynx - Supraglottis (left aryepiglottic fold)#N/A# Patient_155#CECT of Face-Neck-Chest#Transglottic CA . For disease staging and mets
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right lower upper alveolus#N/A#  Patient_745#CECT of Face-Neck-Chest#k/c/o carcinoma right lower alveolus, post surgery, post RT and  chemotherapy LD 27/02/2-25
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- central arch#N/A#  Patient_744#CECT of Face-Neck-Chest#ca central arch, planned for central arch resection with b/l MND, PMML
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (RMT)#N/A# Patient_169#CECT of Face-Neck-Chest#Left buccal mucosa mass
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_170#CECT of Neck, Chest, Abdomen &amp; Pelvis.#k/c/o CA Left BM with gross ascites
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  left Buccal mucosa#N/A# Patient_172#CECT of Face-Neck-Chest#Case of CA left buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2B64#Oropharynx (Floor of mouth)#N/A# Patient_173#CECT of Face-Neck-Chest#c/o ulceroproliferative growth in floor of mouth.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_764#CECT of Face-Neck-Chest#K/C/O Ca RMT with complaints of acute bleeding.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_763#CECT of Face-Neck-Chest#Case of CA Nasopharynx with ulcer in hard palate now
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right alveolo buccal mucosa)#N/A# Patient_190#CECT of Face-Neck-Chest#Carcinoma right RMT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A# Patient_191#CECT of Face-Neck-Chest#supraglottis tumor T2 stage
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx - left base of the tongue#N/A#  Patient_781#CECT of Face-Neck-Chest#carcinoma left BOT, post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_780#CECT of Face-Neck-Chest#C/O carcinoma of tongue. Post op and post RT.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (left lateral border of tongue)#N/A# Patient_193#CECT of Face &amp; Neck.#CA oral cavity( left lateral border tongue)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A# Patient_194#CECT of Face-Neck-Chest#ca right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx with and recurrent disease#N/A#  Patient_784#CECT of Face-Neck-Chest#C/o Ca larynx - post total laryngectomy and bilateral MND
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (RMT)#N/A# Patient_202#CECT of Head, Face-Neck-Chest#K/C/O CA Left RMT
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue ) #N/A# Patient_203#CECT of Face-Neck-Chest#K/C/O CA BOT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_792#CECT of Face-Neck-Chest#carcinoma right buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- supraglottis (left aryepiglottic fold, left pyriform sinus, left paraepiglottic space, left pharyngeal wall)#N/A# Patient_205#CECT of Head, Neck, Chest#?Carcinoma larynx
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (buccal mucosa) #N/A# Patient_206#CECT of Face-Neck-Chest#Ca buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2D10#Thyroid gland with and recurrent disease#N/A#  Patient_796#CECT of Face-Neck-Chest#F/U/C/O PTC post total thyroidectomy USG suggestive of PT adenoma / LN recurrence
+Head and neck cancer#Known case of cancer - Followup#N/A#Primary tumour site- NA #N/A#  Patient_795#CECT of Neck, Chest, Abdomen & Pelvis.#NHL, post induction, for response assessment
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx- valleculae#N/A#  Patient_817#CECT of Face-Neck-Chest#Ca oropharynx - involving valleculae, lingual epiglottis - cT4aN1M0 - post radical CTRT (jan 25)- 1st follow-up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa with and recurrent disease#N/A#  Patient_816#CECT of head/ Face-Neck-Chest#C/O Ca left buccal mucosa with orocutaneos fistula
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- Supraglottis (Right false vocal cord)#N/A# Patient_229#CECT of Face-Neck-Chest#k/c/o ca glottis, cT3 N0M0, for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A# Patient_230#CECT of Face & Neck#k/c/o Ca right buccal mucosa, post WLE/MND.
+Head and neck cancer#Known case of cancer - Followup#2D0Y#Orbit (left medial aspect)#N/A#  Patient_820#CECT of head, Face & Neck.#K/C/O Left orbital Ewing's sarcoma s/p 16 week VAC, 2 cycles of RT (last on 6/5/25).
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_819#CECT of Face-Neck-Chest#K/C/O SCC of left buccal mucosa s/p surgery (6/7/2023 and 30/3/2024) and Post  RT and chemo .PET CT (4/2/2025)- Right cervical Ib,II-IV and right supraclavicular LN FDG uptake
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with  and recurrent disease#N/A#  Patient_838#CECT of Face-Neck-Chest#Case of CA left buccal mucosa s/p CTRT (15.01.24). Compared with previous  scan dated 17.09.24
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity#N/A#  Patient_837#CECT of Face - Neck - Chest#K/C/O HNSCC oral cavity T3N2Mx, S/P Surgery and adjuvant CTRT
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right later border of tongue#N/A# Patient_251#CECT of Face & Neck and chest#Ca right lateral border of tongue, post op
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right RMT, buccal mucosa, lateral border of tongue#N/A# Patient_252#CECT of Face-Neck-Chest#Ca right RMT, lateral border of tongue and BM s/p composite resection +MND, clinically NED
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_841#CECT of Face & Neck. Chest#unknown primary with left cervical lymphnodes post neck dissection and post
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- Right pyriformsinus#N/A#  Patient_840#CECT of Face-Neck-Chest#CA Right PFS (NKSCC) cT4aN3bM0 post radical CTRT (last dose in April 2025)
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral border of tongue#N/A# Patient_254#CECT of Face-Neck-Chest#Ca right lateral border of tongue, post treament
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (Hard palate)#N/A#  Patient_843#CECT of Face-Neck-Chest#mucoepidermoid ca hard palate post op post RT status (2019),
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx (epiglottis and preepiglottic space)with hyoid extensions#N/A#  Patient_60#CECT of Face & Neck and Chest #Ca Hypopharynx; post pall CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_63#CECT of Face & Neck and Chest #k/c of carcinoma oropharynx
+Head and neck cancer#Suspicious of malignancy#2C31#Skin (Scalp)#N/A# Patient_257#CECT of Head - Face and Neck - Chest#K/C/O SCC right scalp.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) with  and recurrent disease#N/A#  Patient_847#CECT of Face & Neck.#CA Oropharynx BOT (T4aN2cMx) post palliative RT (5 cycles) with lymph node recurrence
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis(True vocal cords)#N/A#  Patient_846#CECT of Face-Neck-Chest#K/C/O CA larynx TVC s/p radical RT (Last dose in Jan 2024)
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx - Vallecula#N/A#  Patient_874#CECT of Face-Neck-Chest#ca vallecula CT3N2BM0, planned for definite RT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx #N/A#  Patient_873#CECT of Face & Neck.#CA Oropharynx post CTRT - residual disease - surgery
+Head and neck cancer#Known case of cancer - Followup#2E0Y#Thyroid gland (Both lobes)#N/A# Patient_287#CECT of Face, Neck & Chest with Angiography of Neck.#C/o Anaplastic CA thyroid post NACT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_288#CECT of Face & Neck.#K/C/O CA oropharynx.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue left lateral border) with and recurrent disease#N/A#  Patient_877#CECT of Face-Neck-Chest#C/o Ca lateral border of tongue - cT4aN3bM0, post palliative CTRT for response
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (buccal mucosa) with and recurrent disease#N/A#  Patient_876#CECT of Face-Neck-Chest#K/C/O left buccal mucosa CA.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A# Patient_290#CECT of Face-Neck-Chest#K/C/O CA left buccal mucosa post op
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (Right tonsil)#N/A# Patient_294#CECT of Face-Neck and Chest#CA Right Tonsil. Post CTRT and post op status. To look for residual/recurrence.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx  (left nasopharyngeal wall)#N/A#Patient_111#CECT of Head, Face and Neck with Chest.#CA Nasopharynx, T1, post radical RT Posterior fossa: Normal.
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (soft palate) with and recurrent disease#N/A#  Patient_914#CECT of Face-Neck-Chest#CA Oropharynx SCC of soft palate cT4bN3bM0 Post 2 cycles of palliative chemo and RT
+Head and neck cancer#Suspicious of malignancy#XH1X21#Lymphnodes#N/A#  Patient_916#CECT of Face-Neck-Chest#K/C/O Marginal zone lymphoma with right neck swelling under evaluation. no history of treatment 
+Head and neck cancer#Known case of cancer - Followup#2D04#Orbit (left side medial aspect) with and recurrent disease#N/A#  Patient_786#CECT of Head, Face & Neck.#C/o NUT carcinoma - on OMT - for response
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A# Patient_199#CECT of Face-Neck-Chest#k/c/o ca supraglottis, diagnosed in 2020, pt defaulted for 2 years
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue on the right side) #N/A# Patient_200#CECT of Neck, Chest, Abdomen &amp; Pelvis.#Ca BOT- cT2N0M0
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_790#CECT of Face-Neck-Chest#k/c/o secretory Ca right parotid, post op (4/11/24) post RT (17/3/25), omn follow up
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue) with  and recurrent disease#N/A#  Patient_789#CECT of Face-Neck-Chest#C/O Ca tongue - Right lateral border
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right buccal mucosa)#N/A# Patient_208#CECT of Face-Neck-Chest#Ca right lower GBS; cT2N0Mx
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx #N/A# Patient_209#CECT of Face &amp; Neck and Thorax.#Ca larynx.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_798#CECT of Face-Neck-Chest#carcinoma right TVC. CT2N0M0. S/P RT.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue ) #N/A# Patient_211#CECT of Face & Neck. chest#ca base of tongue on treatment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_212#CECT of Face-Neck-Chest#Carcinoma right buccal mucosa planned for resection
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis with and recurrent disease#N/A#  Patient_801#CECT of Face-Neck-Chest#C/o SGL post radical CTRT - last dose on 4-7-24.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_214#CECT of Face & Neck.#c/o right buccal mucosa growth and pain over right side of face x 2 months.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A# Patient_215#CECT of Face, Neck and Chest with CT Carotid Angiogram#Recurrent CA left buccal mucosa, extending till RMT
+Head and neck cancer#Known case of cancer - Followup#N/A#N/A#N/A#  Patient_804#CECT of Face-Neck-Chest#C/o sinonasal carcinoma, operated in 2024, outside MRI (May 2025,  neoplastic mass in built nasal bilateral nasal cavities ) now on chemotherapy
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (Left tonsil)#N/A# Patient_217#CECT of Face-Neck-Chest#Recurrent carcinoma tonsil
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A# Patient_218#CECT of Face-Neck-Chest#Ca tongue post op
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx- left base of the tongue#N/A#  Patient_808#CECT of Face-Neck-Chest#CA left base of tongue, post CTRT on follow up.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis with  and recurrent disease#N/A#  Patient_807#CECT of Face-Neck-Chest#carcinoma supraglottis post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa and upper lip#N/A# Patient_220#CECT of Face-Neck-Chest#C/o CA left upper lip and buccal mucosa post surgery and PORT. Folow-up scan
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx with local extensions#N/A# Patient_221#CECT of Face-Neck-Chest#Ca Glottis cT1N0M0, s/p radical CTRT
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx- soft palate with and recurrent disease#N/A#  Patient_811#CECT of Face-Neck-Chest#K/C/O CA soft palate.Post CTRT. One year back, on follow up
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_810#CECT of Neck, Chest, Abdomen & Pelvis.#Case of germ cell tumor, post chemotherapy 3 cycles. Clinically minimal
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A# Patient_223#CECT of Face-Neck-Chest#Ca Glottis cT1N0M0, s/p radical CTRT
+Head and neck cancer#Known case of cancer - Followup#N/A#Salivary gland (Minor salivary gland- Right maxilla)#N/A# Patient_224#CECT of Face-Neck-Chest#adenoid cystic carcinoma right maxilla post op and RT
+Head and neck cancer#Known case of cancer - Followup#2B6Y#Oral cavity- Hard palate#N/A#  Patient_814#CECT of Face-Neck-Chest#C/O Ca minor salivary gland in hard palate, post surgery 2018( previous records  not available ) now c/o hemoptysis
+Head and neck cancer#Suspicious of malignancy#2D0Y#Orbit#N/A#  Patient_813#CECT head,neck,chest and abdomen and pelvis of#orbital alveolar soft part sarcoma in remission
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (Hard palate)#N/A#  Patient_828#CECT of Face-Neck-Chest- abdomen#C/o ca hard palate - s/p CTRT progressive disease
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A# Patient_239#CECT of Face & Neck.#CA oropharynx post radical CT RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A# Patient_240#CECT of Face-Neck-Chest#Ca glottis post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_832#CECT of Neck, Chest#CA left BM - post op (pT2N0M0) for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_831#CECT of Face-Neck-Chest#CA Left BM post op pT2N0M0 (13/09/2024)
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right RMT)#N/A#  Patient_835#CECT of Face-Neck-Chest#right MRM, Now right BM ulcer.
+Head and neck cancer#Known case of cancer - Followup#2C20#Nasal cavity#N/A#  Patient_834#N/A#K/c/o left nasal cavity adenocarcinoma,twice operated -- palliative RT (July 2022)
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A# Patient_245#CECT of Face-Neck-Chest#Ca supraglottic larynx post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx- left tonsillar foossa#N/A# Patient_246#CECT of Face-Neck-Chest#Carcinoma left tonsillar fossa, post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#  Patient_51#CECT of Face & Neck and Thorax.#Ca left PFS.
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx (with local extensions)#N/A#Patient_54#CECT of Face & Neck.#ca oropharynx recurrence.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa, left RMT)#N/A# Patient_249#CECT of Face-Neck-Chest#ca left Buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (left side of tongue)#N/A# Patient_260#CECT of Face-Neck-Chest#K/C/O CA left side of tongue and BOT (T4 N0M0). Post RT/Ct for follow up
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A# Patient_261#CECT of Face-Neck-Chest#CA glottis s/p RT (March 2024)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa) with  and recurrent disease#N/A#  Patient_850#CECT of Face & Neck.#K/C/O CA right RMT, s/p palliative RT.
+Head and neck cancer#Known case of cancer - Followup#2C20#1 Nasal cavity (Soft tissue)#N/A#  Patient_849#CECT of Face-Neck-Chest#K/C/O left nasal cavity Ca (RMS) s/p surgery and chemoradiotherapy(2016). Follow up NCCT.Clinically NAD.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  right Buccal mucosa#N/A# Patient_263#CECT of Face-Neck-Chest#Ca right buccal mucosa on chemotherapy.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity  (Left alveolus)#N/A# Patient_264#CECT of Face-Neck-Chest#Ca left upper alveolus cT2N0, o/e 3x2 cm ulcerative lesion adjacent to left premolar
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left upper alveolus#N/A#  Patient_853#CECT of Face-Neck-Chest#Ca left upper alveolus post surgery and post RT, for response evaluation.
+Head and neck cancer#Known case of cancer - Followup#2C3Z#Skin (Face)#N/A#  Patient_852#CECT of Neck, Chest#Hidradenocarcinoma of the left face post WLE with close margins
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral border of tongue#N/A# Patient_275#CECT of Face & Neck.#C/o CA right lateral border of the tongue post surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A# Patient_276#CECT of Face-Neck-Chest#CA SGL
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_865#CECT of Neck-Chest and abdomen#Follow up case of Neuroendocrine tumor; subtotal scapulectomy
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left RMT)#N/A#  Patient_864#CECT of Face-Neck-chest#carcinoma left retromolar trigone (MDSCC), post surgery (WLE + Left upper  alveolectomy  +  left mandiblectomy+ left MND ),post RT (IN feb,2025).For responce evaluation.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx - Base of the tongue#N/A#  Patient_868#CECT of Face & Neck. Chest#CA base of tongue, post CTRT in 2022, on follow up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with  and recurrent disease#N/A#  Patient_867#CECT of Face-Neck-Chest#CA left BM Post op Post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B65#Skin (sebaceous gland)#N/A#  Patient_893#CECT of Face-Neck-Chest#O/C/O left sebaceous cell carcinoma (left side of face).
+Head and neck cancer#Suspicious of malignancy#2B65#Oropharynx (right side of soft palate and uvula)#N/A#  Patient_892#CECT of Face-Neck-Chest#Ca vallecula - cT3N2a - post CTRT in 2009. O/E: UPG in soft palate and uvula.
+Head and neck cancer#Known case of cancer - Followup#2C31#Scalp#N/A#  Patient_895#CECT of Head, face-neck-chest#Marjolin ulcer of scalp.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_896#NCCT  Head.PNS and chest#Case of AMLS/P HSCT  H/o fungal sinusits. C/o brownish nasal discharge 
+Head and neck cancer#Suspicious of malignancy#2B65#Oral cavity- hard palate#N/A#  Patient_897#CECT of Face-Neck-Chest#C/o Ca left hard palate T2N0M0
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A# Patient_311#CECT of Face-Neck-Chest#CA left BM-Post op -post RT
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_312#CECT of Face-Neck-Chest#neck pnet on treatment, for response assessment
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_313#CECT of Face-Neck-Chest#Recurrent head and neck SCC
+Head and neck cancer#Suspicious of malignancy#2D10#Thyroid gland#N/A#  Patient_899#CECT of neck,Chest, Abdomen & Pelvis.#throid swelling with multiple cervical LAP
+Head and neck cancer#Known case of cancer - Followup#2D0Z#Orbit#N/A# Patient_315#CECT of Neck, Chest, Abdomen & Pelvis.#right orbital mass with right sided pleural effusion. Biopsy - Anaplastic T cell NHL.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_903#CECT of Face & Neck.#Ca Parotid
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- buccal mucosa#N/A#  Patient_902#CECT of Face-Neck-Chest#C/o Ca buccal mucosa - cT4aN1M0 - post surgery and PORT - last dose on 27-1-25
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_318#CECT of Face & Neck.#CA glottis cT1aN0M0 Post RT
+Head and neck cancer#Known case of cancer - Followup#2C30#cervical lymphnodes#N/A# Patient_319#CECT of Face-Neck-Chest#case of hodgkin's on follow up.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A# Patient_292#CECT of Face-Neck-Chest#Ca supraglottis post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (left tonsil)#N/A# Patient_296#CECT of Face-Neck-Chest#Ca oropharynx left tonsil, CT RT (last- 16/05/2024).
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_295#CECT of Face-Neck-Chest#Right maxillectomy with oro-nasal fistula
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mocosa)#N/A#Patient_328#CECT of Face-Neck-Chest#c/o ca left buccal mucosa.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity- GBS#N/A#Patient_333#CECT of Face-Neck-Chest#CA GBS, post def CTRT
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#Patient_335#CECT of Neck, Chest, Abdomen & Pelvis.#Follow up c/o neck Neuroblastoma
+Head and neck cancer#Known case of cancer - Followup#2C32#Skin- Face (Basal cell carcinoma)#N/A#Patient_337#CECT of Head and Neck#c/o basal cell carcinoma bilateral frontal bone s/p surgery
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (RMT)#N/A#Patient_338#CECT of Face-Neck-Chest#Case of Right RMT cT4bN2cM0. S/p NACT.
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear (Right EAC)#N/A#Patient_339#NCCT of Face-Neck#Case of CA Rt EAC. Post CTRT for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A#Patient_340#CECT of Face-Neck-Chest#c/o ca left buccal mucosa . Post surgery and RT to look for response assessment
+Head and neck cancer#Suspicious of malignancy#2D10#Thyroid#N/A#Patient_343#CECT of Neck, Chest, Abdomen & Pelvis.#Medullary thyroid CA, post operative  
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (upper alveolous)#N/A#Patient_344#CECT of Face-Neck-Chest#C/O Ca upper alveolus post WLE B/L SOH ND Post CT.RT (Oct, 24)
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of tongue)#N/A#Patient_345#CECT of Face-Neck-Chest#Ca BOT; post CT RT
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#Patient_346#CECT of Face & Neck.#C/O adenoid cystic ca of left submandibular  gland . Recurrence in 2023. S/p surgery . On surveillance.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#Patient_347#CECT of Neck, Chest, Abdomen & Pelvis.#right conjunctival NHL  post IFRT to right orbiton follow up
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#Patient_349#CECT of Face-Neck-Chest#K/c/o CA right parotid, S/p total parotidectomy and post RT, last in december 2024. On follow-up.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left gbs, left RMT)#N/A#Patient_350#CECT of Face-Neck-Chest#CA left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Right RMT) with  and recurrent disease#N/A#Patient_351#CECT of Face & Neck.#K/C/O CA right RMT.
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#Patient_352#CECT of Face-Neck-Chest#c/o ca nasopharynx. S/P ctrt. PT doing well.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#Patient_353#CECT of Neck-Chest#case of Ewings sarcoma left paravertevral region in cervical region.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (Tongue) with  and recurrent disease#N/A#Patient_354#CECT of Face-Neck-Chest#case of carcinoma tongue ( left lateral border) S/P WLE. 1st follow up scan.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#Patient_357#CECT of Face & Neck.#left parotid MEC  s/p total parotidectomy
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#Patient_360#CECT of Face-Neck-Chest#c.o ca supraglottis with lung mets.
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (Tongue)#N/A#Patient_361#CECT of Face-Neck-Chest#Ca left border of tongue
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#Patient_364#CECT of Face-Neck-Chest#c.o ca larynx.post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral border of tongue#N/A#Patient_373#CECT of Head-Face-Neck-Chest#C/o irregular ulcerative growth along left lateral border of tongue (approx 1 x 1cms on local examination).
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#Patient_376#CECT of Face & Neck.#c/o ca supraglottis s/p radical RT, now c/o increased hoarsness of voice
+Head and neck cancer#Known case of cancer - Followup#2B62#Oropharynx base of the tongue#N/A# Patient_317#CECT of Face-Neck-Chest#Ca Base of Tongue
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mocosa)#N/A# Patient_322#CECT of Face-Neck-Chest#K/C/O right buccal mucosa CA
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (Hardpalate)#N/A#  Patient_535#CECT of Face-Neck-Chest#? Ca palate
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_538#CECT of Face-Neck-Chest#Recurrent Ca Parotid, post surgery and RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_541#CECT of Face-Neck-Chest#carcinoma left buccal mucosa, cT4aN3bM0
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_544#CECT of Face-Neck-Chest#k/c/o right buccal mucosa  post surgery - adj RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_547#CECT of Face-Neck-Chest#Post operative carcinoma left buccal mucosa, post RT
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity- tongue#N/A#  Patient_550#CECT of Face-Neck-Chest#K/C/O Ca tongue,  post ISBT and neck radiation, now c/o pain over the left lateral border of tongue
+Head and neck cancer#Suspicious of malignancy#2B66, 2B6A,2C23#Oral cavity; Oropharynx; Larynx#N/A#  Patient_553#CECT of Face-Neck-Chest#k/c/o ca oropharynx post NACT for response assessment
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_557#CECT of Face-Neck-Chest#Case of mucoepidermoid CA of right parotid post op and PORT (2021)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  lower alveolus#N/A#  Patient_560#CECT of Face-Neck-Chest#CA lower alveolus
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  lower alveolus#N/A#  Patient_563#CECT of Face-Neck-Chest#Ca right lower alveolus
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- left lateral tongue#N/A#  Patient_566#CECT of Face-Neck-Chest#C/o CA right lateral border of tongue - Post Surgery - Post RT
+Head and neck cancer#Known case of cancer - Followup#2C30#Lymphnodes#N/A#  Patient_569#CECT of Chest, Abdomen & Pelvis.#Hodgkin lymphoma, post autologous transplant, on follow up
+Head and neck cancer#Known case of cancer - Followup#N/A#Lymphnodes#N/A#  Patient_572#NCCT of Face#K/c/o extranodal T cell /NK cell lymphoma involving nasal floor with  composite defect in palate with nasopalatal fistula
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_574#CECT  Face, Neck and Chest#N/A
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_575#CECT of Face-Neck-Chest#N/A
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (left tongue)#N/A#  Patient_578#CECT of Face-Neck-Chest#c/o CA tongue, cT4aN0M0. Operated in 2024, Post definitive CT/RT - on surveillance
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_579#CECT of Face-Neck#CA right lateral border of tongue, Operated
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right upper GBS)#N/A#  Patient_581#CECT of Face-Neck-Chest#CA RT upper GBS
+Head and neck cancer#Known case of cancer - Followup#2A81#Lymphnodes#N/A#  Patient_584#CECT of Neck, Chest, Abdomen & Pelvis.#K/C/O DLBCL of right testis
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - glottis with and recurrent disease#N/A#  Patient_585#CECT of Face-Neck-Chest#CA glottis - on treatment
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear (EAC)#N/A#  Patient_587#CECT of Head and neck#Ca  EAC, post op. Follow up.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - trans glottis with and recurrent disease#N/A#  Patient_590#CECT of Face-Neck-Chest#C/o CA trans glottis -post CTRT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity #N/A#  Patient_593#CECT of Face-Neck-Chest#K/c/o Ca lower alveolus
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_596#CECT of Face-Neck-Chest#?ca glottis
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Right lower alveolous) with  and recurrent disease#N/A#  Patient_599#CECT of Face-Neck-Chest#C/o Right lower alveolus ( c T2 N2 Mo)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa) with  and recurrent disease#N/A#  Patient_602#CECT of Face-Neck-Chest#C/o  CA right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_608#CECT of Face-Neck-Chest#C/o CA left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2D10#Thyroid with and recurrent disease#N/A#  Patient_611#CECT of Face-Neck-Chest#K/c/o PTC - Post op - recurrence twice - (second recurrence)- Previously Tracheostomy done in 2013
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right llower GBS#N/A#  Patient_522#CECT of Chest, Abdomen & Pelvis.#k/c/o Right lower GBS mass.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- buccal#N/A#  Patient_529#CECT of Face-Neck-Chest#k/c/o buccal carcinoma, on treatment
+Head and neck cancer#Known case of cancer - Followup#2D10#Thyroid#N/A#  Patient_532#CECT of Neck, Chest#Known case of papillary cell type CA thyroid, to assess extend of disease
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#Patient_388#CECT of Face & Neck and chest#Right maxilla SCC Face and neck, postop and post RT
+Head and neck cancer#Known case of cancer - Followup#2B51#Maxilla#N/A#Patient_389#CECT of Face-Neck-Chest#case of osteosarcoma maxilla, post op.
+Head and neck cancer#Suspicious of malignancy#2B65#Oral cavity (Hard palate)#N/A#Patient_391#CECT of Face-Neck-Chest#Ca Hard palate with no clinical lesion appreciable
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#Patient_392#CECT of Face & Neck.#Ca nasopharynx post Radical RT and salvage nasopharyngectomy (21.10.24).
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A#Patient_393#CECT of Face-Neck-Chest#c/o CA left buccal mucosa s/p surgery and ctrt
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- Transglottis#N/A#Patient_394#CECT of Face, Neck and Chest#CA Transglottis, pT4aN0M0.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#Patient_395#CECT of Face-Neck-Chest#Carcinoma hypopharynx on NACT
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (Hard palate)#N/A#Patient_396#CECT of Face-Neck-Chest#case of ca Hard palate, baseline evaluation.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx with  and recurrent disease#N/A#Patient_397#CECT of Head, Face-Neck-Chest#Known case of carcinoma oropharynx.
+Head and neck cancer#Suspicious of malignancy#2B61#Oropharynx (base of tongue- left side, tongue muscles and left pharyngeal wall)#N/A# Patient_399#CECT of Face-Neck-Chest#Ca BOT (cT4aNoMo), post RT.
+Head and neck cancer#Suspicious of malignancy#N/A#No evidence of malignancy#N/A# Patient_401#CECT of Neck, Chest, Abdomen & Pelvis.#Neck Sinonasal cavities: Normal
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral border of tongue#N/A# Patient_402#CECT of Face-Neck-Chest#Patient is a f/u/c/o CA lateral border of tongue. S/P WLE + MND. Patient now has left RMT lesion ? Nature
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A# Patient_403#CECT of Face-Neck-Chest#Patient is a k/c/o CA Opx/ cT3N2cMx, NKSCC.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A# Patient_404#CECT of Face-Neck-Chest#C/O Left buccal mucosa s/p surgery and salvage RT; Face-Neck
+Head and neck cancer#follow up#N/A#N/A#N/A# Patient_405#CECT of Head - Neck - Chest - Abdomen#Known case of lymphomatoid granulomatosis. Post 3 cycles of CHOP, Nivolumab. For response assessment.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx (glottis)#N/A# Patient_406#CECT of Face-Neck#Ca glottis; cT1bN0M0; status post RT. Clinical exam reveals plaque in right vocal cord
+Head and neck cancer#Suspicious of malignancy#N/A#Right external auditory canal#N/A# Patient_407#CECT of Face & Neck. Chest#CA right EAC post CT, RT, completed in Oct'23.  ^# palliative treatment
+Head and neck cancer#Suspicious of malignancy#2B68#Submandibular gland#N/A# Patient_408#CECT of Face-Neck-Chest#Patient is a k/c/o submandibular adenoid cystic CA with b/l lung mets, post op, post RT.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_409#CECT of Face-Neck-Chest#Ca oropharynx; Received radical CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A# Patient_410#CECT of Face-Neck-Chest#Patient is a k/c/o CA right buccal mucosa, S/P surgery.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A# Patient_411#CECT of Face-Neck-Chest#CA right lateral border of tongue (pT3N1); post partial glossectomy and MND  
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_412#CECT Face, Neck#Carcinoma oropharynx, right tonsil (cT4a N3b M0) s/p palliative CTRT
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (tongue on left side)#N/A# Patient_413#CECT of Face-Neck-Chest#Ca tongue for pre op staging.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_414#CECT of Face-Neck-Chest#Ca right buccal mucosa [ T4b N1 M0 ]
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_417#CECT of Face-Neck-Chest#PNET post CT
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#Patient_383#CECT of Chest, Abdomen & Pelvis.#case of Burkitt lymphoma, post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2D04#orbit (right side)#N/A#Patient_386#CECT of Head-Face-Neck-Chest#SCC in right infraorbital region; planned for WLE
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- buccal mucosa#N/A#  Patient_625#CECT of Face-Neck-Chest#ca buccal mucosa, operated, RT given
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_628#NCCT of Face-Neck-Chest#C/o Carcinoma Right Buccal T2N1Mx on  Palliative Radiotherapy LD - 27/1/25
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_634#CECT of Face-Neck-Chest#CA right lateral border of tongue, post surgery, post adjuvant RT (6/7/23). CECT for follow up. Clinically NED.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_637#CECT of Face-Neck-Chest#myoepithelial carcinoma of left parotid post surgery and RT, on follow up.
+Head and neck cancer#Known case of cancer - Followup#2C27#Thymus#N/A#  Patient_640#CECT of Neck and Chest#Thymoma post op
+Head and neck cancer#Known case of cancer - Followup#2C32#Skin (lateral wall of nose)#N/A#  Patient_643#CECT of Face & Neck.#K/C/O BCC underwent WLE (Mar, 23). C/o recurrence.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right tonsillar fossa)#N/A#  Patient_647#CECT of Face & Neck and chest.#CA left tonsil, to look for disease pretreatment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_650#CECT of Face-Neck-Chest#K/C/O Ca left buccal mucosa, PO RT last dose 13/09/2024. Response assessment after 2 months.
+Head and neck cancer#Suspicious of malignancy#2B66, 2B61#Oral cavity (floor of the mouth, tongue)#N/A#  Patient_653#CECT of Face-Neck-Chest#CA Lateral border of tongue
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_656#CECT of Face-Neck-Chest#CA right lateral border tongue, post op, PORT.
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx#N/A#  Patient_659#CECT of Face & Neck. Chest#Clinical details : Carcinoma hypopharynx post RT
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_662#CECT of Face & Neck and chest#CA Nasopharynx post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_665#CECT of Face-Neck-Chest#Carcinoma oropharynx post treatment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- RMT#N/A#  Patient_668#CECT of Face-Neck-Chest#k/c/o Ca Retromolar trigone - s/p definitive CT RT.
+Head and neck cancer#Known case of cancer - Followup#N/A#Oral cavity- left lower lip#N/A#  Patient_671#CECT of Face & Neck.#CA left lower lip post surgery and PORT
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_674#CECT of Face-Neck-Chest#CA nasopharynx, dec 2022 treated, c/o headache
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A#  Patient_677#CECT of Face & Neck and chest#Ca right lateral border of tongue, and Ca right buccal mucosa post radical radiotherapy. For comparison.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - glottis#N/A#  Patient_680#CECT of Face-Neck-Chest#CA glottis - on treatment
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_683#CECT of Face & Neck.#CA oropharynx post Chemo
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right lateral border on tongue)#N/A#  Patient_686#CECT of Face & Neck.#K/C/O CA right lateral border of tongue - post Surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_692#CECT of Face-Neck-Chest#CA Right buccal mucosa, for response assessment
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_695#CECT of Neck, Chest, Abdomen & Pelvis and Left Thigh#B NHL, off treatment
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A#  Patient_698#CECT of Face-Neck-Chest#k/c/o CA Base of tongue cT4bN3bM0 post chemoradiation
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right RMT#N/A#  Patient_701#CECT of Face-Neck-Chest#CA rt RMT cT4a N3b M0 post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with and recurrent disease#N/A#  Patient_707#CECT of Face-Neck-Chest#Carcinoma left BM, cT4N3b M0, post NACT
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_710#CECT of Face-Neck-Chest#Case of ACC left SMG post op and post RT in Nov 2023 on follow up
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_616#CECT of Face-Neck-Chest#carcinoma oropharynx
+Head and neck cancer#Suspicious of malignancy#2B6B, 2C23#Nasopharynx (left lateral wall)#N/A#  Patient_619#CECT of Face-Neck-Chest#F/U/C/O RMS right middle ear
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_622#CECT of  Face-Neck-Chest#K/C/O carcinoma oropharynx.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_891#CECT of Face-Neck-Chest#Ca right buccal mucosa [ T4b N1 M0 ]
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral border of tongue right side#N/A#  Patient_894#CECT of Face-Neck-Chest#Post operative case of carcinoma right lateral border of tongue, PORT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity#N/A#  Patient_898#CECT of Face-Neck-Chest#CA BOT post def CT RT in Jan 2025 Outside scan not brought for comparison
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_901#CECT of Face-Neck-Chest#Ca oropharynx - post radical CTRT - completed in April 2023 - no fresh
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) with and recurrent disease#N/A#  Patient_904#NCCT of Face-Neck-Chest#K/c/o CA base of tongue post RT
+Head and neck cancer#Suspicious of malignancy#2C31#Scalp#N/A#  Patient_907#CECT of Head - Face -Chest#gorlin syndrome with Scalp BCC.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#  Patient_910#CECT of Face-Neck-Chest#K/c/o CA hypopharynx. Post palliative RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity(right lower alveolus)#N/A#  Patient_912#CECT of Face, Neck#Carcinoma right lower alveolus, post surgery, post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity#N/A#  Patient_915#CECT of Face & Neck and chest#Carcinoma left lateral border tongue PORT - last dose - 11-6-24.
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (soft palate) with and recurrent disease#N/A#  Patient_920#CECT of Face-Neck-Chest#k/c/co Ca soft palate T3N1M0 post CTRT (last on 5/1/18)
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx (Left pyriform sinus)#N/A#  Patient_921#CECT of Face-Neck-Chest#C/o ca left pyriform sinus, cT2N1MO post radical CTRT 
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity(right buccal mucosa) with and recurrent disease#N/A#  Patient_922#CECT of Face-Neck-Chest#C/O ulcer in right buccal mucosa since past 6 months. O/E- Pan buccal growth with RMT involvement .
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (Right Tonsil)#N/A#  Patient_923#CECT of Face-Neck-Chest#CA right tonsil post radical CT RT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynxwith  and recurrent disease#N/A#  Patient_924#CECT of Face, Neck, Chest, Abdomen & Pelvis.#K/C/O Ca oropharynx on Cetuximab. For response assessment
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_926#CECT of Neck, Chest, Abdomen & Pelvis.#left neck fibromatosis, right thigh UPS and left thigh FAVA.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis (true vocal cord)#N/A#  Patient_927#CECT of Face-Neck-Chest#Ulceroproliferative in right true vocal cord, biopsy proven - squamous cell carcinoma,Post RT 
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx with and recurrent disease#N/A#  Patient_928#CECT of Face-Neck-Chest#Ca oropharynx post CTRT
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (tongue left lateral border)#N/A#  Patient_929#CECT of Face-Neck-Chest#Ca left lateral border of tongue
+Head and neck cancer#Known case of cancer-followup#2B6A#Oropharynx#N/A#Patient_1#(Contrast enhanced CT ) CECT of Face & Neck#Ca oropharynx( cT4aN3bM0) post CT/RT
+Head and neck cancer#Suspicious of malignancy#2B64, 2B6A, 2C23#Oral cavity (floor of mouth,extrinsic muscles of tongue); Oropharynx (vallecula); Larynx- supra glottis (aryepiglottic folds and epiglottis); Hyoid bone left side#N/A#Patient_2#N/A#Ca oropharynx
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A#Patient_4#CECT of Face, Neck & Chest.#Carcinoma oropharynx baseline scan. Face & Neck
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#Patient_6#CECT of Neck, Chest, Abdomen & Pelvis.#Ca oropharynx
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - trans glottis)#N/A#Patient_8#CECT of Face, Neck and Chest#Right PFS mass; Findings:
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#Patient_10#CECT of Face, Neck & chest #k/c/o Ca larynx; Face, Neck
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx#N/A#Patient_12#CECT of Face & Neck and Chest.#Ca oropharynx T4a No Mo; Findings:
+Head and neck cancer#Suspicious of malignancy#2B6C#Hypopharynx (Left pyriform sinus)#N/A#Patient_14#CECT of Face & Neck, Chest#Ca hypopharynx cT3N3bM0. Planned for NACT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#Patient_18#CECT of Head, Neck, Chest, Abdomen & Pelvis.#K/C/O Ca oropharynx . post palliative therapy.
+Head and neck cancer#Suspicious of malignancy#2B64,2B61#Oral cavity (floor of the mouth ); Oropharynx (base of tongue)#N/A# Patient_20#CECT of Face & Neck, chest.#carcinoma oropharyn
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_888#CECT of Face & Neck.#k/c/o Glottis (T1N0M0) Ca s/p radical RT (last on 31/1/25)
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral border of tongue#N/A#  Patient_889#CECT of Head, Face-Neck-Chest#Ca lateral border of tongue - post-op, post-RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis (left true vocal cords)#N/A#  Patient_890#CECT of Face-Neck-Chest#C/o ca glottis cT1b N0M0, to look for present disease status
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_22#CECT of Face, Neck & Chest.#Carcinoma oropharynx baseline scan.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharnyx#N/A# Patient_24#CECT of Face & Neck, chest abdomen and pelvis#c/o nasophargyngeal ca( Ct3N1Mx)
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A# Patient_26#CECT of Head and neck.#k/c/o ca hypopharynx (T3)
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- glottis#N/A# Patient_28#CECT of face Neck, Chest.#carcinoma glottis
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (Right tonsillar fossa )#N/A# Patient_30#CECT of Face & Neck and chest.#carcinoma oropharynx on follow up.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx (with local extensions) #N/A# Patient_32#CECT of Face,Neck, Chest#CA Nasopharynx post CT
+Head and neck cancer#Known case of cancer - Followup#N/A#Supraglottis#N/A# Patient_34#CECT of Face, Neck, Chest#Carcinoma supraglottis post palliative RT
+Head and neck cancer#Suspicious of malignancy#2B6D#Hypopharynx (with extensions to oropharynx, larynx, hyoid)#N/A# Patient_36#CECT of Face & Neck. Chest#Ca hypopharynx.  dysphagia to solids/liquids
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- glottis (Right vocal cord)#N/A# Patient_38#CECT of Face & Neck.#Hoarsness of voice x 3 years, Aggravated since 3 months, DL- growth seen in anterior commissure, Vocal cord mobility slightly decreased
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_40#CECT of Head,Neck and Chest.#K/c/oCarcinoma, Nasopharynx, postNACTstatus.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_42#CECT of Face, neck and chest #C/O Carcinoma oropharynx T4AN2CM0.
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#  Patient_44#CECT of Face, Neck & Chest Clinical background#Carcinoma nasopharynx on NACT followed by CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (right tonsil fossa)#N/A#  Patient_46#CECT of Face & Neck and Chest #C/O Ca Right tonsil, Clinical T4a N2c M0.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx (epiglottis and preepiglottic space)#N/A#  Patient_48#CECT of Face & Neck and Chest#Ca Hypopharynx, post pall CTRT.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx - glottis (Right vocal cord, anterior commissure)#N/A#  Patient_57#CECT of Face & Neck. #k/c/o Ca glottis. Hoarsness of voice x 3 years
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx #N/A#  Patient_66#CECT of Face, Neck, Chest #CA Nasopharynx post; CT Findings
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_75#CECT of Face, neck and chest #C/O CA left buccal mucosa on RT Findings:
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#  Patient_84#CECT of Face & Neck and chest.# C/o CA supraglottic on chemotherapy, clinically progressive disease
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#Patient_95#CECT of Face & Neck.#k/c/o CA oropharynx, post CT RT.
+Head and neck cancer#Known case of cancer - Followup#2B6A,2C23#Oropharynx (right vallecula ); Larynx (right aryepiglottic fold)#N/A#Patient_98#CECT of Face & Neck and CHest#k/c/o ca Hypopharynx post 3 cycles of NACT.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A#Patient_104#CECT of Face & Neck.#Carcinoma of left buccal mucosa (UPG involving left BM )
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - glottis #N/A#Patient_117#CECT of Face, Neck and chest.#Ca glottis (T3N0M0), post CTRT (march 23) Hypopharynx/ larynx:
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx  (base of tongue)#N/A#Patient_132#CECT of Face-Neck-Chest#CA BOT, post CTRT completed on 17/4/24, for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - Supraglottis#N/A#Patient_135#CECT of Face & Neck.#CA larynx, post- CTRT, now recurrence There is irregular approx. 20x12mm
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A#Patient_138#CECT of Neck, Chest, Abdomen & Pelvis.#c/o ca base of tongue CECT Head,Neck,Chest Head Posterior fossa: Normal.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_141#CECT of Face & Neck.#K/C/O CA Oropharynx cT3N2A.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa, involving left lower gingivobuccal sulcus, left retromolar trigone)#N/A# Patient_144#CECT of Face-Neck-Chest#Carcinoma left buccal mucosa; response evaluation.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left lateral border of the tongue)#N/A# Patient_147#CECT of Face-Neck-Chest#Non-healing ulcer in the left lateral border of tongue x 2 months.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A# Patient_150#CECT of Face-Neck-Chest#Carcinoma hypopharynx on NACT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_153#CECT of Face-Neck-Chest#CA buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_156#CECT of Face-Neck-Chest#CA oropharynx
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_159#CECT of Face-Neck-Chest#Ca left buccal mucosa post def CTRT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa, GBS)#N/A# Patient_162#CECT of Face &amp; Neck.#carcinoma right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  Righ Buccal mucosa#N/A# Patient_165#CECT of Head- Face-Neck-Chest#Right UPG growth; Head: Normal.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of tongue and vallecula )#N/A# Patient_168#CECT of Face-Neck-Chest#K/C/O CA RT BOT and vallecula.P/Definitive CTRT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_171#CECT of Face-Neck-Chest#C/O left buccal mucosa carcinoma
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_174#CECT of Face-Neck-Chest#Ca right buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (left tonsillar bed)#N/A# Patient_177#CECT of Face &amp; Neck.#A heterogenously enhancing mass measuring 2 x 3cm epicentred in the the left tonsillar
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (rleft lower GBS)#N/A# Patient_180#CECT of Face & Neck.#Ca left buccal mucosa
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_183#CECT of Face-Neck-Chest#C/o right ca buccal mucosa ?
+Head and neck cancer#Known case of cancer - Followup#2B61, 2B6A#Oropharynx (base of the tongue, left lateral pharyngeal wall of orophraynx, left vallecula)#N/A# Patient_186#CECT of Face & Neck. Chest#Ca BOT post treatment
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx - glottis#N/A# Patient_192#CECT of Face-Neck-Chest#K/C/O ca glottis, cT2N0M0, Right TVC. Planned for RT. To look for baseline extent.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue)#N/A# Patient_195#CECT of Head- Face-Neck-Chest#CA BOT post CTRT.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx#N/A#Patient_16#CECT of Neck, Chest, Abdomen & Pelvis.#Locally advanced Ca Larynx post radical CTRT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) #N/A# Patient_204#CECT of Face-Neck-Chest#Ca left buccal mucosa s/p left CR+Left MND+PMMC flap- flap loss, planned for free flap and excision of recurrence in right alveolus
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_207#CECT of Face-Neck-Chest#Ca Rt buccal alveolar complex
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) #N/A# Patient_210#CECT of Face-Neck-Chest#CA BOT, post CTRT completed on 17/4/24, for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) #N/A# Patient_213#CECT of Face-Neck-Chest#Ca left BOT p/pall CTRT
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx with extensions #N/A# Patient_216#CECT of Face-Neck-Chest#Carcinoma oropharynx, planned for palliative CT/RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity-  lleft Buccal mucosa#N/A# Patient_219#CECT of Face-Neck-Chest#Carcinoma left buccal mucosa post op
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A# Patient_222#CECT of face and neck and chest.#CA Left parotid post op and post RT
+Head and neck cancer#Suspicious of malignancy#2B30#Cervical lymphnodes#N/A# Patient_225#CECT of Neck, Chest, Abdomen & Pelvis.#Hodgkins lymphoma, stage IV s/p chemo
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A# Patient_228#CECT of Face-Neck-Chest#CA tongue post surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (RMT)#N/A# Patient_231#CECT of Face-Neck-Chest#Case of Right RMT cT4bN0M0. S/p CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity- hard palate#N/A# Patient_235#CECT of Face-Neck-Chest#post op post RT c/o carcinoma hard palate
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- left tongue#N/A# Patient_238#CECT of Face & Neck.#Ca left border of tongue
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  left Buccal mucosa#N/A# Patient_241#CECT of Head Face-Neck-Chest#CA left buccal mucosa post surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis (TVC)#N/A# Patient_244#CECT of Face-Neck-Chest#CA Left TVC Post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_247#CECT of Face-Neck-Chest#k/c/o right buccal mucosa post RT
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_248#CECT of Face-Neck-Chest#ca oropharynx post CT-RT (last date 03/01/2025)
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_250#CECT of Face-Neck-Chest#CA glotttis, post RT, on follow up.
+Head and neck cancer#Known case of cancer - Followup#2B64#Oral cavity- floor of the mouth#N/A# Patient_253#CECT of Head Face-Neck-Chest#Ca floor of mouth
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx- soft palate#N/A# Patient_256#CECT of Face-Neck-Chest#C/o Ca soft palate post Rad CTRT on follow up.
+Head and neck cancer#Known case of cancer - Followup#EE6Z#Neck#N/A# Patient_255#CECT of Neck.#Recurrent neck fibromatosis on Sorafenib.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- Buccal mucosa#N/A#  Patient_69#CECT of Face & Neck and Chest #K/c/o carcinoma; right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#  Patient_72#CECT of Neck & Chest #CA Hypopharynx T4b NO Neck:
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A# Patient_266#CECT of Face & Neck.#f/u/c o ca right submandibular gland post excision. Follow up imaging. Clinically NAD.
+Head and neck cancer#Known case of cancer - Followup#N/A#sinus (Right maxillary)#N/A# Patient_267#CECT of Face-Neck-Chest#C/o carcinoma right maxillary sinus, s/p surgery
+Head and neck cancer#Known case of cancer - Followup#N/A#Face (soft tissue tumour)#N/A#  Patient_856#CECT of Head-Face-Neck-Chest#k/c/o paramanyeal RMS (glabella), post chemo, post RT in 2016, loss to follow  up for 1 year
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_855#CECT of Face & Neck.#CA Left BM post op for response assessment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left GBS)#N/A# Patient_269#CECT of Face-Neck-Chest#C/o CA lower GBS post 4 cycles of chemotherapy
+Head and neck cancer#Known case of cancer - Followup#2C3Y#Eye (left eyelid)#N/A# Patient_270#CECT of Face-Neck-Chest#case of malignant melanoma left eyelid with lesion in left parotid and left cervical nodes.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue) with and recurrent disease#N/A#  Patient_859#CECT of Face-Neck-Chest#C/o Ca tongue post partial glossectomy and PORT. Now c/o swelling in cheek.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue) with  and recurrent disease#N/A#  Patient_858#CECT of Face-Neck-Chest#ca left lateral border of tongue, for pre op staging
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx- (Pyriform sinus)#N/A# Patient_272#CECT of Face-Neck-Chest#CA PFS, cT2N1Mo, post CTRT
+Head and neck cancer#Known case of cancer - Followup#N/A#Primary tumour site- NA#N/A# Patient_273#CECT of Face & Neck.#ca high grade MEC, S/P Sx and PORT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left lower alveolus) with  and recurrent disease#N/A#  Patient_862#CECT of Face-Neck-Chest#CA left lower alveolus post RT. On follow up.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis with  and recurrent disease#N/A#  Patient_861#CECT of Face-Neck-Chest#K/C/O Ca glottis (cT1bNoM0) s/p post radical RT (LD-30/5/2024). Previous CECT  neck  (8/11/2023)  -  Lesion  involving right TVC full,AC  and half of left TVC.  HPR - MDSCC
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A#  Patient_78#CECT of Face & Neck.#K/c/o Ca oropharynx post palliative CTRT.
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- glottis (Right vocal cord and anterior commissure)#N/A#  Patient_81#CECT of Face & Neck. #Hoarsness of voice x 3 years. Aggravated since 3 months
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A# Patient_281#CECT of Face-Neck-Chest#k/c/o metastatic nasopharyngeal carcinoma.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mocosa, left RMT, GBS)#N/A# Patient_282#CECT of Face-Neck-Chest#k/c/o ca left buccal mucosa. Post CT RT for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral border of tongue#N/A#  Patient_871#CECT of Face & Neck.#Ca right lateral border of tongue - post surgery, post RT - last dose in Jan 2025Both Orbits: Normal
+Head and neck cancer#Known case of cancer - Followup#2C20#Nasal cavity (salivary gland)#N/A#  Patient_870#CECT of Face-Neck-Chest#K/C/O adenoid cystic carcinoma of right nasal cavity. S/P surgery and RT
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_284#CECT of Face-Neck-Chest#k/c/o glottis, cT3N0Mo
+Head and neck cancer#Known case of cancer - Followup#2C3Y#Eye (left eyelid)#N/A# Patient_285#CECT of Face-Neck-Chest#C/o left sebaceous cell carcinoma of left lower eyelid.
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx (right pyriform fossa)#N/A#  Patient_87#CECT of Face, Neck, Chest. #Ca Hypopharynx post palliative RT completed
+Head and neck cancer#Suspicious of malignancy#2B6D#Left Hypopharynx with extensions#N/A#Patient_90#CECT of Face & Neck, Chest.#CA PFS post 3 cycles of NACT Paranasal sinuses/ nasal cavity:
+Head and neck cancer#Known case of cancer - Followup#2C20#Sinus (Maxillary)#N/A# Patient_307#CECT of Face & Neck.#k/c/o right maxillary ACC, Sx, PORT, on follow up.
+Head and neck cancer#N/A#N/A#N/A#N/A# Patient_308#CECT of Face-Neck-Chest#PNET, post op status
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity (Left tongue)#N/A# Patient_309#CECT of Face-Neck-Chest#Ca left tongue. Post NACT.
+Head and neck cancer#Known case of cancer - Followup#2C20#Nasal cavity#N/A#  Patient_906#CECT of Face-Neck-Chest#sinonasal adenoid cystic carcinoma Ct4N0mx, Post op /RT on follow up
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity(right RMT)#N/A#  Patient_905#CECT angio of Face & Neck.#ca right buccal mucosa, planned for surgery s/b PORT
+Head and neck cancer#Known case of cancer - Followup#N/A#Oropharynx#N/A#Patient_120#CECT of Neck, Chest#CA oropharynx on palliative CT/RT. Neck: Sinonasal cavities: Normal.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#Patient_123#CECT of Face, Neck & Chest#Carcinoma nasopharynx on NACT followed by CTRT
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx(right tonsil)#N/A#  Patient_909#CECT of Face-Neck-Chest#Ca Right tonsil - definitive RT  - last dose on 1-8-24 
+Head and neck cancer#Known case of cancer - Followup#2B68#Submandibular gland#N/A#  Patient_908#CECT of Face-Neck-Chest#C/o adenoid cystic ca of right submandibular gland
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx (vallecula)#N/A#Patient_325#CECT of Face-Neck-Chest #CA vallecula (cT3N1M0), planned for CTRT.
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx with extensions#N/A#Patient_327#CECT of Head, Face & Neck#c/o keratin positive giant cell rich tumour (sinonasal and anterior cranial fossa)
+Head and neck cancer#Known case of cancer - Followup#N/A#N/A#N/A#  Patient_911#CECT of Face-Neck#Case of mucoepidermoid Ca right parotid, post op, post RT (9/12/23). On follow
+Head and neck cancer#Suspicious of malignancy#2B66#Soft tissue tumour (Jaw)#N/A# Patient_425#CECT of Face & Neck, Chest#Left jaw synovial sarcoma, post CT/RT
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A# Patient_426#CECT of Neck, Chest, Abdomen & Pelvis.#Case of DLBCL S/P chemoradiation. On follow up
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue, right wall)#N/A# Patient_427#CECT of Face-Neck-Chest#c/o recurrent CA oropharynx, BOT. CT2N1M0, post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_428#CECT of Face-Neck-Chest#Ca Right BM post chemo 3# TPF. Response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx- base of the tongue#N/A# Patient_431#CECT of Face-Neck-Chest#CA base of tongue (T2N0M0), post RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Tongue)  with  and recurrent disease#N/A# Patient_432#CECT of Face-Neck-Chest#F/u/c/o left lateral border of tongue, post adjuvant RT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (RMT)#N/A# Patient_433#CECT of Face-Neck-Chest#Carcinoma of RMT
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_435#CECT of Face-Neck-Chest#Ewing sarcoma, post treatment completion, on observation
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis (vocal cords)#N/A# Patient_437#CECT of Face & Neck.#C/O CA vocal cord s/p RT for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right lower GBS#N/A# Patient_438#CECT of Face-Neck-Chest#Ca right lower GBS - cT3N1M0
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_440#CECT of Face-Neck-Chest#Patient is a K/C/O CA glottis - cT4aN0M0. S/P chemo.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right GBS#N/A# Patient_445#CECT of Face-Neck-Chest#Post-operative case of right GBS CA, post CTRT on follow-up.
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A# Patient_446#CECT of Face-Neck-Chest#Post-op case of FOM CA.
+Head and neck cancer#Known case of cancer - Followup#2C30#Lymphnodes (Cervical)#N/A# Patient_448#CECT of Neck, Chest, Abdomen & Pelvis.#CHL of cervical LN chain, post chemoradiation (2021).
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue)#N/A# Patient_450#CECT of Face-Neck-Chest#CA BOT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A# Patient_451#CECT of Face & Neck and chest.#Ca left buccal mucosa. RT 26/9/24
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx- base of the tongue#N/A# Patient_453#CECT of Face-Neck-Chest#Ca base of tongue post CT/RT - completed in aug 2024 - for response evaluation score.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue)#N/A# Patient_454#CECT of Face-Neck-Chest#Known case of carcinoma base of tongue. Post CTRT
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- right lateral tongue#N/A# Patient_455#CECT of Face & Neck. Suboptimal study due to streak artefacts by dentures.#Carcinoma right anterolateral border of tongue post op
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A# Patient_456#CECT of Face & Neck.#CA rt GBS - skin involvement
+Head and neck cancer#Suspicious of malignancy#N/A#Right external auditory canal#N/A# Patient_457#CECT of Face & Neck. Chest#CA right EAC post CT, RT, completed in Oct'23.  ^# palliative treatment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A# Patient_458#CECT of Face-Neck-Chest#Ca left buccal mucosa - post Sx RT
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_459#CECT of Face-Neck-Chest#F/u/c/o metastatic SCC, post-op for same in dec 2024 with flap in-situ.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A# Patient_461#CECT of Head, Neck, Chest, Abdomen & Pelvis.#metastatic neuroendocrine carcinoma
+Head and neck cancer#Suspicious of malignancy#2B6C, 2C23#Hypopharynx (left pyriform sinus); Larynx- Supraglottis & glottis#N/A# Patient_462#CECT  Face, Neck and Chest#Ca larynx, post palliative RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_421#CECT of Face-Neck-Chest#Patient presents with ulcero proliferative growth along left buccal mucosa.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left lower alveolous)#N/A# Patient_424#CECT of Face-Neck#SCC of left lower alveolus [T3 N2 M0]
+Head and neck cancer#Suspicious of malignancy#2B69#Oropharynx (tonsil)#N/A# Patient_467#CECT of Face-Neck-Chest#patient is a k/c/o CA tonsil (cT2N0M0); S/P surgery, CT. Now c/o cervical level II LN.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_468#CECT of Face-Neck-Chest#ca oropharynx post op/ RT [last 22/6/22]
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_469#CECT of Face-Neck-Chest#k/c/o Carcinoma left cheek (BCC), status - post WLE
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A# Patient_470#CECT of Face-Neck-Chest#Case of mucoepidermoid Ca right parotid, post op, post RT. For response assessment.
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_471#CECT of Neck, Chest, Abdomen & Pelvis.#c/o B-NHL / DL-BCL to look for staging
+Head and neck cancer#Known case of cancer - Followup#XH8FHC#Sinus cavity#N/A# Patient_472#CECT of Face-Neck-Chest#recurrent sinonasal inverted papilloma - post OP RT in sep 2023 - for follow up.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A# Patient_474#CECT of Face-Neck#Carcinoma left buccal mucosa post op
+Head and neck cancer#N/A#N/A#N/A#N/A# Patient_475#CECT of Face-Neck-Chest#Patient is a case of right BM CA, S/P Surgery, post op RT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A# Patient_476#CECT of Face-Neck-Chest#Patient is a k/c/o CA left buccal mucosa, S/P surgery, adj RT.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue,with and recurrent disease)#N/A#  Patient_477#CECT of Face-Neck-Chest#Ca base of tongue on Pall chemotherapy.
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx (Right vallecula)#N/A#  Patient_478#CECT of Face-Neck-Chest#CA vallecula (cT3N1M0), planned for CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_480#CECT of Head, Face & Neck.#K/c/o Ca Buccal mucosa on follow-up, surgery done in 2020
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx- Supraglottis (false vocal cords)& glottis (true focal cords)#N/A#  Patient_481#CECT of Face, Neck AND Chest#Ca larynx - post CT RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left GBS, left buccal mucosa)#N/A#  Patient_488#N/A#5 x 2 cm growth involving left GBS extending from 2nd molar to left 1 st incisor
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right GBS)#N/A#  Patient_517#CECT of Neck, Chest, Abdomen & Pelvis.#C.o CA GBS.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A#  Patient_520#CECT of Face-Neck-Chest#unknown primary . Right cervical lymphadenopathy
+Head and neck cancer#Suspicious of malignancy#N/A#Temporal bone#N/A#  Patient_526#CECT of Head, Neck, Chest, Abdomen & Pelvis.#Right Ca temporal bone
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (right tonsil)#N/A#  Patient_540#CECT of Face, Neck and Chest.#Carcinoma right tonsil -Post CTRT.(17 Feb - 11 april 2025)
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_605#CECT of Face-Neck-Chest#K/C/O pleomorphic adenoma
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (buccal mucosa) with and recurrent disease#N/A#  Patient_613#CECT of Face-Neck-Chest#k/c/o left buccal mucosa carcinoma
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_618#CECT of Face-Neck-Chest#F/u C/o Ca glottis, post-RT, last in may '24
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (right half of tongue)#N/A#  Patient_649#CECT of Face-Neck-Chest, Abdomen & Pelvis.#case of CA lateral border of tongue cT4N2bMo s/p docetaxel toxicity - Steven johnson syndorme
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_704#CECT of Face-Neck-Chest#K/C/O Ca glottis (cT2N0M0) post RT (25/2/2025- 26/3/2025).
+Head and neck cancer#Known case of cancer - Followup#2D10#Thyroid with and recurrent disease#N/A#  Patient_713#CECT of Face-Neck-Chest#C/o Ca thyroid, post thyroidectomy, c/o ulceroproliferative growth in the left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa with and recurrent disease#N/A#  Patient_812#CECT of Face-Neck-Chest#C/o ca right buccal mucosa, post Adj RT, now c.o swelling in right inferior orbital
+Head and neck cancer#Known case of cancer - Followup##Salivary gland (Right side) #N/A#  Patient_884#CECT of Face-Neck-Chest#F/C/O Right salivary gland tumor with ITF clearance and PMMC flap  reconstruction in 2020, lost to follow up for 5 yrs .
+Head and neck cancer#Suspicious of malignancy#2B51,#Mandible#N/A# Patient_464#CECT of Face-Neck-Chest#gorlin syndrome with Scalp BCC.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A# Patient_465#CECT of Face & Neck.#C/O Ca Laryngopharynx s/p CTRT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_725#CECT of Face-Neck-Chest#C/O carcinoma of right buccal mucosa.
+Head and neck cancer#N/A#N/A#N/A#N/A#  Patient_728#CECT of Neck, Chest, Abdomen & Pelvis.#C/o lymphoproliferative disorder, TLBL- baseline scan
+Head and neck cancer#Suspicious of malignancy#2B65#Oropharynx  (right side of soft palate)#N/A#  Patient_731#CECT of Face-Neck-Chest#carcinoma soft palate post NACT,response assessment
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_734#CECT of Face & Neck,chest and abdomen#Carcinoma tongue, response assessment
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx#N/A#  Patient_737#CECT of Face-Neck#K/C/O CA Nasopharynx. S/P CTRT.
+Head and neck cancer#Known case of cancer - Followup#N/A#Oral cavity- left upper alveolus#N/A#  Patient_740#CECT of Face-Neck-Chest#Ca left upper alveolus,post surgery,post RT
+Head and neck cancer#Suspicious of malignancy#2B60#Oral cavity (lip)#N/A#  Patient_743#CECT of Face-Neck-Chest#ulceroproliferative growth involving left lower lip
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right GBS#N/A#  Patient_746#CECT of Face-Neck-Chest#Case of right GBS carcinoma post surgery. Follow up scan.
+Head and neck cancer#Known case of cancer - Followup#2B67#Sinus - Maxilla with  and recurrent disease#N/A#  Patient_749#CECT of Face & Neck.#C/o ca right maxilla - post-op and RT
+Head and neck cancer#Known case of cancer - Followup#2C33#Eye (left upper eyelid)#N/A#  Patient_752#CECT of Face-Neck#Sebaceous carcinoma left upper eyelid, with recurrence in left parotid  (December 2024) - Post -op,PORT IN Feb 2025
+Head and neck cancer#Suspicious of malignancy#2B67#Parotid gland#N/A#  Patient_754#CECT of Face & Neck, Chest#Case of CA right maxilla for response assessment
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa,right RMT) with  and recurrent disease#N/A#  Patient_759#N/A#CA buccal mucosa for staging
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)with  and recurrent disease#N/A#  Patient_762#CECT of Face-Neck-Chest#C/o Ca left buccal mucosa - for response assessment (details of treatment not mentioned omn form .patitent not reachable on phone )
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right lower alveolus)#N/A#  Patient_765#CECT of Face-Neck-Chest#CA right lower alveolus (3x2 cms UPG over the right molar teeth involving the right GBS.FOR and RMT free )
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx - Right tonsillar fossa#N/A#  Patient_768#CECT of Face-Neck-Chest Suboptimal evaluation due to motion artifacts in#carcinoma righ tonsillar fossa and BOT s/p CT RT
+Head and neck cancer#Known case of cancer - Followup#2D04#Orbit (right superior orbit with extensions)with  and recurrent disease#N/A#  Patient_775#CECT of Head, Orbit, Face, Neck and Chest.#Right Orbital ERMS
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx #N/A#  Patient_779#CECT of Face & Neck, Chest#Ca oropharynx post CT and palliative RT. Last dose - 4-4-25
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_782#CECT of Face-Neck-Chest#Case of MEC left parotid post op, post RT (17/03/2025)
+Head and neck cancer#Known case of cancer - Followup#2C33#Skin- sebaceous gland with and recurrent disease#N/A#  Patient_785#CECT of Head, Neck, Chest, Abdomen & Pelvis.#C/o sebaceous gland carcinoma post multiple lines of treatment - for responce assessment
+Head and neck cancer#Known case of cancer - Followup#XH9YX6#Ear (Right Middle ear-glomus jugulotympanicum)#N/A#  Patient_788#N/A#K/C/O right glomus tumor. S/P radical radiotherapy.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity- Left buccal mucosa & RMT#N/A#  Patient_791#CECT of Face - Neck - Chest#C/O carcinoma left RMT. T2N1M0
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx with and recurrent disease#N/A#  Patient_794#CECT of Face-Neck-Chest#K/c/o Ca nasopharynx post CTRT in 2015 - remission - lost to followup. Now c/o epistaxis x 1.5 year
+Head and neck cancer#Known case of cancer - Followup#N/A#Primary tumour site- NA#N/A#  Patient_797#CECT of Neck, Chest, Abdomen & Pelvis and Left Thigh#B NHL, off treatment
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis with and recurrent disease#N/A#  Patient_809#CECT of Face-Neck-Chest#CA Glottis (T3N0M0) with paraglottic extension
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (left tonsillar fossa)#N/A#  Patient_716#CECT of Head-Face-Neck-Chest and abdomen#Carcinoma oropharynx, on OMT, response assessment
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- lateral tongue#N/A#  Patient_719#CECT of Face-Neck-Chest#k/c/o of lateral border of tongue, Post palliative RT, conventional
+Head and neck cancer#Known case of cancer - Followup#2C20#Sinus & Nasal cavity#N/A#  Patient_722#CECT of Face & Neck.#left sinonasal melanoma post surgery and post RT ( 28/1/25 - 18-3-25
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (Tonsil)#N/A#  Patient_822#CECT of Face-Neck-Chest#Carcinoma tonsil and Carcinoma lung - post CTRT for tonsil - for response assesment
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A#  Patient_823#CECT of Head, Face-Neck-Chest#Ca glottis - post-op, PORT - last dose on 28-6-24
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right lower GBS#N/A#  Patient_824#CECT of Face-Neck-Chest#Ca right lower GBS - post WLE + marginal mandibulectomy and RT - completed in May 2024.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis with and recurrent disease#N/A#  Patient_827#CECT of Face-Neck-Chest#C/o Ca glottis - cT3N0M0 - post radical CTRT (29-11-25 to 8-2-25) - for response evaluation
+Head and neck cancer#Suspicious of malignancy#2B60#Oral cavity (lip)#N/A#  Patient_830#CECT face and neck and chest#Left buccal mucosa and lip CA planned for surgery
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (lower lip)#N/A#  Patient_833#CECT of Face-Neck-Chest#CA lower lip pT4aN3b post CT RT
+Head and neck cancer#Suspicious of malignancy#2B6A#Oropharynx with extensions#N/A#  Patient_836#CECT of Face-Neck-Chest#Carcinoma tongue/ T4aN2c M0
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_839#CECT of Face, Neck and Chest#C/O parameningeal rhabdomyosarcoma, post Sx and post RT, on follow up
+Head and neck cancer#Known case of cancer - Followup#2D0Y#Orbit (left side)#N/A#  Patient_842#CECT of Orbit, Neck and Chest.#Adenoid cystic carcinoma left orbit, post op, post RT (2022), on follow up
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_845#CECT of Face & Neck.#F/U/CO Ca left parotid gland(pT4No with perineural invasion), S/P surgery and adjuvant chemotherapy,now c/o headache
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue) with  and recurrent disease#N/A#  Patient_848#CECT of Face, Neck and chest#Ca BOT post RT, On OMT, To look for response
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right RMT,right buccal mucosa)#N/A#  Patient_851#CECT of Head - Face- Neck - Chest#C/O HNSCC
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- trans glottis#N/A#  Patient_854#CECT of Face-Neck-Chest#Carcinoma transglottic larynx, Post tracheostomy, post TL
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa) with  and recurrent disease#N/A#  Patient_857#CECT of Face-Neck-Chest#C/O Ca left BM, for metastatic work up
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx #N/A#  Patient_860#CECT of Face-Neck-Chest#C/o ca oropharynx - radical CTRT, response assessment
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- Supraglottis#N/A#  Patient_863#CECT of Face-Neck-Chest#supraglottis tumor post radical CTRT, for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (buccal mucosa) with  and recurrent disease#N/A#  Patient_866#CECT of Face-Neck-Chest#C/o Ca right buccal mucosa post 3 cycles of OMT + nivolumab - last dose 1  month ago. PET  s/o 1.6x1cm  avid right BMI lession
+Head and neck cancer#Known case of cancer - Followup#2C30#Lymphnodes#N/A#  Patient_869#CECT of Face & Neck.#follow up of Hodgkin Lymphoma
+Head and neck cancer#Known case of cancer - Followup#2B65#Oropharynx (soft palate) #N/A#  Patient_872#CECT of Face & Neck.#CA soft palate T2N0M0 post RT (Jan 2025)
+Head and neck cancer#Suspicious of malignancy#2B6B#Nasopharynx#N/A#Patient_126#CECT of Head,orbit,PNS, face and neck and chest#k/c/o Ca Nasopharynx, post 3 cycles of chemotherapy.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue)#N/A#Patient_129#CECT of Face, Neck and Chest#Ca Base of tongue (T4a N2c M0).
+Head and neck cancer#follow up case#2F00#Nasal cavity & Sinus#N/A#Patient_330#CECT of Neck and Chest#Rosai Dorfman disease on radiotherapy.
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#Patient_329#CECT of Face & Neck.#K/c/o ca left parotid post op, post RT LD. Response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left buccal mucosa#N/A#  Patient_917#CECT of Face-Neck-Chest#Carcinoma left buccal mucosa post op, on follow up
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#Patient_387#CECT of Face-Neck-Chest#F/u/c/o CA hypopharynx. Post palliative RT
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A# Patient_447#CECT of Neck, Chest, Abdomen & Pelvis.#Patient is a k/c/o NHL (DLBCL)- stage IIIA, post RCHOP (6 cycles); post RT, on follow up.
+Head and neck cancer#Known case of cancer - Followup#2C3Y#Lower eyelid (left side)#N/A# Patient_449#CECT of Face-Neck-Chest#Patient is a k/c/o left lower eyelid- poorly differentiated sebaceous cell carcinoma - S/P WLE 4 times in 2014- 2023, S/P Adj CT, S/P WLE + flap surgery in Nov 2023, PORT.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A# Patient_452#CECT of Face, Neck and Chest#Metastatic adenoid cystic carcinoma. On imatinib.
+Head and neck cancer#Suspicious of malignancy#2B62#Oral cavity- right lateral tongue#N/A#  Patient_489#CECT of Face-Neck-Chest#C/O carcinoma right lateral border of tongue - 2cm x 1cm UPG on right lateral border
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx (tonsil)#N/A#  Patient_523#CECT of Face-Neck-Chest#CA b/l tonsil bilateral - post definitive CT RT
+Head and neck cancer#Known case of cancer - Followup#N/A#Ear (left EAC)#N/A#  Patient_756#N/A#K/c/o Ca left EAC, post op, on follow up.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_769#CECT face,neck thorax and abdomen#N/A
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_770#N/A#K/C/O carcinoma larynx. Post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_772#CECT of Face-Neck-Chest#K/C/O Ca tongue post OP/ RT in 2013 with current complaints of cough
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity(right RMT)#N/A#  Patient_919#CECT of Face & Neck.#K/C/O left RMT (cT4bN1M0) post NACT (LD - 20/5/2025)
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity-  right Buccal mucosa#N/A#Patient_101#CECT of Face, Neck & Chest.#K/C/O SCC of right BM and lower lip Ill defined, heterogenously
+Head and neck cancer#Known case of cancer - Followup#2B6B#Nasopharynx /recurrent disease#N/A#Patient_100#CECT of face-Neck and Chest#follow up case of CA nasopharynx post chemotherapy.
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_875#CECT of Neck, Chest, Abdomen & Pelvis.#K/C/O lymphoma under evaluation
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue left lateral border) with  and recurrent disease#N/A#  Patient_878#CECT of Face-Neck-Chest#K/C/O Ca left lateral border tongue Ca s/p surgery and RT (LD- 30/7/2024).
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue left lateral border)#N/A#  Patient_879#CECT of Face-Neck#K/C/O left border of tongue s/p op (2022) and RT is currently on chemo
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx with and recurrent disease#N/A#  Patient_880#CECT of Face-Neck-Chest-Abdomen#F/U/C/O oropharynx
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue) with and recurrent disease#N/A#  Patient_881#CECT of Face-Neck-Chest#K/C/O tongue (on lateral side right side) status post OP and post RT (last ~ 21/2/2025)  with reduced mouth opening
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_882#CECT of Neck, Chest, Abdomen & Pelvis.#K/C/O AML on D107 induction. To look for septic focus
+Head and neck cancer#Known case of cancer - Followup#2B65#Oral cavity (left sided hard palate) with and recurrent disease#N/A#  Patient_883#CECT of Head, face & Neck with chest.#K/C/O left sided hard palate mass (Adenocarinoma) s/p post op (23 oct 2024) and Post RT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mucosa)#N/A#  Patient_885#CECT of Face-Neck-Chest#C/O CA Right buccal mucosa, s/p surgery and RT on follow up
+Head and neck cancer#Known case of cancer - Followup#N/A#Temporal bone#N/A#  Patient_815#CECT of Head and Face-Neck#F/U/C/A Sq CA Left temporal region of scalp. S/p WLE and PORT in march 2024. C/O persistent pain in head.O/E - NAD
+Head and neck cancer#Known case of cancer - Followup#N/A#Unkown primary site#N/A#  Patient_818#CECT of Head, Face and Neck.#HNSCC, response evaluation.
+Head and neck cancer#Known case of cancer - Followup#2B69#Oropharynx- left tonsil#N/A#  Patient_821#CECT of Face, Neck, Chest#Ca oropharynx (left tonsil) - post radical CTRT - last dose 23-1-25 - 1st follow-up
+Head and neck cancer#Known case of cancer - Followup#N/A#Salivary gland#N/A# Patient_299#CECT of Face-Neck-Chest#Adenoid cystic carcinoma on follow up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (left buccal mocosa)#N/A# Patient_300#CECT of Face-Neck-Chest#K/c/o carcinoma oral cavity -  Left buccal mucosa P/ sx adj CRT - L/D 20 /11/24, reassessment.
+Head and neck cancer#Suspicious of malignancy#N/A#Unkown primary site#N/A# Patient_301#CECT of Face-Neck-Chest#case of B-ALL, now c/o left orbital swelling.
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mocosa)#N/A# Patient_306#CECT of Face-Neck-Chest#C/a Right buccal mucosa.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A# Patient_310#CECT of Face-Neck-Chest#k/c/o CA larynx post op, CT & RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left Buccal mucosa#N/A#Patient_370#CECT of face-Neck, Chest, Abdomen & Pelvis.#CA left buccal mucosa - alveolar complex - post composite reconstruction / flap reconstruction
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#Patient_380#CECT of Face & Neck.#c/o ca tongue s/p subtotal glossectomy. C/o trismus.
+Head and neck cancer#Known case of cancer - Followup#2B6A#Oropharynx#N/A# Patient_415#CECT of Face-Neck-Chest#carcinoma oropharynx s/p CTRT in 2021. Now c/o breathlessness and blood streaked sputum
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (left buccal mucosa)#N/A# Patient_418#CECT of Face-Neck-Chest#K/C/O Ca left buccal mucosa. On NACT for response assessment.
+Head and neck cancer#Known case of cancer - Followup#2B66#Nasopharynx#N/A# Patient_460#CECT of Face & Neck, Chest#Ca Nasopharynx post CTRT  
+Head and neck cancer#Suspicious of malignancy#2C23#Larynx#N/A# Patient_463#CECT of Face-Neck-Chest#F/u/c/o CA glottis CA (T1N0M0), post RT. For response assessment.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#  Patient_799#CECT of Face-Neck-Chest#supraglottic larynx carcinoma, T2N0M0, post RT
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity- tongue#N/A#  Patient_800#CECT of Face-Neck-Chest#C/o carcinoma tongue, cT2N1M0, preop staging
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_802#CECT of Face-Neck-Chest#Carcinoma right BM, cT3N1M0, post RT, on follow up
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa with and recurrent disease#N/A#  Patient_803#N/A#Case of carcinoma right buccal mucosa. T3N0
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (Right buccal mucosa)#N/A# Patient_189#CECT of Face-Neck-Chest#H&amp;N squamous cell carcinoma
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_198#CECT of Neck and Chest#CA Glottis T3N2bM0. Post CT/RT,  Patient on followup.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right Buccal mucosa#N/A# Patient_280#CECT  Face and NECK,Chest#Ca right buccal mucosa post RT,post sx 
+Head and neck cancer#Known case of cancer - Followup#2B6C#Hypopharynx (Right pyriform sinus)#N/A# Patient_289#CECT of Face & Neck.#CA right pyriform sinus (cT3N3M0) post two cycles of chemotherapy
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis (true vocal cords)#N/A# Patient_297#CECT of Face-Neck-Chest#k/c/o CA TVC
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- glottis#N/A# Patient_298#CECT of Face-Neck-Chest#Post op case of CA larynx (transglottic mass)
+Head and neck cancer#Suspicious of malignancy#N/A#Cervical Lymphnodes#N/A# Patient_304#CECT of Neck, Chest, Abdomen & Pelvis.#C/o grade III SVC obstruction with right cervical and parotid swelling
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_805#CECT of Face-Neck-Chest#carcinoma left parotid post superficial parotidectomy, pT2 with margine positive 
+Head and neck cancer#Known case of cancer - Followup#2B67#Parotid gland#N/A#  Patient_806#CECT of Face-Neck-Chest#carcinoma left parotid (secretory ca)
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (tongue left lateral border) with  and recurrent disease#N/A#  Patient_887#CECT of Face & Neck.#C/o right lateral border of tongue ca, post surgery and adj RT, for response assesment.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#  Patient_511#CECT of Face-Neck-Chest#K/c/o ca larynx, S/P Surgery  F/B RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left lower alveolus#N/A#  Patient_518#CECT of Face-Neck-Chest#C/o Ca Left lower alveolus (T4aN3b), Post Op, Post Adj CTRT (10-02-25 to 11-04-2025),
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity#N/A#  Patient_925#CECT of Face & Neck.#K/C/O Ca tongue (pT2N0) post op (2019) post RT (2022). Currently asymptomatic.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left lower alveolous#N/A# Patient_232#CECT of Face-Neck-Chest#Ca left lower alveolus post hemimandibulectomy.
+Head and neck cancer#Known case of cancer - Followup#2E0Y#Thyorid gland with metastasis#N/A#Patient_94#CECT of Neck, Chest, Abdomen & Pelvis.#medullary carcinoma thyroid post total thyroidectomy, liver lesion RFA on Cabozatinib.
+Head and neck cancer#Known case of cancer - Followup#2B66#oral cavity (Right buccal mucosa)#N/A#Patient_93#CECT of Face-Neck-Chest#Carcinoma right buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (base of the tongue and left pharyngeal wall)#N/A#Patient_103#CECT of Face-Neck-Chest#c/o recurrent CA oropharynx, BOT. CT2N1MO, post CTRT.
+Head and neck cancer#Known case of cancer - Followup#2B6D#Hypopharynx#N/A#Patient_106#CECT of Face & Neck and Chest#Ca Hypopharynx post pall CTRT.
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx- supraglottis#N/A#Patient_105#CECT of Face & Neck, and Chest#c/o Ca Supraglottis, post radical CT-RT Face and Neck Paranasal sinuses/ nasal cavity:
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A# Patient_259#CECT of Face-Neck-Chest#ca Base of tongue, cT2 N2cM0, post RT. Clinically NAD.
+Head and neck cancer#Known case of cancer - Followup#2D02#Eye (Retina)#N/A# Patient_262#CECT of Head, orbit and face#Retinoblastoma post treatment, now has headache
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity (Right RMT)#N/A# Patient_265#CECT of Face-Neck-Chest#k/c/o CA right RMT post CT, RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- left GBS#N/A# Patient_268#CECT of Face-Neck-Chest#ca left GBS . Follow up
+Head and neck cancer#Known case of cancer - Followup#2B62#Oral cavity (left side of the tongue)#N/A# Patient_271#CECT of Face-Neck-Chest#CA tongue left lateral border, post WLE and MND, PORT
+Head and neck cancer#Known case of cancer - Followup#N/A#Oral cavity (floor of the mouth); Oropharynx (base of the tongue)#N/A# Patient_274#CECT of Face-Neck-Chest#Ca right vocal cord, post radical CT-RT
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A# Patient_286#CECT of Face-Neck-Chest#CA right buccal muscoa, cT2N0M0
+Head and neck cancer#Known case of cancer - Followup#2B66#Oracl cavity-Left GBS#N/A# Patient_201#CECT of Face-Neck-Chest#Carcinoma left GBS for staging
+Head and neck cancer#Known case of cancer - Followup#2C23#Larynx#N/A#Patient_377#CECT of Face-Neck-Chest#ca larynx post definitive RT.
+Head and neck cancer#Known case of cancer - Followup#2B66#Oral cavity- right buccal mucosa#N/A#  Patient_554#CECT of Face-Neck-Chest#Ca right buccal mucosa post surgery, adjuvant therapy.
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx - Base of the tongue#N/A#  Patient_774#CECT of Face-Neck-Chest#carcinoma BOT, post RT
+Head and neck cancer#Suspicious of malignancy#2B66#Oral cavity (right buccal mucosa)#N/A#  Patient_776#CECT of Face-Neck-Chest#carcinoma left buccal mucosa
+Head and neck cancer#Known case of cancer - Followup#2B61#Oropharynx (Base of the tongue)#N/A# Patient_303#CECT of Face-Neck-Chest#ca base of tongue, s/p definitive RT

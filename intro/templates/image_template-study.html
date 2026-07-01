@@ -1,0 +1,216 @@
+{% load dictionary_extras %}
+{% load static %}
+<table id='table5' style="width: 100%;" class="compact table-striped table-bordered" >
+    <thead id="tableheadimage">
+        <tr style="text-align: center;background-color: #36425E; color: white; font-weight: bold;">
+            <th scope="col" style="text-align: center;">Experiment ID </th>
+            <th scope="col" style="text-align: center;">Image File Name (with path) </th>
+            <th scope="col" style="text-align: center;">Image Preview</th>
+            <th scope="col" style="text-align: center;">Image Size</th>
+        </tr>
+    </thead>
+   
+
+    <tbody style="color: black !important;" id="tablebodyimage">
+       
+         {% for images_arr in page_objimage.object_list %}
+        <tr><td align='center'>{{images_arr.Experiment_ID_Display}}</td><td>{{images_arr.images_fnm_path}}</td>
+
+            {% if images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.dcm' %}   
+                {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                {% with filename=path_parts|last %}
+                    {% with new_path=path_parts|slice:":1"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                        {% with _=new_path %}
+                        <td align='center'><img src="/ibia/{{img_file_path_abs}}{{ new_path }}" width="100" height="100"><br><a href="/ibia{{img_file_path_abs}}{{ images_arr.images_fnm_path }}" download><font color='blue'>Download Image</font></a></td>
+                        <!--td align='center'><a href="https://ibdc.dbtindia.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbtindia.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{ images_arr.images_fnm_path }}" download><font color='blue'>Download Image</font></a></td-->
+                        {% endwith %}
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.tiff1' %}
+                {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                {% with filename=path_parts|last %}
+                    {% with new_path=path_parts|slice:":-1"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-4"|add:"jpg" %}
+                        {% with _=new_path %}
+                                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% endwith %}
+			{% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.tif' or images_arr.images_fnm_path|endswith:'.tiff' %}
+                        {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+                        {% with abs_path_parts=img_file_path_abs|split:"/" %}
+                        {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                        {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                        {% with filename=path_parts|last %}
+                        {% if images_arr.images_fnm_path|endswith:'.tif' %}
+                           {% with new_path=new_path_visualize|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                                {% with _=new_path %}
+                                        <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia{{img_file_path_abs}}{{new_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><font color='blue'><img src="/ibia{% static 'images/eye.png' %}" width="40" height="20" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                                {% endwith %}
+                            {% endwith %}
+                        {% elif images_arr.images_fnm_path|endswith:'.tiff' %}
+                           {% with new_path=new_path_visualize|add:"/ConvertedImages/"|add:filename|slice:"0:-4"|add:"jpg" %}
+                                {% with _=new_path %}
+                                        <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia{{img_file_path_abs}}{{new_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><font color='blue'><img src="/ibia{% static 'images/eye.png' %}" width="40" height="20" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                                {% endwith %}
+                            {% endwith %}
+                        {% endif  %}
+
+                            {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.svs' %}
+                {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                {% with filename=path_parts|last %}
+                    {% with new_path=path_parts|slice:":2"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                        {% with _=new_path %}
+                                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.jpg' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+                    {% with _=new_path %}
+                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.JPG' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+                    {% with _=new_path %}
+                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.jpeg' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+                    {% with _=new_path %}
+                                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+            {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.png' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+            {% with abs_path_parts=img_file_path_abs|split:"/" %}
+            {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+                    {% with _=new_path %}
+                                    <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="/ibia/{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="https://ibdc.dbt.gov.in/ibia/static/images/eye.png" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                        {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+                {% elif images_arr.images_fnm_path == '' %}
+                    <td align='center'><img src="/ibia/{{ MEDIA_URL }}/thumbnail/no_image1.png" alt="Image doesn't exist on IBIA" width="100" height="100"></td>
+                {% else %}
+                    <td align='center'><img src="/ibia/{% static 'images/no_preview.png' %}" alt="Unable to preview image" width="100" height="100"><br><a href="/ibia{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                {% endif %}
+    
+                <td align='center'>{{images_arr.image_file_size}}</td></tr>
+             {% endfor %}     
+           
+        </tbody>
+
+
+    </table>
+    <ul class="pagination" >
+        {% if page_objimage.has_previous %}
+            <li class="page-item">
+                <a class="page-img bg-dark text-white" href="?page=1{% if url %}&url={{ url }}{% endif %}">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-img bg-dark text-white" href="?page={{ page_objimage.previous_page_number }}{% if url %}&url={{ url }}{% endif %}">Previous</a>
+            </li>
+        {% endif %}
+        
+        {% for page_num in page_rangeimage %}
+            <li class="page-item {% if page_num == page_objimage.number %}active{% endif %}">
+                <a class="page-img bg-dark text-white" href="?page={{ page_num }}{% if url %}&url={{ url }}{% endif %}">{{ page_num }}</a>
+            </li>
+        {% endfor %}
+        
+        {% if page_objimage.has_next %}
+            <li class="page-item">
+                <a class="page-img bg-dark text-white" href="?page={{ page_objimage.next_page_number }}{% if url %}&url={{ url }}{% endif %}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-img bg-dark text-white" href="?page={{ page_objimage.paginator.num_pages }}{% if url %}&url={{ url }}{% endif %}">Last</a>
+            </li>
+        {% endif %}
+    </ul>
+
+    <script>
+      $('.page-img').on('click', function (event) {
+    event.preventDefault();
+    
+    var url = $(this).attr('href');  // Get the full URL with query params
+    var page = new URL(url, window.location.origin).searchParams.get('page');  // Extract page from the URL
+    
+    // alert(page);  // For debugging: alert the page number
+
+    // Make the AJAX request
+    $.ajax({
+        url: url,  // Send the full URL (with all query params)
+        type: 'GET',
+        data: {
+            // Do not include the `page` here as it's already in the URL
+            table: 'Img',  // Table type is 'image' as per your code
+            url: new URLSearchParams(window.location.search).get('url')  // Include the `url` query parameter
+        },
+        success: function (response) {
+            // alert("hi");  // For debugging: confirm the success callback is hit
+            // Update the table body with the new content
+            $('#tablebodyimage').html(response.html);
+        },
+        error: function () {
+            alert('Error while loading page');
+        }
+    });
+});
+    </script>

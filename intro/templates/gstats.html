@@ -1,0 +1,306 @@
+{% extends 'base_website.html' %}
+{% load static %}
+{% block content %}
+
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <style>
+        #example, #example td, #example th {
+            color: black !important;
+        }
+    </style>
+
+    <!-- World map code start-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+      <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+      <script src="https://cdn.amcharts.com/lib/5/geodata/worldIndiaLow.js"></script>
+      <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    
+      <script src="https://www.amcharts.com/lib/5/core.js"></script>
+      <style>
+          #chartdiv {
+              width: 100%;
+              height: 600px;
+          }
+      </style>
+
+<section class="page-title">
+        
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="block">
+         
+          <ul class="list-inline">
+            <li class="list-inline-item">
+              <a href="#">Home</a>
+            </li>
+             <li class="list-inline-item">/</li>
+            <li class="list-inline-item">
+                Statistics
+            </li>
+          </ul>
+           <h1>Taxonomy / Anatomy</h1>
+        </div>
+      </div>
+    </div>
+ 
+</section>
+
+<section id="main">
+  <div class="container">
+    <br>
+
+    <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
+
+
+    <ul class="nav nav-tabs" role="tablist">        
+      
+        <li class="nav-item">
+          <a class="nav-link active" data-toggle="tab" href="#tab2" role="tab">
+            Phylum
+          </a>
+        </li>
+      
+        <li class="nav-item">
+          <a class="nav-link" data-toggle="tab" href="#tab3" role="tab">
+            Organism
+          </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#tab4" role="tab">
+              Biological Entity
+            </a>
+          </li>        
+
+      </ul>
+
+
+      <div class="tab-content mt-3">
+      
+        <!-- TAB 2 -->
+        <div class="tab-pane fade show active" id="tab2" role="tabpanel">
+          <div id="phylum_imagingChart" style="width:85%;height:430px;"></div>
+          <p style="font-size: 16px;text-align: justify; color: black;"><b>Phylum level distribution of biological images deposited at IBIA.</b></p>
+        </div>
+      
+        <!-- TAB 3 -->
+        <div class="tab-pane fade" id="tab3" role="tabpanel">
+          <div id="org_imagingChart" style="width:100%;height:500px;"></div>
+          <p style="font-size: 16px;text-align: justify; color: black;"><b>Organism-wise distribution of biological images deposited at IBIA.</b></p>
+          <div id="org_table"></div>
+        </div>
+
+        <!-- TAB 4 -->
+        <div class="tab-pane fade" id="tab4" role="tabpanel">
+            <div id="organ_imagingChart" style="width:100%;height:600px;"></div>
+            <p style="font-size: 16px;text-align: justify; color: black;"><b>Biological entity-wise distribution of biological images deposited at IBIA.</b></p>
+            <div id="organ_table"></div>
+        </div>  
+        
+      
+      </div>
+
+    <script>        
+
+        // Django variables from the view for Phylum
+        var phylum_labels = JSON.parse('{{ phylum_labels_json|escapejs }}');
+        var phylum_values = JSON.parse('{{ phylum_values_json|escapejs }}');
+
+        var phylum_data = [{
+            type: 'pie',
+            labels: phylum_labels,
+            values: phylum_values,
+            textinfo: 'label+percent',
+            insidetextorientation: 'radial',
+            hole: 0.3,  // Optional: for donut chart
+            marker: {
+                colors: ["#fd7f6f", "#7eb0d5", "#b2e061", "#bd7ebe", "#ffb55a", "#ffee65", "#beb9db", "#fdcce5", "#8bd3c7"]
+
+            }
+        }];
+
+        var phylum_layout = {
+            title: 'Total Images per Phylum',
+            //height: 500,
+            //width: 500,
+            margin: {
+                t: 50,
+                b: 50,
+                l: 50,
+                r: 50
+            }
+        };
+
+        Plotly.newPlot('phylum_imagingChart', phylum_data, phylum_layout, {responsive: true});
+
+        //Plotly.newPlot('imagingChart', data, layout);
+
+        // Django variables from the view for organims
+        var org_labels = JSON.parse('{{ org_labels_json|escapejs }}');
+        var org_values = JSON.parse('{{ org_values_json|escapejs }}');
+
+        var org_data = [{
+            type: 'bar',
+            x: org_labels,
+            y: org_values,
+            marker: {
+                color: ["#ea5545", "#7eb0d5", "#b2e061", "#bd7ebe", "#ffb55a", "#ffee65", "#beb9db", "#fdcce5", "#8bd3c7"],
+                line: {
+                    color: ["#ea5545", "#7eb0d5", "#b2e061", "#bd7ebe", "#ffb55a", "#ffee65", "#beb9db", "#fdcce5", "#8bd3c7"],
+                    width: 2
+                }
+            }
+        }];
+
+        var org_layout = {
+            title: 'Total Images per Organism',
+            xaxis: {
+                title: 'Organism',
+                tickangle: -45,
+                automargin: true
+            },
+            yaxis: {
+                title: 'Number of Images'
+            },
+            margin: {
+                b: 150,  // more space for rotated labels
+                l: 80,
+                r: 50,
+                t: 50
+            }
+        };
+
+        Plotly.newPlot('org_imagingChart', org_data, org_layout, {responsive: true});
+	//alert(org_data);
+
+	var table = "<table id='example2' border=1px; class='display' style='color: black;'><thead><tr><th align='center'>Sr. No.</th><th align='center'>Organism</th><th align='center'>No. of Images</th></tr></thead><tbody>";
+	for (var i = 0; i < org_labels.length; i++) {
+		var sr_no = i+1;
+		table += "<tr><td align='center'>"+sr_no+"</td><td><i>" + org_labels[i] + "</i></td><td align='center'>" + org_values[i] + "</td></tr>";
+	}
+	table += "</tbody></table>";
+	
+	document.getElementById("org_table").innerHTML = table;
+
+    // Django variables from the view for organs
+    var organ_labels = JSON.parse('{{ organ_labels_json|escapejs }}');
+    var organ_values = JSON.parse('{{ organ_values_json|escapejs }}');
+    organ_values = organ_values.map(v => Array.isArray(v) ? Number(v[0]) : Number(v));
+
+    /* Pie Chart Code
+    var organ_data = [{
+            type: 'pie',
+            labels: organ_labels,
+            values: organ_values,
+            textinfo: 'label+percent',
+            insidetextorientation: 'radial',
+            hole: 0.3,  // Optional: for donut chart
+            marker: {
+                colors: ["#00bfa0", "#1a53ff", "#fd7f6f", "#9b19f5", "#e60049", "#dc0ab4", "#b3d4ff", "#00bfa0", "#50e991"]
+
+            }
+    }];
+
+    var organ_layout = {
+        title: 'Total Images per Organ',
+        //height: 500,
+        //width: 500,
+        margin: {
+            t: 50,
+            b: 50,
+            l: 50,
+            r: 50
+        }
+    };
+
+    */
+    
+    var organ_data = [{
+            type: 'bar',
+            x: organ_labels,
+            y: organ_values,
+            marker: {
+                color: ["#ea5545", "#7eb0d5", "#b2e061", "#bd7ebe", "#ffb55a", "#ffee65", "#beb9db", "#fdcce5", "#8bd3c7"],
+                line: {
+                    color: ["#ea5545", "#7eb0d5", "#b2e061", "#bd7ebe", "#ffb55a", "#ffee65", "#beb9db", "#fdcce5", "#8bd3c7"],
+                    width: 2
+                }
+            }
+    }];
+
+    var organ_layout = {
+        title: 'Total Images per Organ',
+        xaxis: {
+            title: 'Organ',
+            tickangle: -45,
+            automargin: true
+        },
+        yaxis: {
+            title: 'Number of Images'
+        },
+        margin: {
+            b: 150,  // more space for rotated labels
+            l: 80,
+            r: 50,
+            t: 50
+        }
+    };
+
+    Plotly.newPlot('organ_imagingChart', organ_data, organ_layout, { responsive: true });
+
+    
+
+
+    //console.log(organ_labels);
+    //console.log(organ_values);
+
+
+    //Plotly.newPlot('organ_imagingChart', organ_data, organ_layout);
+
+
+
+	//alert(organ_data);
+
+	var table = "<table id='example3' border=1px; class='display' style='color: black;'><thead><tr><th align='center'>Sr. No.</th><th align='center'>Biological Entity</th><th align='center'>No. of Images</th></tr></thead><tbody>";
+	for (var i = 0; i < organ_labels.length; i++) {
+		var sr_no = i+1;
+		table += "<tr><td align='center'>"+sr_no+"</td><td>" + organ_labels[i] + "</td><td align='center'>" + organ_values[i] + "</td></tr>";
+	}
+	table += "</tbody></table>";
+
+ 
+	
+	document.getElementById("organ_table").innerHTML = table;
+    
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function () {            
+            Plotly.Plots.resize('phylum_imagingChart');
+            Plotly.Plots.resize('org_imagingChart');
+            Plotly.Plots.resize('organ_imagingChart');            
+        });
+
+    </script>   
+
+    <br>
+    <br>
+    <br>
+ 
+  </div>
+
+</section>
+<br>
+
+<script type="text/javascript">    
+    new DataTable('#example2');
+    new DataTable('#example3');
+</script>
+
+{% endblock %}

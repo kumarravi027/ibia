@@ -1,0 +1,55 @@
+{% extends "base_website.html" %}
+{% comment %} {% load crispy_forms_tags %} {% endcomment %}
+{% block content %}
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7; font-size: 14px;";>
+        <div id="tables">
+            <h1 class="heading">Organization Admins</h1>
+            <table class="table" id="org_admins">
+                <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">Designation</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in userList %} <!-- This user information is being taken from the user profile-->
+                <tr>
+                    {% if user.group|stringformat:"s" == 'Organization Admin' and user.user.is_active == True %}
+                    <td>{{user.first_name|add:" "|add:user.last_name}}</td>
+                    <td>{{user.email}}</td>
+                    <td>{{user.organization }}</td>
+                    <td>{{user.designation}}</td>
+                    {%endif%}
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <br>
+            <h1 class="heading">Organization Users</h1>
+            <table class="table" id="org_users">
+                <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">Designation</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in userList %}<!-- This user information is being taken from the user profile-->
+                <tr>
+                    {% if user.group|stringformat:"s" == "Organization User" and user.user.is_active == True %}
+                    <td>{{user.first_name|add:" "|add:user.last_name}}</td>
+                    <td>{{user.email}}</td>
+                    <td>{{user.organization }}</td>
+                    <td>{{user.designation}}</td>
+                    {%endif%}
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

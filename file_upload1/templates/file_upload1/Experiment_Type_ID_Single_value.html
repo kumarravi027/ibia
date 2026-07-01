@@ -1,0 +1,54 @@
+        <style type="text/css">
+                .myTable { background-color:#eee;border-collapse:collapse; }
+                .myTable th { background-color:#000;color:white;width:15%; }
+                .myTable td, .myTable th { padding:5px;border:1px solid #000; }
+        </style>
+{% for exp in results %}
+<table class="table table-bordered myTable">
+    <tr>
+        <th class="col-md-3"><b>Uploaded Sample IDs:</b></th>
+        <td class="col-md-9" colspan="3"><a href="{% url 'download_sample_ids' %}" target="_blank" style="color: #1b15dd;">Download Sample IDs?</a></td>
+    </tr>
+    <tr>
+	    <th class="col-md-3"><b>Add More Sample IDs ? <br>(If you want to add more samples to this experiment type, please enter new Sample IDs to be included.)</b></th>
+        <td class="col-md-9" colspan="3">
+            <textarea rows="4" cols="4" name="sample_ids[]" placeholder="Enter new Sample IDs to be included in this experiment type" class="form-control" style="width: 250px;" required></textarea>
+        </td>
+    </tr>
+    <tr>
+        <th class="col-md-3"><b>Experimental Design:</b></th>
+        <td class="col-md-9" colspan="3">{{exp.experimental_design}}</td>
+    </tr>
+    <tr>
+        <th class="col-md-3"><b>Acquired Images Annotation Description:</b></th>
+        <td class="col-md-9" colspan="3">{{exp.images_annotations_desc}}</td>
+    </tr>
+    <tr>
+	    <th class="col-md-3"><b>Images Type:</b><br>(Select this if you want to add more Sample IDs to this experiment type)</th>
+        <td class="col-md-9" colspan="3">
+	<select name='img_type[]' id='img_type' class="select custom-select" style="width: 250px;" required>
+            <option value=''>Please Select Images Type</option>
+            <option value='Not known'>Not known</option>
+            <option value='Original'>Original</option>
+            <option value='Derived'>Derived</option>            
+        </select>
+	</td>
+    </tr>
+    <tr align="center">
+        <th colspan="4" align="center"><b>Instrument Used to Acquire Images:</b></th>
+    </tr>
+    <tr align="center">
+        <th class="col-md-3" align="center"><b>Name</b></th>
+        <th class="col-md-3" align="center"><b>Type</b></th>
+        <th class="col-md-3" align="center"><b>Manufacturer</b></th>
+        <th class="col-md-3" align="center"><b>Model</b></th>
+    </tr>
+    <tr>
+        <td align="center">{{exp.instrument_name}}</td>
+        <td align="center">{{exp.instrument_type}}</td>
+        <td align="center">{{exp.instrument_manufacturer}}</td>
+        <td align="center">{{exp.instrument_model}}</td>
+    </tr>
+</table>
+
+{% endfor %} 

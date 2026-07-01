@@ -1,0 +1,9 @@
+Sample Type ID
+Sample Identifier*
+ICD-11 Code (patient health condition)*
+Clinical Indication*
+Age at Diagnosis
+Data Collection Duration
+De-identified Hospital ID
+De-identified Patient ID
+Gender

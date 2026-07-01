@@ -1,0 +1,37 @@
+        <style type="text/css">
+                .myTable { background-color:#eee;border-collapse:collapse; }
+                .myTable th { background-color:#000;color:white;width:15%; }
+                .myTable td, .myTable th { padding:5px;border:1px solid #000; }
+        </style>
+
+{% for study in results %}
+<table class="table table-bordered myTable">
+    <tr>
+        <th class="col-md-3"><b>Organism Name:</b></th>
+        <td class="col-md-3"> {{study.Organism_Name}}</td>
+        <th class="col-md-3"><b>Taxon ID:</b></th>
+        <td class="col-md-3"> {{study.Taxon_ID}}</td>
+    </tr>
+    <tr>
+        <th class="col-md-3"><b>Biological Entity:</b></th>
+        <td class="col-md-3"> {{study.Source_Organ}}</td>
+        <th class="col-md-3"><b>Laterality:</b></th>
+        <td class="col-md-3">{{study.Laterality}} </td>
+    </tr>
+    <tr>
+        <th class="col-md-3"><b>Source Tissue:</b></th>
+        <td class="col-md-3"> {{study.Source_Tissue}}</td>
+        <th class="col-md-3"><b>Source Cell/cell-line:</b></th>
+        <td class="col-md-3">{{study.Source_Cell}} </td>
+    </tr>
+    <tr>
+        <th class="col-md-3"><b>Cell Organelle:</b></th>
+        <td class="col-md-3"> {{study.Cell_Organelle}}</td>
+        <th class="col-md-3"><b>Add More Images:</b></th>
+        <td class="col-md-3"><input type='number' class="form-control" name='images_num[]' placeholder="Number of Images*" required> </label> </td>
+
+    </tr>
+   
+</table>
+
+{% endfor %} 

@@ -1,0 +1,3 @@
+cd /home/ibdc/ibia/
+source /root/anaconda3/bin/activate
+python3 deepzoom/deepzoom_server.py media/data/IBDCI_100003/IBIA/IBIAP_1000000010/HISTOS_1000000014/thyroid_lesions/STAGE1_BTID/ET_BTID/ET_FND/ET_FND_415.tiff

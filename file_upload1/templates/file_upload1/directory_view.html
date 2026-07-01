@@ -1,0 +1,84 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+
+
+{% block content %}
+
+
+    <link rel="stylesheet" type="text/css" href="{% static 'plugins/fontawesome/css/all.css' %}">
+    <style>
+        .folder-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .folder-thumbnail {
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+        }
+        .image-preview {
+            display: none;
+            margin-top: 10px;
+        }
+        .image-preview img {
+            width: 100px;
+            height: 100px;
+            margin-right: 10px;
+        }
+        .image-name {
+            margin-top: 5px;
+        }
+        img {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px;
+  width: 150px;
+}
+
+img:hover {
+  box-shadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
+}
+    </style>
+<body>
+    {% for folder_name, images in folders.items %}
+<div>
+    <div class="folder-row">
+        <div class="col-lg-3">
+            <i class="fas fa-folder"> {{ folder_name }}</i>
+        </div>
+    </div>
+    <div class="image-preview thumbnails" id="preview_{{ folder_name }}">
+        {% for image_name in images %}
+        <a href="{{ MEDIA_URL }}histopathology_images/BReAst_test/{{ folder_name }}/{{ image_name }}" target="_blank">
+            <img src="{{ MEDIA_URL }}histopathology_images/BReAst_test/{{ folder_name }}/{{ image_name }}" alt="{{ image_name }}">
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+   
+
+    <script>
+        document.querySelectorAll('.folder-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const preview = this.nextElementSibling;
+                if (preview.style.display === 'none') {
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            });
+        });
+    </script>
+   
+</body>
+
+
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .accordion-button {
+        font-weight: 600;
+    }
+
+    .table td:first-child {
+        width: 35%;
+        font-weight: 600;
+        background-color: #f8f9fa;
+    }
+
+    .accordion-item {
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #36425E;
+        color: #fff;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    .category-count {
+        float: right;
+        font-size: 12px;
+        color: #ddd;
+    }
+
+    @media print {
+
+        body * {
+            visibility: hidden;
+        }
+
+        #accordionPanelsStayOpenExample,
+        #accordionPanelsStayOpenExample * {
+            visibility: visible;
+        }
+
+        #accordionPanelsStayOpenExample {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+
+        .accordion-collapse {
+            display: block !important;
+        }
+
+        .btn,
+        .accordion-button::after {
+            display: none !important;
+        }
+
+        .btn-back {
+            margin-top: 15px !important;
+        }
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="row mb-3">
+        <div class="row mb-3 mt-4">
+            <div class="col-md-6">
+                <a href="javascript:history.back();" class="btn btn-outline-primary btn-sm">
+                    ← Go Back
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+
+    
+        <h3 class="mb-4">
+            Patient ID - {{ patient.1 }}
+        </h3>
+
+        {% if category_data %}
+
+        {% for category_name, category in category_data %}
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapse{{ forloop.counter }}">
+
+                    {{ category_name }}
+
+                </button>
+            </h2>
+
+            <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+
+                    <table class="table table-bordered">
+
+                        {% for field in category.fields|dictsort:"t_head_order" %}
+                        <tr>
+                            <td>{{ field.variable }}</td>
+                            <td>{{ field.value }}</td>
+                        </tr>
+                        {% endfor %}
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+        {% else %}
+
+        <div class="alert alert-warning">
+            No patient data found.
+        </div>
+
+        {% endif %}
+
+</div>
+
+{% endblock %}

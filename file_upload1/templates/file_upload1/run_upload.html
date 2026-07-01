@@ -1,0 +1,118 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% load static %}
+
+
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+   
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'run_upload' %}">Step 5: Upload Images</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 6: Uploaded Images Status</a>
+        </li>
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title"> Step 5: Upload Images</h2>
+        </div>
+        
+        <div class="row">
+
+                <div class="col-md-10">
+
+                    <br><br><br>
+
+          {% for users_ftp_arr in db_data %}                        
+
+		{% if users_ftp_arr.reviewer_status == 'A' %}
+		<p>Dear User, your FTP credentials are given below, please us the credentials to upload the images directory/folder (in <b>unzipped format only</b>) on IBIA server through any FTP client such as FileZilla.<br> 
+
+		<ul>
+			<li><a href='https://filezilla-project.org/download.php?type=server' target='_blank'><font color='blue'>Click to Download FileZilla for Linux</font></a></li>
+			<li><a href='https://filezilla-project.org/download.php?platform=win64' target='_blank'><font color='blue'>Click to Download FileZilla for Windows</font></a></li>
+		</ul>
+
+		</p>
+
+                    <table class="demo cell-border dataTable" id="example" align="center" width="100%" border=1px;>
+			<thead>
+				<tr bgcolor='#00ffff'><th style='text-align: center;'>Host (Port: 21)</th><th style='text-align: center;'>Username</td><th style='text-align: center;'>Password</th></tr>
+			</thead>
+
+			<tbody>
+
+                        <tr><td style='text-align: center;'>14.139.42.247</td><td style='text-align: center;'>{{users_ftp_arr.ftp_username}}</td><td style='text-align: center;'>{{users_ftp_arr.ftp_password}}</td></tr>
+			</tbody>
+
+                    </table>
+		    <br><p>After FTP login through a FTP client, the submitter will land in the IBIA server space assigned to him/her as shown in the Figure given below. Thereafter, please check images upload status by click at:-> <button type="button" class="btn btn-primary"><a href="{% url 'upload_status' %}" style="color:inherit">Step 6: Uploaded Images Status</a></button> </p>
+		    <img src="/static/images/IBIA_FTP_help.png" width="85%"><br><br>
+		    <p>The submitter must upload the images containing main directory/folder within the automatically created Study Accession directory/folder space on IBIA storage.  After uploading the images, please check images upload status by click at:-> <button type="button" class="btn btn-primary"><a href="{% url 'upload_status' %}" style="color:inherit">Step 6: Uploaded Images Status</a></button>
+		    </p>
+
+			    <br>
+
+			    <p>For any further assistance, please feel free to contact us at <a href="mailto:ibiasupport@ibdc.rcb.res.in"><font color='blue'>ibiasupport@ibdc.rcb.res.in</font></a></p>
+		    <br><br><br>
+		    <br><br><br>
+
+
+		{% elif users_ftp_arr.reviewer_status == 'NA' %}
+
+		<p style="color: red;">You haven't got Review Committee's approval to upload your data on IBIA. <br>Please contact the site administrator for more details at <a href="mailto:ibiasupport@ibdc.rcb.res.in"><font color='blue'>ibiasupport@ibdc.rcb.res.in</font></a></p>
+
+		{% endif %}
+
+          {% endfor %}
+
+                </div>
+
+        </div>
+            
+    </div>
+
+    <script type="text/javascript">
+	new DataTable('#example'{
+	    info: false,
+	    ordering: false,
+	    paging: false
+	});
+    </script>
+
+
+{% endblock %}
+

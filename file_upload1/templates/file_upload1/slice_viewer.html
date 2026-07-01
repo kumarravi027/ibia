@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IBIA Slice Viewer - {{ patientid }}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:#0e0e0e;
+font-family:"Segoe UI",Arial,sans-serif;
+overflow:hidden;
+}
+
+.top-bar{
+position:fixed;
+top:0;
+left:0;
+height:70px;
+width:100%;
+background:linear-gradient(90deg,#003366,#0059b3);
+color:white;
+display:flex;
+align-items:center;
+padding:0 30px;
+z-index:1000;
+}
+
+.viewer-container{
+display:flex;
+margin-top:70px;
+height:calc(100vh - 70px);
+}
+
+.thumbnail-gallery{
+width:230px;
+background:#f4f6f8;
+padding:10px;
+overflow-y:auto;
+border-right:2px solid #ddd;
+}
+
+.thumbnail{
+cursor:pointer;
+background:white;
+border-radius:10px;
+padding:6px;
+margin-bottom:12px;
+box-shadow:0 2px 6px rgba(0,0,0,0.25);
+}
+
+.thumbnail:hover{ transform:scale(1.05); }
+
+.thumbnail img{
+width:100%;
+border-radius:8px;
+}
+
+.thumbnail.active{
+border:3px solid #007bff;
+background:#e9f3ff;
+}
+
+.main-viewer{
+flex:1;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+#mainImage{
+width:99%;
+height:99%;
+object-fit:contain;
+transition:transform 0.1s, filter 0.2s;
+}
+
+.header{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:12px;
+background:rgba(0,0,0,0.75);
+padding:10px 16px;
+border-radius:40px;
+z-index:20;
+}
+
+.header button{
+background:linear-gradient(145deg,#1e88e5,#1565c0);
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.brightness-panel{
+position:absolute;
+bottom:25px;
+left:20px;
+width:240px;
+padding:18px;
+border-radius:16px;
+background:linear-gradient(180deg,#0b1622,#111d2b);
+border:2px solid #1f6feb;
+box-shadow:0 0 18px rgba(31,111,235,0.3);
+color:white;
+z-index:999;
+}
+
+.bc-title{
+text-align:center;
+font-weight:700;
+font-size:14px;
+color:#58a6ff;
+margin-bottom:16px;
+}
+
+.bc-group{
+margin-bottom:16px;
+}
+
+.bc-label{
+font-size:12px;
+color:#c9d1d9;
+margin-bottom:6px;
+}
+
+.bc-buttons{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.bc-buttons button{
+background:linear-gradient(145deg,#2a3440,#37424f);
+color:#e6edf3;
+border:none;
+border-radius:10px;
+padding:7px 0;
+font-size:12px;
+cursor:pointer;
+transition:0.25s;
+}
+
+.bc-buttons button:hover{
+transform:scale(1.05);
+}
+
+.bc-buttons button.active{
+background:linear-gradient(145deg,#1f6feb,#3b82f6);
+box-shadow:0 0 12px rgba(88,166,255,0.9);
+}
+
+
+.slice-slider{
+position:absolute;
+right:80px;
+top:25%;
+width:30px;
+height:550px;
+background:#0d1117;
+border-radius:20px;
+border:1px solid #1f6feb;
+}
+
+.slider-knob{
+width:24px;
+height:24px;
+background:#58a6ff;
+border-radius:50%;
+position:absolute;
+cursor:grab;
+}
+
+.viewer-back-btn{
+position:absolute;
+left:20px;
+top:20px;
+background:#2ea043;
+color:white;
+padding:8px 14px;
+border-radius:8px;
+text-decoration:none;
+z-index:25;
+}
+
+#sliceLabel{
+position:absolute;
+bottom:18px;
+right:22px;
+padding:8px 18px;
+border-radius:12px;
+font-weight:600;
+font-size:14px;
+color:white;
+background:rgba(5,12,20,0.85);
+border:2px solid #58a6ff;
+box-shadow:0 0 10px rgba(88,166,255,0.6);
+backdrop-filter:blur(6px);
+}
+
+/* ================= SCROLL ================= */
+.scroll-btn {
+    position: absolute;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    background: #1f6feb;
+    color: white;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+.scroll-up { top: 45%; }
+.scroll-down { top: 55%; }
+
+</style>
+</head>
+
+<body>
+{% load dictionary_extras %}
+<div class="top-bar">
+<h4>IBIA Slice Viewer: {{ patientid|last_two_dirs }}</h4>
+</div>
+
+{% if images %}
+<div class="viewer-container">
+
+<!-- LEFT PANEL -->
+<div class="thumbnail-gallery">
+{% for img in images %}
+<div class="thumbnail" onclick="showSlice({{ forloop.counter0 }}, this)">
+    {% comment %}<!--img src="/{{ img }}"--> {% endcomment %}
+<img src="{% url 'secure_image' img|sign_path %}">
+<div class="text-center mt-1">Slice {{ forloop.counter }}</div>
+</div>
+{% endfor %}
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="main-viewer">
+
+<!--a href="/patients/{{ patientid }}/" class="viewer-back-btn">⬅ Back</a-->
+
+<div class="header">
+<button onclick="zoomIn()">🔍+ Zoom</button>
+<button onclick="zoomOut()">🔍− Zoom</button>
+<button onclick="resetZoom()">♻ Reset</button>
+<button onclick="toggleCine()" id="cineBtn">▶ Cine</button>
+<button onclick="saveSnapshot()">📸 Shot</button>
+<button onclick="toggleFullscreen()">⛶ Full</button>
+</div>
+
+<div class="brightness-panel">
+<div class="bc-title">🩻 Image Controls</div>
+
+<div>
+Brightness
+<div class="bc-buttons brightness-btns">
+<button data-val="50">50%</button>
+<button data-val="75">75%</button>
+<button data-val="100" class="active">100%</button>
+<button data-val="130">130%</button>
+<button data-val="160">160%</button>
+<button data-val="200">200%</button>
+</div>
+</div>
+
+<div style="margin-top:10px;">
+Contrast
+<div class="bc-buttons contrast-btns">
+<button data-val="80">Low</button>
+<button data-val="100" class="active">Normal</button>
+<button data-val="140">High</button>
+</div>
+</div>
+</div>
+
+<img id="mainImage">
+<div id="sliceLabel"></div>
+</div>
+
+<div class="slice-slider" id="slider">
+<div class="slider-knob" id="knob"></div>
+</div>
+
+</div>
+{% endif %}
+
+<button class="scroll-btn scroll-up" onclick="showImage(currentIndex-1)">⬆</button>
+<button class="scroll-btn scroll-down" onclick="showImage(currentIndex+1)">⬇</button>
+<button class="scroll-btn scroll-up"
+onclick="showSlice(currentIndex-1, document.querySelectorAll('.thumbnail')[currentIndex-1])">⬆</button>
+
+<button class="scroll-btn scroll-down"
+onclick="showSlice(currentIndex+1, document.querySelectorAll('.thumbnail')[currentIndex+1])">⬇</button>
+
+<script>
+const IMAGES=[{% for img in images %}"/ibia{% url 'secure_image' img|sign_path %}",{% endfor %}];
+
+let currentIndex=0;
+let zoomLevel=1;
+let cineInterval=null;
+let currentBrightness=100;
+let currentContrast=100;
+
+function showSlice(index, thumb){
+if(!IMAGES[index]) return;
+
+const img=document.getElementById("mainImage");
+	//alert(IMAGES[index]);
+img.src=IMAGES[index]+"?t="+Date.now();
+document.getElementById("sliceLabel").innerText = "Slice " + (index + 1) + " / " + IMAGES.length;
+
+currentIndex=index;
+applyZoom();
+applyBC();
+
+const thumbnails=document.querySelectorAll(".thumbnail");
+thumbnails.forEach(t=>t.classList.remove("active"));
+
+if(thumb){
+    thumb.classList.add("active");
+
+    /* ⭐ NEW: Scroll selected thumbnail to upper/visible area */
+    thumb.scrollIntoView({
+        behavior:"smooth",
+        block:"start"   // <-- Upper side
+    });
+}
+
+updateKnob();
+}
+
+/* AUTO LOAD */
+window.onload=()=>{
+const thumbs=document.querySelectorAll(".thumbnail");
+const params=new URLSearchParams(window.location.search);
+
+const sliceParam=params.get("slice");
+if(sliceParam!==null && thumbs[sliceParam]){
+showSlice(parseInt(sliceParam),thumbs[sliceParam]);
+return;
+}
+
+const SELECTED_IMAGE=params.get("image");
+if(SELECTED_IMAGE){
+const targetPNG=decodeURIComponent(SELECTED_IMAGE).replace(".dcm",".png");
+for(let i=0;i<IMAGES.length;i++){
+if(IMAGES[i].endsWith(targetPNG)){
+showSlice(i,thumbs[i]);
+return;
+}
+}
+}
+
+if(thumbs.length>0) showSlice(0,thumbs[0]);
+};
+
+/* ZOOM */
+function applyZoom(){
+document.getElementById("mainImage").style.transform=`scale(${zoomLevel})`;
+}
+function zoomIn(){ zoomLevel+=0.15; applyZoom();}
+function zoomOut(){ zoomLevel-=0.15; applyZoom();}
+function resetZoom(){ zoomLevel=1; applyZoom();}
+
+/* BRIGHTNESS + CONTRAST */
+function applyBC(){
+document.getElementById("mainImage").style.filter=
+`brightness(${currentBrightness}%) contrast(${currentContrast}%)`;
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+
+document.querySelectorAll(".brightness-btns button").forEach(btn=>{
+btn.addEventListener("click", function(){
+currentBrightness=this.dataset.val;
+document.querySelectorAll(".brightness-btns button").forEach(b=>b.classList.remove("active"));
+this.classList.add("active");
+applyBC();
+});
+});
+
+document.querySelectorAll(".contrast-btns button").forEach(btn=>{
+btn.addEventListener("click", function(){
+currentContrast=this.dataset.val;
+document.querySelectorAll(".contrast-btns button").forEach(b=>b.classList.remove("active"));
+this.classList.add("active");
+applyBC();
+});
+});
+
+});
+
+/* CINE */
+function toggleCine(){
+const btn=document.getElementById("cineBtn");
+if(cineInterval){
+clearInterval(cineInterval);
+cineInterval=null;
+btn.innerText="▶ Cine";
+}else{
+cineInterval=setInterval(()=>{
+showSlice((currentIndex+1)%IMAGES.length,
+document.querySelectorAll(".thumbnail")[(currentIndex+1)%IMAGES.length]);
+},150);
+btn.innerText="⏸ Cine";
+}
+}
+
+/* SNAPSHOT */
+function saveSnapshot(){
+const img=document.getElementById("mainImage");
+const link=document.createElement("a");
+link.href=img.src;
+link.download="slice.png";
+link.click();
+}
+
+/* FULLSCREEN */
+function toggleFullscreen(){
+if(!document.fullscreenElement)
+document.documentElement.requestFullscreen();
+else document.exitFullscreen();
+}
+
+/* SLIDER */
+const slider=document.getElementById("slider");
+const knob=document.getElementById("knob");
+let dragging=false;
+
+knob.onmousedown=()=>dragging=true;
+document.onmouseup=()=>dragging=false;
+
+document.onmousemove=e=>{
+if(!dragging) return;
+const r=slider.getBoundingClientRect();
+let y=Math.max(0,Math.min(e.clientY-r.top,r.height-knob.offsetHeight));
+knob.style.top=y+"px";
+
+const index=Math.round((y/(r.height-knob.offsetHeight))*(IMAGES.length-1));
+showSlice(index,document.querySelectorAll(".thumbnail")[index]);
+};
+
+function updateKnob(){
+const r=slider.getBoundingClientRect();
+knob.style.top=(currentIndex/(IMAGES.length-1))*(r.height-knob.offsetHeight)+"px";
+}
+
+/* ================= MOUSE SCROLL SLICE NAVIGATION ================= */
+document.querySelector(".main-viewer").addEventListener("wheel", function(e){
+
+e.preventDefault();
+
+let newIndex;
+
+if(e.deltaY > 0){
+    newIndex = currentIndex + 1;   // Scroll Down → Next Slice
+} else {
+    newIndex = currentIndex - 1;   // Scroll Up → Previous Slice
+}
+
+if(newIndex >= 0 && newIndex < IMAGES.length){
+    showSlice(newIndex, document.querySelectorAll(".thumbnail")[newIndex]);
+}
+
+},{ passive:false });
+
+</script>
+
+</body>
+</html>
+

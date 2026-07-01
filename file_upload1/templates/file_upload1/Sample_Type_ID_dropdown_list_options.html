@@ -1,0 +1,5 @@
+<option value="" selected>Please Select / Generate Sample Type ID</option>
+<option value="">Generate New Sample Type ID</option>
+{% for study in results %}
+<option value="{{study.Project_ID}}#{{ study.Study_ID }}#{{study.Sample_Type_ID}}">{{ study.Sample_Type_ID_Display }}</option>
+{% endfor %} 

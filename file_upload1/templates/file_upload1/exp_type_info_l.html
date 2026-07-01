@@ -1,0 +1,248 @@
+
+{% extends "base_dashboard.html" %}
+{% load dictionary_extras %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.3/css/dataTables.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.1/css/buttons.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <script src="{% static 'js/dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/dataTables.buttons.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script>
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'review_status_user' %}">Step 3: IBIA Review Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 4: Register New Samples</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'sample_display' %}">Display Sample Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 5: Register New Experiments</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_display' %}">Display Experiment Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Step 6: Upload Images</a>
+        </li>
+        {% comment %} <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'generate_template' %}">Step 2: Generate/Download Template</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 3: Upload Data</a>
+        </li> {% endcomment %}
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Submitted Experiment Records:</h2>
+            <!--small>Fields marked as * are required</small-->
+        </div>
+
+            <br><br>
+
+	<style type="text/css">
+		.myTable { background-color:#eee;border-collapse:collapse; }
+		.myTable th { background-color:#000;color:white;width:10%; }
+		.myTable td, .myTable th { padding:5px;border:1px solid #000; }
+	</style>
+
+	    <div style="margin-top: 25px;">
+
+	<table width=100%; align="center" class="myTable">
+
+            <thead align='center'>
+
+		<tr><th>Project ID</th><th>Study ID</th><th>Experiment Type ID</th><!--th>Image</th><th>Experimental Design</th><th>Acquired Images Annotation Description</th--><th>Instrument Name</th><th>Instrument Type</th><th>Manufacturer</th><th>Model</th></tr>
+
+            </thead>
+
+            <tbody>
+		
+		{% for exp_data_browse_arr in experiments_common_arr %}
+
+                {% comment %}
+                    <tr><td align='center'>{{exp_data_browse_arr.Project_ID}}</td><td align='center'>{{exp_data_browse_arr.Study_ID}}</td><td align='center'>{{exp_data_browse_arr.Sample_ID}}</td><td align='center'>{{exp_data_browse_arr.Experiment_ID_Display}}</td><td align='center'><img src="{{ MEDIA_URL }}histopathology_images/{{exp_data_browse_arr.images_fnm_path}}" width="150" height="150" /></td><!--td align='center'>{{exp_data_browse_arr.experimental_design}}</td><td align='center'>{{exp_data_browse_arr.images_annotations_desc}}</td--><td align='center'>{{exp_data_browse_arr.instrument_name}}</td><td align='center'>{{exp_data_browse_arr.instrument_manufacturer}}</td><td align='center'>{{exp_data_browse_arr.instrument_model}}</td></tr>
+                {% endcomment %}
+
+                    <tr><td align='center'>{{exp_data_browse_arr.Project_ID}}</td><td align='center'>{{exp_data_browse_arr.Study_ID}}</td><td align='center'>{{exp_data_browse_arr.Experiment_Type_ID_Display}}</td><!--td align='center'>{{exp_data_browse_arr.experimental_design}}</td><td align='center'>{{exp_data_browse_arr.images_annotations_desc}}</td--><td align='center'>{{exp_data_browse_arr.instrument_name}}</td><td align='center'>{{exp_data_browse_arr.instrument_type}}</td><td align='center'>{{exp_data_browse_arr.instrument_manufacturer}}</td><td align='center'>{{exp_data_browse_arr.instrument_model}}</td></tr>
+
+                {% endfor %}
+
+            </tbody>
+
+            </table>
+
+    </div>
+
+	    <div style="margin-top: 25px;">
+
+		    {% for exp_data_browse_arr in experiments_common_arr %}
+
+	<table width=100%; align="center" class="myTable">
+
+	        <thead align='center'>
+
+			<th>Experimental Design Summary</th>
+		</thead>
+            <tbody>
+		    <tr><td>{{exp_data_browse_arr.experimental_design}}</td></tr>
+            </tbody>
+            </table>
+
+	    <br>
+
+	<table width=100%; align="center" class="myTable">
+
+	        <thead align='center'>
+
+			<th>Acquired Images Annotation Description</th>
+		</thead>
+            <tbody>
+		    <tr><td>{{exp_data_browse_arr.images_annotations_desc}}</td></tr>
+            </tbody>
+            </table>
+
+		    {% endfor %}
+    
+	    </div>
+        <div style="margin-bottom: 5px; margin-top: 10px;">
+            <a href="{% url 'download_exp_excel' exp_typ_id %}" class="btn btn-success">
+                Download Full Excel Data
+            </a>
+        </div>
+	    <div style="margin-top: 5px;">
+
+            <table border=1px; width=100%; align="center" class="table table-bordered table-striped">
+
+            <thead>
+
+		    	<tr>
+
+                                    <td>
+                                        <b>Experiment ID</b>
+                                    </td>
+                                    {% for key, value in exp_customized_fld_nm_arr.items %}
+
+                                        <td>
+                                            <b>
+                                               {{value}}
+                                            </b>
+                                        </td>
+
+                                    {% endfor %}
+
+                           </tr>
+
+            </thead>
+
+           
+            
+            <tbody style="text-align: top;">
+                {# Iterate over page_obj. Each loop gives you the ID and Display Name #}
+                {% for k0e, display_name in page_obj %}
+                    <tr>
+                        <td valign='top'>
+                            {# Use the ID for the row label #}
+                            {{ k0e }}
+                        </td>
+                        
+                        {% for key, value in exp_customized_fld_nm_arr.items %}
+                            <td valign='top'>
+                                {# Build the lookup key: ID#FieldCode #}
+                                {% with k0e|add:'#'|add:key as fldvl2 %}
+                                    {# Use your 'access' filter to get the value from the dictionary #}
+                                    {{ exp_ids_with_fld_codes_values|access:fldvl2|default:"N/A" }}
+                                {% endwith %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+
+		<tr>
+
+                                    <td>
+                                        <b>Experiment ID</b>
+                                    </td>
+                                    {% for key, value in exp_customized_fld_nm_arr.items %}
+
+                                        <td>
+                                            <b>
+                                               {{value}} 
+                                            </b>
+                                        </td>
+
+                                    {% endfor %}
+
+                 </tr>
+
+            </tfoot>
+
+            </table>
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white" href="?page=1">First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+            
+                {% for page_num in page_range %}
+                    <li class="page-item {% if page_num == page_obj.number %}active{% endif %}">
+                        <a class="page-link bg-dark text-white" href="?page={{ page_num }}">{{ page_num }}</a>
+                    </li>
+                {% endfor %}
+            
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                    </li>
+                {% endif %}
+            </ul>
+	    </div>
+            
+    </div>
+
+
+{% endblock %}
+

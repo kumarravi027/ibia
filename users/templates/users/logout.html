@@ -1,0 +1,13 @@
+{% extends "base_website.html" %}
+{% block content %}
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7; font-size: 14px;";>
+        <h2 class="heading">You have been logged out</h2>
+        <div class='border-top pt-3'>
+           
+            <small class="text-muted">
+                <a href="{% url 'login' %}">Log In Again</a>                  
+            </small>
+        </div>
+    </div>
+
+{% endblock content %}

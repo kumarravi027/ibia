@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IBIA: DICOM Viewer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: black;
+    color: white;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #0b1d2d, #020b13);
+    padding: 14px;
+    border-right: 2px solid #1f6feb;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: #58a6ff;
+}
+
+/* ================= BEAUTIFIED THUMBNAIL ================= */
+.thumbnail {
+    background: #e6e6e6;
+    padding: 10px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 3px solid transparent;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.thumbnail:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+}
+
+.thumbnail.active {
+    border: 3px solid #58a6ff;
+    box-shadow: 0 0 18px #58a6ff;
+}
+
+.thumb-img-box {
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.thumb-img-box img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: 0.3s;
+}
+
+.thumbnail:hover .thumb-img-box img {
+    transform: scale(1.03);
+}
+
+.thumb-label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* ================= VIEWER ================= */
+.viewer {
+    flex: 1;
+    position: relative;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#dicomImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+/* ================= HEADER ================= */
+.header {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(145deg, #0d1117, #161b22);
+    padding: 12px 22px;
+    border-radius: 40px;
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+    border: 1px solid #1f6feb;
+}
+
+.header button {
+    background: linear-gradient(145deg, #1f6feb, #388bfd);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.header button:hover { background: #58a6ff; }
+
+/* ================= BACK ================= */
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    z-index: 100;
+    background: linear-gradient(145deg, #238636, #2ea043);
+    padding: 7px 16px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+/* ================= SLICE LABEL ================= */
+.slice-label {
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+    background: rgba(0,0,0,0.7);
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #58a6ff;
+}
+
+/* ================= SCROLL ================= */
+.scroll-btn {
+    position: absolute;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    background: #1f6feb;
+    color: white;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+.scroll-up { top: 45%; }
+.scroll-down { top: 55%; }
+
+/* ================= BRIGHTNESS / CONTRAST ================= */
+.brightness-panel {
+    position: absolute;
+    bottom: 85px;
+    left: 20px;
+    width: 220px;
+    background: linear-gradient(180deg, #0d1117, #161b22);
+    border: 1px solid #1f6feb;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.bc-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #58a6ff;
+    margin-bottom: 12px;
+}
+
+.bc-group span { font-size: 11px; color: #c9d1d9; }
+
+.bc-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.bc-buttons button {
+    background: linear-gradient(145deg, #21262d, #30363d);
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 6px 0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.bc-buttons button.active,
+.bc-buttons button:hover {
+    background: #1f6feb;
+    box-shadow: 0 0 10px rgba(88,166,255,0.8);
+}
+
+/* ================= SLIDER ================= */
+.slice-slider {
+    position: absolute;
+    right: 80px;
+    top: 25%;
+    width: 30px;
+    height: 550px;
+    background: rgba(13,17,23,0.9);
+    border-radius: 20px;
+    border: 1px solid #1f6feb;
+}
+
+.slider-knob {
+    width: 24px;
+    height: 24px;
+    background: #58a6ff;
+    border-radius: 50%;
+    position: absolute;
+    cursor: grab;
+}
+</style>
+</head>
+
+<body>
+    
+    {% load dictionary_extras %}
+
+<div class="sidebar">
+    <h2>SLICES</h2>
+    {% for image in images %}
+    <div class="thumbnail" onclick="showImage({{ forloop.counter0 }})">
+
+        <div class="thumb-img-box">
+            {% comment %}<!--img src="/{{ img }}"--> {% endcomment %}
+            <img src="{% url 'secure_image' image|sign_path %}">
+        </div>
+
+        <div class="thumb-label">
+            Slice {{ forloop.counter }}
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+<div class="viewer">
+
+<div class="header">
+    <button onclick="zoomIn()">🔍+ Zoom</button>
+    <button onclick="zoomOut()">🔍− Zoom</button>
+    <button onclick="resetZoom()">♻ Reset</button>
+    <button id="cineBtn" onclick="toggleCine()">▶ Cine</button>
+    <button onclick="saveSnapshot()">📸 Shot</button>
+    <button onclick="toggleFullscreen()">⛶ Full</button>
+</div>
+
+<!--a class="back-btn" href="{% url 'patient_list' %}">← Back</a-->
+
+<img id="dicomImage" src="/{{ images.0 }}">
+<div class="slice-label" id="sliceLabel"></div>
+
+<button class="scroll-btn scroll-up" onclick="showImage(currentIndex-1)">⬆</button>
+<button class="scroll-btn scroll-down" onclick="showImage(currentIndex+1)">⬇</button>
+
+<div class="brightness-panel">
+<div class="bc-title">🩻 Image Controls</div>
+
+<div class="bc-group">
+<span>Brightness</span>
+<div class="bc-buttons brightness-btns">
+<button data-val="50">50%</button>
+<button data-val="75">75%</button>
+<button data-val="100" class="active">100%</button>
+<button data-val="130">130%</button>
+<button data-val="160">160%</button>
+<button data-val="200">200%</button>
+</div>
+</div>
+
+<div class="bc-group">
+<span>Contrast</span>
+<div class="bc-buttons contrast-btns">
+<button data-val="80">Low</button>
+<button data-val="100" class="active">Normal</button>
+<button data-val="140">High</button>
+</div>
+</div>
+</div>
+
+<div class="slice-slider" id="slider">
+<div class="slider-knob" id="knob"></div>
+</div>
+
+</div>
+
+<script>
+const images=[{% for image in images %}"/ibia{% url 'secure_image' image|sign_path %}",{% endfor %}];
+let currentIndex=0, scale=1, cineInterval=null;
+let currentBrightness=100, currentContrast=100;
+
+const img=document.getElementById("dicomImage");
+const sliceLabel=document.getElementById("sliceLabel");
+const slider=document.getElementById("slider");
+const knob=document.getElementById("knob");
+
+function showImage(i){
+    if(i<0||i>=images.length) return;
+    currentIndex=i;
+    img.src=images[i];
+    resetZoom();
+    updateUI();
+}
+
+function updateUI(){
+    sliceLabel.innerText=`Slice ${currentIndex+1} / ${images.length}`;
+
+    const thumbnails=document.querySelectorAll(".thumbnail");
+
+    thumbnails.forEach((t,i)=>{
+        t.classList.toggle("active",i===currentIndex);
+
+        if(i===currentIndex){
+            t.scrollIntoView({behavior:"smooth",block:"start"});
+        }
+    });
+
+    updateKnob();
+}
+
+function zoomIn(){ scale+=0.2; img.style.transform=`scale(${scale})`; }
+function zoomOut(){ if(scale>0.4){scale-=0.2; img.style.transform=`scale(${scale})`;} }
+function resetZoom(){ scale=1; img.style.transform="scale(1)"; }
+
+function toggleCine(){
+    const b=document.getElementById("cineBtn");
+    if(cineInterval){ clearInterval(cineInterval); cineInterval=null; b.innerText="▶ Cine"; }
+    else{ cineInterval=setInterval(()=>showImage((currentIndex+1)%images.length),200); b.innerText="⏸ Pause"; }
+}
+
+function toggleFullscreen(){
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+}
+
+function saveSnapshot(){
+    const a=document.createElement("a");
+    a.href=img.src;
+    a.download="snapshot.png";
+    a.click();
+}
+
+function applyBC(){
+    img.style.filter=`brightness(${currentBrightness}%) contrast(${currentContrast}%)`;
+}
+
+document.querySelectorAll(".brightness-btns button").forEach(btn=>{
+    btn.onclick=()=>{
+        currentBrightness=btn.dataset.val;
+        document.querySelectorAll(".brightness-btns button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        applyBC();
+    };
+});
+
+document.querySelectorAll(".contrast-btns button").forEach(btn=>{
+    btn.onclick=()=>{
+        currentContrast=btn.dataset.val;
+        document.querySelectorAll(".contrast-btns button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        applyBC();
+    };
+});
+
+let dragging=false;
+knob.onmousedown=()=>dragging=true;
+document.onmouseup=()=>dragging=false;
+
+document.onmousemove=e=>{
+    if(!dragging) return;
+    const r=slider.getBoundingClientRect();
+    let y=Math.max(0,Math.min(e.clientY-r.top,r.height-knob.offsetHeight));
+    knob.style.top=y+"px";
+    showImage(Math.round((y/(r.height-knob.offsetHeight))*(images.length-1)));
+};
+
+function updateKnob(){
+    const r=slider.getBoundingClientRect();
+    if(images.length>1){
+        knob.style.top=(currentIndex/(images.length-1))*(r.height-knob.offsetHeight)+"px";
+    }
+}
+
+updateUI();
+
+document.querySelector(".viewer").addEventListener("wheel",e=>{
+    e.preventDefault();
+    showImage(e.deltaY>0?currentIndex+1:currentIndex-1);
+},{passive:false});
+</script>
+
+</body>
+</html>

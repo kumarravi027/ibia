@@ -1,0 +1,190 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.3/css/dataTables.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.1/css/buttons.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">    
+
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <!--script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script-->
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>    
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" defer></script>    
+
+    <script src="{% static 'js/dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/dataTables.buttons.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script>
+
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Step 5: Upload Images</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 6: Uploaded Images Status</a>
+        </li>
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Submitted Study Records:</h2>
+            <!--small>Fields marked as * are required</small-->
+        </div>                        
+            
+            <br><br>
+
+            <table border=1px; width=100%; align="center" id="example" class="display">
+
+            <thead>
+
+                <tr><th style="text-align: center;">Study Accession</th><th style="text-align: center;">Study Title</th><th style="text-align: center;">Summary</th><th style="text-align: center;">Keywords</th><th style="text-align: center;">Imaging Type</th><th style="text-align: center;">Imaging Sub-type</th><th style="text-align: center;">No. of Study Participants</th><th style="text-align: center;">Release Date</th><th style="text-align: center;">Edit</th>
+                    <th style="text-align: center;">Activate/Deactivate Data Share Link</th><!--th>Source Cell</th><th>No. of Images</th--></tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for study_data_browse_arr in study_data_browse %}
+
+                    <tr valign='top'>
+			    <td align='center'>
+				    {% if study_data_browse_arr.submitter_status == 'S' %}
+				    <a href="study_details/{{study_data_browse_arr.study_id }}/"><font color='blue'>{{study_data_browse_arr.study_id}}</font></a><br>
+				    <a href="study_details_print/{{study_data_browse_arr.study_id }}/" target="_blank"><font color='blue'>(Print Records)</font></a><br>
+				    <a href="images_url/{{study_data_browse_arr.study_id }}/" title="You can share Study/Image data with selected users through a one time, randomly generated URL."><font color='blue'>(Share Data ?)</font></a><br>
+				    {% else %}
+				    	{{study_data_browse_arr.study_id}} 
+				    {% endif %}
+
+			    </td><td align='center'>{{study_data_browse_arr.title}}</td>
+                <td align='justify'>
+                    <div class="show-read-more">
+                        <p class="content">  {{study_data_browse_arr.summary}}</p>
+                    </div>
+                   
+                </td> 
+                <td align='center'>{{study_data_browse_arr.keywords}}</td>
+                      
+                    <td align='center'>
+
+                    {% for key, value in imaging_types_arr.items %}
+                        {% if key == study_data_browse_arr.Imaging_Type_ID %}
+                            {{value}}
+                        {% endif %}
+
+                    {% endfor %}
+
+                    </td>
+
+                    <td align='center'>{{study_data_browse_arr.modality_subtype}}</td><td align='center'>{{study_data_browse_arr.participant}}</td><td align='center'>{{study_data_browse_arr.release_date}}</td><!--td align='center'>{{study_data_browse_arr.release_date}}</td><td align='center'>{{study_data_browse_arr.Source_Cell}}</td><td align='center'>{{study_data_browse_arr.Number_of_Images}}</td-->
+                        {% if study_data_browse_arr.study_id in img_val_status_arr %}
+				<td align='center'>Edit not allowed</td>
+                        {% else %}
+				<td align='center'>
+                    <a href="{% url 'study_update' pk=study_data_browse_arr.id %}" class="btn btn-primary">Edit </a>
+                    
+                </td>
+                
+
+                        {% endif %}
+                        <td align='center'>
+                        {% if study_data_browse_arr.study_id in study_with_activated_stat_arr %}
+                            <a href="{% url 'study_deactivate_share' pk=study_data_browse_arr.study_id %}" class="btn btn-primary">Deactivate</a>
+                        {% else %}
+			    <a href="{% url 'images_url' study_data_browse_arr.study_id %}" class="btn btn-primary">Activate Now</a>
+                        {% endif %}
+                            
+                        </td>
+		   </tr>
+                {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+
+                <tr><th style="text-align: center;">Study Accession</th><th style="text-align: center;">Study Title</th><th style="text-align: center;">Summary</th><th style="text-align: center;">Keywords</th><th style="text-align: center;">Imaging Type</th><th style="text-align: center;">Imaging Sub-type</th><th style="text-align: center;">No. of Study Participants</th><th style="text-align: center;">Release Date</th><th style="text-align: center;">Edit</th><th style="text-align: center;">Activate/Deactivate Data Share Link</th><!--th>Source Cell</th><th>No. of Images</th--></tr>
+
+            </tfoot>
+
+            </table>          
+         
+            
+        </form>       
+        
+    </div>
+
+<script type="text/javascript">   
+
+new DataTable('#example', {
+    layout: {
+        topStart: {
+            buttons: ['copy', 'csv', 'excel', 'print']
+        }
+    }
+});
+
+    $(document).ready(function() {
+        var maxLength = 300;
+            $(".show-read-more").each(function(){
+                var content = $(this).find('.content').text();
+                if($.trim(content).length > maxLength){
+                    var trimmedContent = content.substring(0, maxLength);
+                    var remainingContent = content.substring(maxLength);
+                    $(this).find('.content').empty().html(trimmedContent + '<span class="ellipsis">...</span><span class="more-text" style="display: none;">' + remainingContent + '</span>');
+                    $(this).append('<a href="#" class="read-more" style="color: #9f2b2b;">Read more</a>');
+                }
+            });
+            
+            $(".read-more").click(function(){
+                var $container = $(this).closest('.show-read-more');
+                var $moreText = $container.find('.more-text');
+                var $ellipsis = $container.find('.ellipsis');
+                $moreText.toggle();
+                $ellipsis.toggle();
+                $(this).text(function(i, text){
+                    return text === "Read more" ? "Read less" : "Read more";
+                });
+                return false;
+            });
+    } );
+   
+</script>
+
+<style>
+    .ellipsis {
+        display: inline;
+    }
+    .more-text {
+        display: none;
+    }
+</style>
+
+{% endblock %}

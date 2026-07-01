@@ -1,0 +1,14 @@
+ 2335  rm media/upload_sample_excel_files/*
+ 2337  rm media/study_additional_files/*
+ 2340  rm -rf media/project_additional_files/*
+ 2344  rm media/ethics_statement/*
+ 2348  rm media/Master_Instrument/*
+ 2350  rm media/Master_Sample_Exp/*
+ 2354  rm media/thumbnail/*
+ 2355  rm -rf media/thumbnail/*
+ 2358  rm media/tmp_sample_templates/*
+ 2361  rm  media/tmp_sample_templates/*
+ 2363  rm media/tmp_sample_templates_filled/*
+ 2366  rm media/download_sample_ids/*
+ 2369  rm media/tmp_exp_templates/*
+ 2372  rm media/tmp_experiment_templates_filled/*

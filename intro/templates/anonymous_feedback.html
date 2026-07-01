@@ -1,0 +1,443 @@
+{% extends "base_website.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid text-black mt-0" id="metaform2">
+  <div class="col-lg-12">
+    <br>
+    <h2 class="form_title">IBIA Feedback</h2>
+    <small>
+      <span style="color:#ef4444">
+        Share your thoughts on IBIA. Fields marked with <span style="color:#ef4444">*</span> are required.
+      </span>
+    </small>
+  </div>
+  <br>
+
+  <form id="ibiaFeedbackForm" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Progress indicator -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <div class="muted" id="anon-count">Required answered: 0 / 0</div>
+        <div class="progress" style="height: 10px; background-color: #e9ecef;">
+          <span id="anon-progress"
+                style="display: block; height: 100%; background-color: #ff6984; transition: width 0.4s ease;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timestamp -->
+    <div class="form-row">
+      <div class="form-group col-md-4">
+        <label for="timestamp_display">Timestamp</label>
+        <input type="text" id="timestamp_display" name="timestamp_display" class="form-control" readonly>
+        <input type="hidden" id="timestamp_iso" name="timestamp_iso">
+        <small class="form-text text-muted">
+          Auto-generated in Asia/Kolkata (IST). ISO is submitted with +05:30 offset.
+        </small>
+      </div>
+    </div>
+
+    <!-- Name / Affiliation -->
+    <div class="form-row">
+      <div class="form-group col-md-4">
+        <label for="name">Name <span class="text-muted">(optional)</span></label>
+        <input id="name" name="name" type="text" class="form-control" placeholder="Your name (optional)">
+      </div>
+      <div class="form-group col-md-4">
+        <label for="affiliation">Affiliation <span class="text-muted">(optional)</span></label>
+        <input id="affiliation" name="affiliation" type="text" class="form-control"
+               placeholder="Institution, lab, company (optional)">
+      </div>
+    </div>
+
+    <!-- Q1: What did you use today -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <label>1. What did you use today?<span style="color:red">*</span></label>
+        <div class="checkgrid" style="margin: 5px 0;">
+          <label class="inline"><input type="checkbox" name="used[]" value="Search"> Search</label>
+          <label class="inline"><input type="checkbox" name="used[]" value="Data submission"> Data submission</label>
+          <label class="inline"><input type="checkbox" name="used[]" value="Download"> Download</label>
+          <label class="inline"><input type="checkbox" name="used[]" value="Documentation"> Documentation</label>
+          <label class="inline">
+            <input type="checkbox" id="used_other_chk" name="used[]" value="Other"> Other
+          </label>
+        </div>
+        <input type="text" id="used_other_text" name="used_other" class="form-control"
+               placeholder="If 'Other', specify"
+               style="display:none;margin-top:8px;">
+      </div>
+    </div>
+
+    <hr style="width: 80%; margin: 20px 0; border-top: 1px solid #dee2e6;">
+
+    <!-- Q2: Ratings -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <label>2. How was your experience?<span style="color:red">*</span></label>
+        <small class="form-text text-muted mb-2">1 = poor, 5 = very good</small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-10"
+           style="border: 1px solid #dee2e6; border-radius: 0.25rem; padding: 15px; margin-bottom: 20px;">
+
+        {% comment %} Data accuracy {% endcomment %}
+        <div class="form-row" style="margin-top: 5px;">
+          <div class="form-group col-md-12 d-flex align-items-center" style="margin-bottom: 10px;">
+            <label style="margin-right: 15px; margin-bottom: 0; min-width: 150px; font-weight: 600;">
+              Data accuracy<span style="color:red">*</span>
+            </label>
+            <div class="scale d-flex align-items-center">
+              {% for i in "12345" %}
+                <input type="radio" id="acc-{{ i }}" name="data_accuracy" value="{{ i }}" required
+                       style="vertical-align: middle; width: 1.5em; height: 1.5em; margin-right: 2px;">
+                <label for="acc-{{ i }}" style="margin-right: 15px; vertical-align: middle;">{{ i }}</label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} Ease of use {% endcomment %}
+        <div class="form-row" style="margin-top: 5px;">
+          <div class="form-group col-md-12 d-flex align-items-center" style="margin-bottom: 10px;">
+            <label style="margin-right: 15px; margin-bottom: 0; min-width: 150px; font-weight: 600;">
+              Ease of use<span style="color:red">*</span>
+            </label>
+            <div class="scale d-flex align-items-center">
+              {% for i in "12345" %}
+                <input type="radio" id="ease-{{ i }}" name="ease_of_use" value="{{ i }}" required
+                       style="vertical-align: middle; width: 1.5em; height: 1.5em; margin-right: 2px;">
+                <label for="ease-{{ i }}" style="margin-right: 15px; vertical-align: middle;">{{ i }}</label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} Speed {% endcomment %}
+        <div class="form-row" style="margin-top: 5px;">
+          <div class="form-group col-md-12 d-flex align-items-center" style="margin-bottom: 10px;">
+            <label style="margin-right: 15px; margin-bottom: 0; min-width: 150px; font-weight: 600;">
+              Speed<span style="color:red">*</span>
+            </label>
+            <div class="scale d-flex align-items-center">
+              {% for i in "12345" %}
+                <input type="radio" id="spd-{{ i }}" name="speed" value="{{ i }}" required
+                       style="vertical-align: middle; width: 1.5em; height: 1.5em; margin-right: 2px;">
+                <label for="spd-{{ i }}" style="margin-right: 15px; vertical-align: middle;">{{ i }}</label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} Clarity {% endcomment %}
+        <div class="form-row" style="margin-top: 5px;">
+          <div class="form-group col-md-12 d-flex align-items-center" style="margin-bottom: 0;">
+            <label style="margin-right: 15px; margin-bottom: 0; min-width: 150px; font-weight: 600;">
+              Clarity of information<span style="color:red">*</span>
+            </label>
+            <div class="scale d-flex align-items-center">
+              {% for i in "12345" %}
+                <input type="radio" id="clar-{{ i }}" name="clarity" value="{{ i }}" required
+                       style="vertical-align: middle; width: 1.5em; height: 1.5em; margin-right: 2px;">
+                <label for="clar-{{ i }}" style="margin-right: 15px; vertical-align: middle;">{{ i }}</label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr style="width: 80%; margin: 20px 0; border-top: 1px solid #dee2e6;">
+
+    <!-- Q3: Issues -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <label for="issues">
+          3. Did you face any issue? <span class="text-muted">(briefly describe)</span>
+        </label>
+        <textarea id="issues" name="issues" maxlength="600" rows="3" class="form-control"
+                  placeholder="Describe the issue and steps to reproduce"></textarea>
+        <small class="form-text text-muted">Max 600 chars</small>
+      </div>
+    </div>
+
+    <!-- Q4: Improvement -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <label for="improvement">4. What's one improvement you'd like to see?</label>
+        <textarea id="improvement" name="improvement" maxlength="600" rows="3" class="form-control"
+                  placeholder="Your top suggestion"></textarea>
+        <small class="form-text text-muted">Max 600 chars</small>
+      </div>
+    </div>
+
+    <hr style="width: 80%; margin: 20px 0; border-top: 1px solid #dee2e6;">
+
+    <!-- Q5: Recommend -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <label>5. Would you recommend IBIA to others?<span style="color:red">*</span></label>
+        <div class="checkgrid" style="margin: 5px 0;">
+          <label class="inline"><input type="radio" name="recommend" value="Yes" required> Yes</label>
+          <label class="inline"><input type="radio" name="recommend" value="Maybe" required> Maybe</label>
+          <label class="inline"><input type="radio" name="recommend" value="No" required> No</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- reCAPTCHA -->
+    <div class="form-row">
+      <div class="form-group col-md-10">
+        <div class="g-recaptcha" data-sitekey="{{ RECAPTCHA_SITE_KEY }}" data-theme="light"></div>
+        <small class="form-text text-muted" style="margin-top: 5px;">
+          This site is protected by reCAPTCHA and the Google
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.
+        </small>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions" style="margin: 20px 0 20px 0;">
+      <input type="submit" class="btn btn-dark" value="Submit">
+      <input type="reset" class="btn btn-secondary" value="Reset" id="resetBtn">
+    </div>
+
+  </form>
+</div>
+
+<!-- Google reCAPTCHA v2 API -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form          = document.getElementById('ibiaFeedbackForm');
+    const usedOtherChk  = document.getElementById('used_other_chk');
+    const usedOtherText = document.getElementById('used_other_text');
+    const countEl       = document.getElementById('anon-count');
+    const barEl         = document.getElementById('anon-progress');
+    const tsDisp        = document.getElementById('timestamp_display');
+    const tsIso         = document.getElementById('timestamp_iso');
+    const STORAGE_KEY   = 'IBIA_MIN_FEEDBACK';
+
+    if (!form) return;
+
+    // --- IST timestamp ---
+    function setISTTimestamp() {
+      if (!tsDisp || !tsIso) return;
+
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).formatToParts(now).reduce((acc, p) => {
+        acc[p.type] = p.value;
+        return acc;
+      }, {});
+
+      const y  = parts.year;
+      const m  = parts.month;
+      const d  = parts.day;
+      const hh = parts.hour;
+      const mm = parts.minute;
+      const ss = parts.second;
+
+      tsDisp.value = `${y}-${m}-${d} ${hh}:${mm}:${ss} IST`;
+      tsIso.value  = `${y}-${m}-${d}T${hh}:${mm}:${ss}+05:30`;
+    }
+
+    // --- "Other" toggle for Q1 ---
+    function bindUsedOther() {
+      if (!usedOtherChk || !usedOtherText) return;
+      const toggle = () => {
+        if (usedOtherChk.checked) {
+          usedOtherText.style.display = 'block';
+        } else {
+          usedOtherText.style.display = 'none';
+          usedOtherText.value = '';
+        }
+      };
+      usedOtherChk.addEventListener('change', toggle);
+      toggle();
+    }
+
+    // --- LocalStorage: load + save (simple, no checkboxes) ---
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.entries(saved).forEach(([name, val]) => {
+          const els = form.elements[name];
+          if (!els) return;
+
+          if (els instanceof RadioNodeList) {
+            const r = form.querySelector(`input[name="${name}"][value="${CSS.escape(val)}"]`);
+            if (r) r.checked = true;
+          } else if ('value' in els) {
+            els.value = val;
+          }
+        });
+      } catch (e) {
+        console.warn('IBIA feedback: failed to load saved data', e);
+      }
+    }
+
+    function saveToStorage() {
+      const data = {};
+      Array.from(form.elements).forEach(el => {
+        if (!el.name) return;
+
+        if (el.type === 'radio') {
+          if (el.checked) data[el.name] = el.value;
+        } else if (el.tagName === 'TEXTAREA' ||
+                   el.tagName === 'SELECT'   ||
+                   el.type === 'text'        ||
+                   el.type === 'email') {
+          if (el.value && el.value.trim()) {
+            data[el.name] = el.value.trim();
+          }
+        }
+        // Intentionally skipping checkboxes (used[]) so reset is clean.
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn('IBIA feedback: failed to save data', e);
+      }
+    }
+
+    // --- Progress bar for required fields ---
+    const requiredNames = new Set();
+    form.querySelectorAll('[required]').forEach(el => {
+      if (el.name) requiredNames.add(el.name);
+    });
+    // Special: checkbox group "used[]"
+    requiredNames.add('used[]');
+
+    function updateProgress() {
+      if (!countEl || !barEl) return;
+
+      let filled = 0;
+      const total = requiredNames.size || 0;
+
+      requiredNames.forEach(name => {
+        const group = form.querySelectorAll(`[name="${name}"]`);
+        if (!group || group.length === 0) return;
+
+        let isFilled = false;
+
+        if (group.length > 1) {
+          // radio / checkbox group
+          isFilled = Array.from(group).some(el => el.checked);
+        } else {
+          const el = group[0];
+          if (el.value && el.value.trim()) isFilled = true;
+        }
+
+        if (isFilled) filled++;
+      });
+
+      countEl.textContent = `Required answered: ${filled} / ${total}`;
+      const pct = total ? Math.round((filled / total) * 100) : 0;
+      barEl.style.width = pct + '%';
+    }
+
+    // --- Validation on submit ---
+    function validateOnSubmit(evt) {
+      // Q1: at least one used[]
+      const usedBoxes = form.querySelectorAll('input[name="used[]"]');
+      const anyUsed   = Array.from(usedBoxes).some(b => b.checked);
+      if (!anyUsed) {
+        evt.preventDefault();
+        alert('Please select at least one option in "What did you use today?"');
+        if (usedBoxes[0]) usedBoxes[0].focus();
+        return;
+      }
+
+      // Ratings (friendly error, even though they're required)
+      const ratingNames = ['data_accuracy', 'ease_of_use', 'speed', 'clarity'];
+      const missing = ratingNames.filter(name => {
+        return !form.querySelector(`input[name="${name}"]:checked`);
+      });
+      if (missing.length > 0) {
+        evt.preventDefault();
+        alert('Please rate all items in section 2 (Data accuracy, Ease of use, Speed, Clarity of information).');
+        const firstMissing = form.querySelector(`input[name="${missing[0]}"]`);
+        if (firstMissing) {
+          firstMissing.closest('.form-row').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      // reCAPTCHA
+      const recaptchaElement = document.querySelector('.g-recaptcha');
+      if (recaptchaElement) {
+        if (typeof grecaptcha === 'undefined') {
+          evt.preventDefault();
+          alert('reCAPTCHA not loaded. Please refresh the page and try again.');
+          return;
+        }
+        const token = grecaptcha.getResponse();
+        if (!token || token.length === 0) {
+          evt.preventDefault();
+          alert('Please complete the reCAPTCHA verification.');
+          return;
+        }
+      }
+    }
+
+    // --- Reset handler ---
+    function bindReset() {
+      form.addEventListener('reset', function () {
+        // Clear local storage
+        localStorage.removeItem(STORAGE_KEY);
+
+        // Let the browser reset first, then fix timestamp + progress + "other"
+        setTimeout(() => {
+          setISTTimestamp();
+          if (usedOtherText) {
+            usedOtherText.style.display = 'none';
+            usedOtherText.value = '';
+          }
+          updateProgress();
+        }, 0);
+      });
+    }
+
+    // --- Event wiring ---
+    bindUsedOther();
+    loadFromStorage();
+    setISTTimestamp();
+    updateProgress();
+
+    form.addEventListener('input', () => {
+      saveToStorage();
+      updateProgress();
+    });
+    form.addEventListener('change', () => {
+      saveToStorage();
+      updateProgress();
+    });
+    form.addEventListener('submit', validateOnSubmit);
+    bindReset();
+
+    // Optional lightweight debug
+    console.log('IBIA feedback form initialized.');
+  });
+</script>
+
+{% endblock %}

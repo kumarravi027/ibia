@@ -1,0 +1,603 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% load static %}
+
+
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/buttons.dataTables.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/jquery.dataTables.min.css' %}">
+
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <script src="{% static 'js/dataTables.buttons.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.print.min.js' %}" type="text/javascript"></script>
+    
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+		<a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Step 5: Upload Images</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 6: Uploaded Images Status</a>
+        </li>
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Step 4: Register New Experiments</h2>
+	    <small><font color='red'>Note: Fields marked as * are mandatory</font></small><br>
+        </div>
+
+    <table>
+        <tr>
+        <td align="center">
+            <b>I. Generate Excel Template File (To fill Experiments details in batch mode):</b><br><br>
+        </td>
+        </tr>
+    </table>
+
+	<div class="col-lg-12">
+
+        <form id="myForm" action="" method="post" onSubmit="return countWordForm();" enctype="multipart/form-data" data-provider-url="{% url 'ajax_load_providerstudy' %}">
+
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    <!--label for="res_domn">Select Study ID:</label--> 
+                    <select id='res_domn' name='study_id' class="select custom-select" required>
+                        <option value="" selected>Select Study Accession*</option>
+                    {% for stud_arr in db_data %}
+                            <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+		    <div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Registered Study in which Experiments information to be included for Samples.' style="margin-left: -5px;"></i>
+                    </div>
+                <div class="form-group col-md-4">
+                    <!--label for="res_domn">Select Study ID:</label--> 
+                    <select id='exp_typ_id' name='exp_typ_id' class="select custom-select" required>
+                        <option value="" selected>Please Select / Generate Experiment Type ID*</option>
+                        <option value="">Generate New Experiment Type ID</option>
+                   
+                    </select>
+                </div>
+		    <div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Selection of "Experiment Type ID" links experimental information with IBIA registered Samples using Sample IDs. A "Experiment Type ID" is created by unique combination of "Experimental design summary", "Acquired images annotation description", "Instrument Name", "Instrument Type", "Instrument Manufacturer" and "Instrument Model" values.' style="margin-left: -5px;"></i>
+                    </div>
+            </div>
+            
+	     <div class="col-10 text-wrap" id="detail_ExperimentID">
+
+         </div>
+         <div  id="forNew_ExperimentID">
+
+
+            <div class="form-row">
+                <label>Please fill mandatory fields (Required for all imaging types):</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Please do not left any cell blank, fill "N/A" for "Not Applicable" or "Not Available".' style="margin-left: -5px;"></i>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-2">             
+                    <textarea rows='4' cols='18' name='sample_ids[]' id='sample_ids' placeholder='Enter IBIA Sample IDs*' class="form-control" required></textarea>
+		    <a href="{% url 'download_sample_ids' %}" target="_blank" style="color: #1b15dd;">(Download List of Sample IDs)</a>
+                </div>
+
+		<div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Paste the IBIA Sample IDs (generated in the previous step i.e., "Step 4: Register New Samples") registered with the selected Study Accession, for which the experimental information to be added. The list of IBIA Sample IDs can be retrieved from the "Download List of Sample IDs" given below.' style="margin-left: -5px;"></i>
+                </div>
+
+                <div class="form-group col-md-4">  
+                    <textarea rows='4' cols='46' name='exp_design[]' id='exp_design' oninput="countWord(exp_design,exp_design_wc); countWordForm();" placeholder='Experimental design summary* (Maximum 300 words)' class="form-control" required></textarea><p style="font-size: 12px; color: red;">Word Count: <span id="exp_design_wc">0</span></p>
+                </div>
+		<div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='A brief summary of the experimental design setup (maximum 300 words) used to capture the images.' style="margin-left: -5px;"></i>
+                </div>
+                <div class="form-group col-md-4"> 
+                    <textarea rows='4' cols='60' name='img_anno[]' id='img_anno' oninput="countWord(img_anno,img_anno_wc); countWordForm();" placeholder='Acquired images annotation description (in brief)* (Maximum 300 words)' class="form-control" required></textarea><p style="font-size: 12px; color: red;">Word Count: <span id="img_anno_wc">0</span></p>
+                </div>
+		<div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Describe the rules/methods applied (in brief, maximum 300 words) to annotate/label the images (such as to assign disease name, prognostic biomarker, etc).' style="margin-left: -5px;"></i>
+                </div>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group col-md-2">
+                    <label>Instrument Name*</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='e.g., MRI Machine' style="margin-left: -5px;"></i>
+                    <select name='instrument_name[]' id="instrument_name" class="select custom-select" required>
+                       
+                    </select>
+                </div>    
+                
+                <div class="form-group col-md-2">
+                    <label>Instrument Type*</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='e.g., Open-Bore MRI Machine' style="margin-left: -5px;"></i>
+                    <select name='instrument_type[]' id="instrument_type" class="select custom-select" required>
+                     
+                    </select>
+                </div>            
+
+                <div class="form-group col-md-2">
+                    <label>Instrument Manufacturer*</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='e.g., Neusoft Medical Systems' style="margin-left: -5px;"></i>
+                    <select name='instrument_manufacturer[]' id="instrument_manufacturer" class="select custom-select" required>
+                      
+                    </select>
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label>Instrument Model*</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='e.g., Neusoft NeuViz 16' style="margin-left: -5px;"></i>
+                    <select name='instrument_model[]' id='instrument_model' class="select custom-select" required>
+                      
+                    </select>
+                </div>
+
+                <div class="form-group col-md-2">
+                    <label>Image Type*</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='The Original images are the instrument generated images without any modifications or pre-processing. Whereas, the images passed through the modifications or pre-processing steps (such as crop, zoom, resize, tiling, etc.) are Derived images.' style="margin-left: -5px;"></i>
+                    <select name='img_type[]' id='img_type' class="select custom-select" required>
+                    <option value=''></option>
+                    <option value='Not known'>Not known</option>
+                    <option value='Original'>Original</option>
+                    <option value='Derived'>Derived</option>            
+                    </select>  
+                </div>         
+
+            </div>
+        </div>
+	    <div class="content">
+		    <a href="{% url 'instrument_value_insert' %}" style="color: blue;" target="_blank">(Add instrument details, if not available in the list given above.)<br></a></label><br>
+            </div>
+            <div id="content" class='form-row'></div>
+
+            <div class="form-row">
+                <label>Select from Study (Imaging Technology) Specific Fields: <a href="{% url 'master_value' %}" style="color: blue;" target="_blank">(Add more fields)</a></label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='User may select multiple fields from the combobox given below. However, the selection of "Study Accession" is must to see the imaging type/study-specific fields in the box given below. If the fields of your choice are not available in the selection box (even after selecting Study Accession), please click on "(Add more fields)" to request for addition of the field through a reuest form.' style="margin-left: -5px;"></i>
+            </div>             
+            
+            <div class="form-row">
+                <div class="form-group col-md-3">  
+                    <select id='im_typ' name='imaging_type_sp_fields' multiple size=10 style="width: 520px;" class="select custom-select" required>
+                        <option value="" selected>Please Select Accession to See Fields List</option>
+                 
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-8">  
+                    <input type="submit" value="Generate Excel Template" name="generate_template" class="btn btn-dark"/>&nbsp;&nbsp; <a href="https://ibdc.dbt.gov.in/media_download/example_files/E_IBIAP_1000000050_HISTOS_1000000130.xlsx" download><font color='blue'>(See Example Generated Excel Template?)</font></a>
+                </div>
+            </div>
+            
+        </form>
+
+            {% if uploaded_file_url %}
+
+            <div class="form-group col-md-3"> 
+
+                <p><a href="https://ibdc.dbt.gov.in/media_download/tmp_exp_templates/{{ uploaded_file_url }}" class="btn btn-danger" download><font color='white'>Download Generated Excel Template</font></a></p>
+
+            </div>
+                
+            {% endif %}        
+
+        <hr>
+
+    <table align="center">
+        <tr>
+        <td align="center">
+            <b>II. Upload Data through Excel Template (to Save Experiments Data in IBIA portal):</b><br><br>
+        </td>
+        </tr>
+    </table>    
+
+        <form id="myForm" action="" method="post" enctype="multipart/form-data"> 
+
+        <div class="form-row">           
+
+            <div class="form-group col-md-2"> 
+
+                <select id='stud_id2' name='study_id_excel' class="select custom-select" required>
+                    <option value="" selected>Select Study Accession</option>
+                {% for stud_arr in db_data %}
+                        <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+                {% endfor %}
+                </select>
+
+            </div>   
+
+	    <div class="form-group col-md-.5">
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Registered Study in which Experiments Information to be included.' style="margin-left: -5px;"></i>
+            </div>
+
+            <div class="form-group col-md-3">            
+
+                <input type = "file" style="margin-left:0%;" placeholder = "Select Excel File to Upload" name="exp_data" class="form-control" title="Upload Excel File" required>
+
+            </div>
+
+            <div class="form-group col-md-6">             
+
+                <input type="submit" value="Upload Excel Template Data" name="upload_template_data" class="btn btn-dark" />&nbsp;&nbsp; <a href="https://ibdc.dbt.gov.in/media_download/example_files/Filled_E_IBIAP_1000000050_HISTOS_1000000130.xlsx" download><font color='blue'>(See Example Filled Excel Template?)</font></a>
+
+            </div>
+            
+
+        </div>
+
+        </form>           
+	</div>
+
+        <hr>
+
+        {% for row in excel_data %}
+            {% for cell in row %}
+                {{ cell }}&nbsp;&nbsp;
+            {% endfor %}
+            <br>
+        {% endfor %}
+            
+        
+    </div>
+
+    <script>
+
+	function countWordForm() {
+
+	    // Get the input text value
+            let words_exp_design = document.getElementById("exp_design").value.trim();
+            let words_img_anno = document.getElementById("img_anno").value.trim();
+
+            // Split the words on each
+            // space character
+            let wc_exp_design = words_exp_design.split(' ');
+            let wc_img_anno = words_img_anno.split(' ');
+
+	     if (wc_exp_design.length > 300){
+                alert('\"Experimental design summary\" is more than 300 words, please make sure this does not exceed the maximum word limit!');
+                return false;
+             }
+	     else if (wc_img_anno.length > 300){
+                alert('\"Acquired images annotation description\" is more than 300 words, please make sure this does not exceed the maximum word limit!');
+                return false;
+             }
+             else{
+                     return true;
+             }
+
+	}
+
+        function countWord(txtarea_id,wrdct_id) {
+		var txtarea_id = txtarea_id.id;
+		var wrdct_id = wrdct_id.id;
+
+            // Get the input text value
+            let words = document
+                .getElementById(txtarea_id).value;
+
+            // Initialize the word counter
+            let count = 0;
+
+            // Split the words on each
+            // space character
+            let split = words.split(' ');
+
+            // Loop through the words and
+            // increase the counter when
+            // each split word is not empty
+            for (let i = 0; i < split.length; i++) {
+                if (split[i] != "") {
+                    count += 1;
+                }
+            }
+
+            // Display it as output
+            document.getElementById(wrdct_id)
+                .innerHTML = count;
+        }
+    </script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() 
+        {  
+                       
+        $("#res_domn").change(function () {
+            var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+            var substudyId = $(this).val();  // get the selected country ID from the HTML input
+            console.log('Data received:', substudyId);
+            if (substudyId !== '') {
+        // Only make the AJAX request if substudyId is not empty
+            $.ajax({                       // initialize an AJAX request
+                        //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                          url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+                        data: {
+                            'study': substudyId       // add the country id to the GET parameters
+                        },
+                        success: function (data) {   // `data` is the return of the `load_cities` view function
+                            $("#instrument_name").html(data);  // replace the contents of the city input with the data that came from the server
+			    $("#instrument_type").html('');
+                            $("#instrument_manufacturer").html('');
+                            $("#instrument_model").html('');
+                            if(data.trim()=="")  {
+                                alert ("please enter the Study");
+                            }  
+                        },
+                        error: function(error){
+                            alert('something went wrong!');
+                        }
+                    });
+                } else {
+                    // If substudyId is empty, refresh the page
+                    window.location.reload();
+                }
+
+        });
+
+        $("#instrument_name").change(function () {
+            var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+            var subinstrumentId = $(this).val();  // get the selected country ID from the HTML input
+            console.log('Data received:', subinstrumentId);
+                if (subinstrumentId === '-------') {
+                    // Clear the HTML content of instrument_type, instrument_manufacturer, and instrument_model
+                    $("#instrument_type").html('');
+                    $("#instrument_manufacturer").html('');
+                    $("#instrument_model").html('');
+                }         
+                else {
+                $.ajax({                       // initialize an AJAX request
+                      //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                      url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+                    //   url: "/imda/file_upload/ajax/load-providerproject/",    
+                      data: {
+                        'instrument': subinstrumentId       // add the country id to the GET parameters
+                    },
+                success: function (data) {   // `data` is the return of the `load_cities` view function
+                    
+                    $("#instrument_type").html(data);  // replace the contents of the city input with the data that came from the server
+                    if(data.trim()=="")  {
+                        alert ("please enter the Study");
+                    }  
+                },
+                error: function(error){
+                    alert('something went wrong!');
+                }
+                
+                 });
+                }
+
+        });
+
+        $("#instrument_type").change(function () {
+            var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+            
+            var subinstrumentId = $("#instrument_name").val();  // get the selected instrument ID    
+            console.log('Instrument Name:', subinstrumentId);
+            
+            var subinstrumenttypeId = $(this).val();  // get the selected country ID from the HTML input
+            console.log('Data received:', subinstrumenttypeId);
+            if (subinstrumenttypeId === '-------') {
+                    // Clear the HTML content of instrument_type, instrument_manufacturer, and instrument_model
+                  
+                    $("#instrument_manufacturer").html('');
+                    $("#instrument_model").html('');
+                }         
+                else {
+                $.ajax({                       // initialize an AJAX request
+                      //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                      url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+                    //   url: "/imda/file_upload/ajax/load-providerproject/",    
+                      data: {
+                        'instrument_type': subinstrumenttypeId ,
+                        'instrument': subinstrumentId         // add the country id to the GET parameters
+                    },
+                success: function (data) {   // `data` is the return of the `load_cities` view function
+                    $("#instrument_manufacturer").html(data);  // replace the contents of the city input with the data that came from the server
+                    $("#instrument_model").html('');
+                    if(data.trim()=="")  {
+                        alert ("please enter the Study");
+                    }  
+                },
+                error: function(error){
+                    alert('something went wrong!');
+                }
+                
+                 });
+                }
+
+        });
+        
+        $("#instrument_manufacturer").change(function () {
+            var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+            var submanufacturerId = $(this).val();  // get the selected country ID from the HTML input
+            console.log('manufacturer:', submanufacturerId);
+
+            var subinstrumentId = $("#instrument_name").val();  // get the selected instrument ID    
+            console.log('Instrument Name:', subinstrumentId);
+            var subinstrumenttypeId = $("#instrument_type").val();
+            // var subinstrumenttypeId = $(this).val();  // get the selected country ID from the HTML input
+            console.log('Instrument type:', subinstrumenttypeId);
+
+                $.ajax({                       // initialize an AJAX request
+                      //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                      url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+                    //   url: "/imda/file_upload/ajax/load-providerproject/",    
+                      data: {
+                        'manufacturer': submanufacturerId  ,
+                        'instrument_type': subinstrumenttypeId ,
+                        'instrument': subinstrumentId       // add the country id to the GET parameters
+                    },
+                success: function (data) {   // `data` is the return of the `load_cities` view function
+                    $("#instrument_model").html(data);  // replace the contents of the city input with the data that came from the server
+                    if(data.trim()=="")  {
+                        alert ("please enter the Study");
+                    }  
+                },
+                error: function(error){
+                    alert('something went wrong!');
+                }
+                
+                 });
+
+        });
+
+        $("#res_domn").change(function () {
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var substudyId = $(this).val(); // get the selected country ID from the HTML input
+                
+                if (substudyId === '') {
+                    // Clear the HTML content of instrument_type, instrument_manufacturer, and instrument_model
+                    $("#exp_typ_id").html();
+                    $("#im_typ").html();
+
+                    location.reload();
+
+                }
+                else {
+                var substudyIdParts = substudyId.split('#');
+                var studyId=substudyIdParts[1];
+                console.log('Data received:', studyId);
+                // Extract the study_id, assuming it's the second part after splitting
+                var expmaster = substudyIdParts[2];
+                    $.ajax({                       // initialize an AJAX request
+                          //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                          url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+                        //   url: "/imda/file_upload1/ajax/load-providerproject/",
+                          data: {
+                            'studyID': studyId ,      // add the country id to the GET parameters
+                            'expmaster_id': expmaster   
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                   
+                        var results = data.results;
+                        var results1 = data.results1;
+
+                        // Format results HTML
+                        if (results.length === 0) {
+                            var expTypeOptions = '<option value="" selected>Please Select / Generate Experiment Type ID</option>' +
+                                                '<option value="">Generate New Experiment Type ID</option>';
+                        }   
+                        else {
+                            var expTypeOptions = '<option value="" selected>Please Select / Generate Experiment Type ID</option>' +
+                                                '<option value="">Generate New Experiment Type ID</option>';
+                                               
+                                                for (var i = 0; i < results.length; i++) {
+                            expTypeOptions += '<option value="' + results[i].project_id + '#' + results[i].study_id + '#' + results[i].Experiment_Type_ID + '">' + results[i].Experiment_Type_ID_Display + '</option>';
+                        }
+                        }            
+                        
+                    
+                      
+                        var imTypOptions = '';
+                        for (var j = 0; j < results1.length; j++) {
+                            if (results1[j].Mandatory_Status === 1) {
+                                imTypOptions += '<option value="' + results1[j].Field_ID + '#' + results1[j].Information_Level + '#' + results1[j].Mandatory_Status + '#' + results1[j].Imaging_Type_ID + '" selected disabled>' + results1[j].Field_Name + '*</option>';
+                            } else if (results1[j].Mandatory_Status === 2) {
+                                imTypOptions += '<option value="' + results1[j].Field_ID + '#' + results1[j].Information_Level + '#' + results1[j].Mandatory_Status + '#' + results1[j].Imaging_Type_ID + '">' + results1[j].Field_Name + '</option>';
+                            }
+                        }
+                    
+                        // Update the HTML elements with the formatted data
+                        $("#exp_typ_id").html(expTypeOptions);
+                        $("#im_typ").html(imTypOptions);
+                    
+                    },
+                    error: function(error){
+                        alert('something went wrong!');
+                    }
+
+                     });
+                    }
+
+            });
+
+
+        $('#detail_ExperimentID').hide();
+
+// Add change event listener to the sample_type select element
+$('#exp_typ_id').change(function() {
+    var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+    var selectedValue = $(this).val();
+    var subexpID = selectedValue.split('#');
+
+    // Extract the study_id, assuming it's the second part after splitting
+    var expid = subexpID[2];
+    // If the selected value is empty or equal to "Generate New Experiment Type ID"
+    // then display the div with id 'forNew_SampleID', otherwise hide it
+    //if (selectedValue === '' || selectedValue === 'Generate New Experiment Type ID') {
+    if (selectedValue === '') {
+        $('#detail_ExperimentID').hide();
+        $('#forNew_ExperimentID').show();
+
+	$('#sample_ids').attr("disabled", false);
+	$('#exp_design').attr("disabled", false);
+	$('#img_anno').attr("disabled", false);
+	$('#instrument_name').attr("disabled", false);
+	$('#instrument_type').attr("disabled", false);
+	$('#instrument_manufacturer').attr("disabled", false);
+	$('#instrument_model').attr("disabled", false);
+	$('#img_type').attr("disabled", false);
+    } else {
+	$('#sample_ids').attr("disabled", true);
+	$('#exp_design').attr("disabled", true);
+	$('#img_anno').attr("disabled", true);
+	$('#instrument_name').attr("disabled", true);
+	$('#instrument_type').attr("disabled", true);
+	$('#instrument_manufacturer').attr("disabled", true);
+	$('#instrument_model').attr("disabled", true);
+	$('#img_type').attr("disabled", true);
+        $.ajax({
+            //url: url,
+            url: "/ibia/file_upload1/ajax/load-providerstudy/",    
+            type: 'GET',
+            data: {
+                'Exp_type_id': expid
+            },
+            success: function(response) {
+                // Update the HTML content of the detail_SampleID div with the response data
+                $('#detail_ExperimentID').html(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+        $('#detail_ExperimentID').show();
+        $('#forNew_ExperimentID').hide();
+
+    }
+});
+    });
+</script> 
+
+{% endblock %}
+
+

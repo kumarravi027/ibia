@@ -1,0 +1,55 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% load static %}
+
+{% block content %}
+    <div class="col-10 ml-4">
+        <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+         <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+         <script>
+            $(document).ready(function() {
+                $(".add-row").click(function() {
+                    var html = '<div> ' +
+                       ' <input type="text" name="Name" maxlength="200" class="textinput form-control"style="margin-bottom: 14px;">' +
+                        ' </div>';
+                    $(".form-container").append(html);
+                });
+                $(".remove-row").click(function() {
+                    $(".form-container").children().last().remove();
+                   
+                });
+            });
+        </script>
+        <br>
+        <div class="container">
+		<h5>Form for submiting a request (to the IBIA database administrator) to add more metadata fields in Sample/Experiment</h5><br><br>
+		<p>Please fill the details in the form given below and submit for further processing by the IBIA database administrator. The approval process may take upto one week to complete. This form is suitable to add upto 10 fields simultaneously. However, to add more than 10 fields simultaneously, you may like to submit the request through <a href="{% url 'master_value_bulk' %}"><font color='blue'>bulk addition request form.</font></a></p><br>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="row">
+                    {{ form|crispy }}  
+                </div>
+            </div>
+            
+            
+            <div class="form-group col-md-4">
+                <input type="button" value="Add More" class="add-row btn btn-dark">   
+                <input type="button" value="Remove" class="remove-row btn btn-dark">
+
+              
+            </div>
+           
+            <button class="btn btn-success" type="submit">Submit</button>
+        </form>
+       
+       
+    </div>
+    </div>
+    
+  
+{% endblock %}

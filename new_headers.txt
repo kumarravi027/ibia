@@ -1,0 +1,12 @@
+Subject Type*
+Gender
+Age at Diagnosis
+Clinical Indication (Diagnosis)*
+ICD-11 Code (patient health condition)*
+Data Collection Duration
+Tumor Site
+Image category/label*
+De-identified Patient ID
+Procedure( should be in uniform format)
+Clinical (should be uniform)
+Impression

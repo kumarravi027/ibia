@@ -1,0 +1,52 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <div class="col-12 ml-2">
+        <br>
+        <div class="table-responsive ml-1" id="observation-list">
+            <h3>Uploaded data: Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</h3>
+            <br>
+            <table class="table">
+                <thead>
+                    <tr class="">
+                        <th scope="col">Study</th>
+                        <th scope="col">Accession</th>
+                        <th scope="col">Trait</th>
+                        <th scope="col">Biological Replicate</th>
+                        <th scope="col">Technical Replicate</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+                {% comment %} for some reason the paginator class adds a object called page_obj to the context, perhaps it rewrites the original model_list naming in the ListView {% endcomment %}
+                {% for observation in page_obj %}
+                    <tr>
+                        <th scope="row">{{observation.study}}</th>
+                        <th scope="row">{{observation.accession}}</th>
+                        <th scope="row">{{observation.trait|title}}</th>
+                        <th scope="row">{{observation.biological_replicate}}</th>
+                        <th scope="row">{{observation.technical_replicate}}</th>
+                        <th scope="row">{{observation.value}}</th>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div class="pagination">
+                <ul class="pagination ml-2">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link bg-dark text-white" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    <li class="page-item"><a class="page-link bg-dark text-white" href="?page=1">1</a></li>
+                    
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link bg-dark text-white" href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a></li>
+                        <li class="page-item"><a class="page-link bg-dark text-white" href="?page={{ page_obj.paginator.num_pages }}">Last</a></li>
+                    {% endif %}
+                </ul>
+        </div>
+        <br>
+        <br>
+    </div>
+{% endblock %}

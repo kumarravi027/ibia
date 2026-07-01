@@ -1,0 +1,87 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% load static %}
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link " aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'review_status_user' %}">Step 3: IBIA Review Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 4: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active " aria-current="page" href="{% url 'experiment_upload' %}">Step 5: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 6: Upload Images</a>
+        </li>
+        {% comment %} <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'generate_template' %}">Step 2: Generate/Download Template</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 3: Upload Data</a>
+        </li> {% endcomment %}
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform3">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Experiment</h2>
+            <small>Fields marked as * are required</small>
+        </div>
+        <form id="m-form" action="" method="post">
+            
+            {% crispy experiment_form %}
+            <!-- {% csrf_token %} -->
+            
+            <!-- {% comment %} to make the form dynamic i've added an empty formset below the two formsets {% endcomment %} -->
+            <div id="slide_form_set">
+                <div class="col-lg-10">
+                    <h2 class="formset_titles">Submit Slide Data</h2>
+                    <hr>
+                </div>
+                <div>
+                    {% crispy slide_form slide_helper %}
+                </div>
+                <small class="text-muted col-lg-10">Enter only in case of Multiple Slides i.e. if two or more Slides are given simultaneously to the same Experiment</small>
+            </div>
+            <div class="col-lg-10">
+                <button type="button" id="add_slides" class="btn btn-dark">Add Slides</button>
+                <button type="button" id="remove_slides" class="btn btn-danger">Remove Slides</button>
+            </div> 
+            <br>
+            <div id="empty_form_slide" style="display:none">
+                {% crispy slide_form.empty_form slide_helper %}
+            </div>
+           
+            <br>
+            <!-- 3.Rendering Specific field of other_form/contriubutors-->
+            <div class="col-lg-10">
+                
+            </div>
+            <div class="col-lg-10">
+                <input id="submit-btn" type="submit" class="btn btn-dark", value="Submit"/>
+                <p><a style="color:#001D4C" href="{% url 'index' %}">Return to home</a></p>
+            </div>
+        </form>
+        
+    </div>
+{% endblock %}

@@ -1,0 +1,2 @@
+apt install openslide-tools libopenslide-dev
+pip install openslide-python

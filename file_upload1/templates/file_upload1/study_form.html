@@ -1,0 +1,177 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% load static %}
+
+
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: New Sample</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_display' %}">Display Sample Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: New Experiment</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_display' %}">Display Experiment Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Run Upload</a>
+        </li>
+        {% comment %} <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'generate_template' %}">Step 2: Generate/Download Template</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 3: Upload Data</a>
+        </li> {% endcomment %}
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        {% comment %}
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Study</h2>
+	    <small><font color='red'>Note: Fields marked as * are mandatory</font></small>
+	</div><br>
+
+        <div class="col-lg-12">
+
+    <script>
+    </script>
+
+        <form id="m-form" action="" method="post" onSubmit="return countWord();" enctype="multipart/form-data">
+            <div class="form-row" style="margin-top: 12px;">
+                <div class="form-group col-md-2">
+                    <label for="proj_id ">Select Project ID*</label>
+                    <select name='project' id='proj_id' class="select custom-select" required>
+                    <option value="" selected>Please Select Project ID</option>
+                    {% for stud_arr in study_fields %}
+                            <option value="{{stud_arr.id}}#{{stud_arr.Research_Domain}}">{{ stud_arr.project_id }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-5">
+                    <label for="title ">Study Title*</label>
+                    <input type='text' class="form-control" name='title' required>
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="participant">Number of Participants/Specimens*</label>&nbsp;&nbsp;
+                  	<i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Number of Study Participants/Specimens, e.g., Patients, Plants, Slides, etc.' style="margin-left: -5px;"></i>
+                    <input type='number' class="form-control" name='participant' required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-5">
+                    <label for="im_typ">Imaging Type*</label>
+                    <select name='Imaging_Type_ID' id='im_typ' class="select custom-select" required>
+                        <option value="" selected>Please Select Imaging Type</option>
+                            {% for img_typ in img_arr %}
+                                {% if img_typ.Imaging_Type_Abbreviation != 'COMF' %}
+                                	<option value="{{img_typ.Imaging_Type_ID}}#{{img_typ.Domain_ID}}#{{img_typ.Imaging_Type_Abbreviation}}">{{ img_typ.Imaging_Type }}</option>
+                                {% endif %}
+                                
+                            {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-5">
+                    <label for="modality_subtype">Imaging Subtype</label>
+                    <select name="modality_subtype" id="modality_subtype" class="select custom-select">
+                        {% for choice in modality_subtype_choices %}
+                            <option value="{{ choice.0 }}">{{ choice.1 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-md-10">
+                    <label for="summary">Summary* (Maximum 300 words)</label>
+                    <textarea cols="10" rows="5" id="word" oninput="countWord();" class="form-control" name='summary' required ></textarea><p style="font-size: 12px; color: red;">Word Count: <span id="show">0</span></p>
+                </div>
+
+                <div class="form-group col-md-5">
+                    <label for="keywords">Keywords* (e.g., Keyword1; Keyword2; Keyword3)</label>
+                    <input type='text' class="form-control" name='keywords' required>
+                </div>                
+                
+                <div class="form-group col-md-5">
+                    <label for="release_date">Additional / Any Other Information</label>
+                    <input type = "file" style="margin-left:0%;" class="form-control" title="Upload Additional Information" name="study_additional_files" />
+                </div>
+            
+                <div class="form-group col-md-3">
+                    <label for="release_date">Release Date*</label>
+                    <input type='date' class="form-control" name='release_date' required>
+                </div>
+            
+                <div class="form-group col-md-3">
+                    <label for="release_date">Access Licence Type*</label>
+                    <select name="licence_type" id="licence_type" class="select custom-select" required>
+                            <option value="OA">Open Access</option>
+                            <option value="MA">Managed Access</option>
+                    </select>
+                </div>
+
+            </div>
+            
+            <input type="submit" id="submit-btn" class="btn btn-dark" value="Submit Study" />
+            
+            </form>
+{% endcomment %}
+<div id="alert-box">
+    {{ form.non_field_errors }}
+</div>
+<div class="col-lg-12 p-0">
+    <br>
+    <h2 class="form_title">Study</h2>
+    <small>Fields marked as * are required</small>
+</div>
+<form id="m-form" action="" method="post" onsubmit="return validateSummaryWordCount()">
+    {% csrf_token %}
+    {% crispy form %}  
+     
+                 
+    <br>         
+    <div class="col-lg-9">
+        <input id="submit-btn" type="submit" class="btn" , value="Submit" style="background-color: #9daecc;font-weight: bold; font-size: 18PX;"/>
+        <p><a href="{% url 'index' %}">Return to home</a></p>
+    </div>
+</form>
+    </div>
+
+    <script>
+        function validateSummaryWordCount() {
+            let summary = document.getElementById("id_summary").value.trim();
+            let wordCount = summary.split(/\s+/).filter(word => word.length > 0).length;
+            
+            if (wordCount > 300) {
+                alert('Summary should not exceed 300 words.');
+                return false; // Prevent form submission
+            }
+            
+            return true; // Allow form submission
+        }
+    </script>
+
+{% endblock %}
+
+

@@ -1,0 +1,133 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">    
+
+<script src="{% static 'file_upload1/main.js' %}" defer></script>
+<script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>    
+<script src="{% static 'js/jquery.dataTables.min.js' %}" defer></script>    
+<script src="{% static 'js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/buttons.print.min.js' %}" type="text/javascript"></script>
+
+<!--link rel="stylesheet" type="text/css" href="{% static 'css/jquery.dataTables.min.css' %}"-->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/buttons.dataTables.min.css' %}">
+
+<script type='text/javascript'>
+{% if  user.profile.group_id == 2%} {% comment %} For IBDC Review Committee Role {% endcomment %}
+        location.href = "{% url 'review_decision' %}"
+{% endif %}
+</script>
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'validation_status' %}">Step 7: Images Validation Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'data_upload_stat' %}">Step 8: Overall Upload Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'endorse_submission' %}">Step 9: Complete Submission</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'review_status_user' %}">Step 10: IBIA Review Status</a>
+        </li>
+    </ul>
+
+<div class="container-fluid text-black mt-0" id="metaform2">
+    <div id="alert-box">
+        {{ form.non_field_errors }}
+    </div>
+    <div class="col-lg-10"> 
+        <br>
+        <h2 class="form_title">Step 10: IBIA Review Status</h2>
+    </div>                        
+    <br><br>
+    <div class="col-lg-12"> 
+    <br>
+    <p align='justify'>Finally, submitted study passes through various quality, suitability, and integrity checks of IBIA to match the archive standards. Thus, the decision on a finally submitted study (approval/rejection) is made within seven working days by the IBIA review committee. After the decision, an approved study will be available in the IBIA's "<a href="{% url 'studybrowse' %}" target="_blank"><font color='blue'>Study Browse</font></a>" list and an email will be sent immediately to the submitters about the review decision (approval/rejection) for the study. The studies with "Open Access" licence type will be available for the public use (after the "Study Release Date"). The study records submitted by you for the IBIA Review Committee consideration are as follows:</p>
+    <table border="1px" width="100%" align="center" id="example" class="display">
+        <thead>
+            <tr>
+                <th style="text-align: center;">Study Accession</th>
+                <th style="text-align: center;">Study Title</th>
+                <th style="text-align: center;">Release Date</th>
+                <th style="text-align: center;">Review Status</th>
+                <th style="text-align: center;">IBIA Review Committee Remarks</th>
+                <th style="text-align: center;">Date of Submission</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for study in study_data_browse %}
+            <tr>
+           
+                    <td align="center">
+                        {{ study.study_id }}
+                    </td>
+                    <td align="center">{{ study.title }}</td>
+                    <td align="center">{{ study.release_date }}</td>
+		    {% if study.submitter_status == 'NS' %}
+		    <td align="center" style="background: red;">Study Not Finally Submitted yet</td>
+		    {% elif study.submitter_status == 'S' %}
+                        {% if study.reviewer_status == 'A' %}<td align="center" style="background: green;">Approved</td>{% endif %}
+                        {% if study.reviewer_status == 'NA' %}<td align="center" style="background: orange;">Decision Pending</td>{% endif %}
+                        {% if study.reviewer_status == 'D' %}<td align="center" style="background: red;">Rejected</td>{% endif %}
+		    {% endif %}
+                    <td align="center">
+                       
+                           {{ study.remarks }}
+                       
+                    </td>
+                    <td align="center">
+                      
+                        {{ study.modified|date:"M d, Y"}}
+                       
+               
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th style="text-align: center;">Study Accession</th>
+                <th style="text-align: center;">Study Title</th>
+                <th style="text-align: center;">Release Date</th>
+                <th style="text-align: center;">Review Status</th>
+                <th style="text-align: center;">IBIA Review Committee Remarks</th>
+                <th style="text-align: center;">Date of Submission</th>
+            </tr>
+        </tfoot>
+    </table>
+    </div>                        
+    
+</div>
+
+<script type="text/javascript">   
+  $(document).ready(function() {
+        //new DataTable('#example');
+        if (typeof jQuery.fn.DataTable != "undefined"){
+            $('#example').DataTable( {
+                dom: 'Bfrtip',
+                "paging": true,
+                "order": [[ 1, "asc" ]],
+                buttons: [
+                    'excel', 'pdf'
+                    ]
+            } );
+        }
+
+    } );
+
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,650 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'sample_upload' %}">Step 3: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Step 5: Upload Images</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 6: Uploaded Images Status</a>
+        </li>
+    </ul>
+
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Step 3: Register New Samples</h2>
+            <small><font color='red'>Note: Fields marked as * are mandatory</font></small><br>
+        </div>
+
+    <table>
+        <tr>
+        <td align="center">
+            <b>I. Generate Excel Template File (To fill Samples details in batch mode):</b><br><br>
+        </td>
+        </tr>
+    </table>
+
+	<div class="col-lg-12">
+
+        <form id="myForm" action="" method="post" data-provider-url="{% url 'ajax_load_provider' %}" >
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    <label for="res_domn">Select Study Accession*</label> &nbsp;&nbsp;
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Registered Study in which samples to be included.' style="margin-left: -5px;"></i>
+                    <select id='res_domn' name='study_id' class="select custom-select" required>
+                        <option value="" selected>Select Study Accession</option>
+                    {% for stud_arr in db_data %}
+                            <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="sample_type">Select / Generate Sample Type ID*</label> &nbsp;&nbsp;
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='For a Study Accession, a unique Sample Type ID will be created for a unique combination of "Organism Name", "Taxon ID", "Biological Entity", "Laterality", "Source Tissue", "Source Cell/cell-line" and "Cell Organelle". Once generated a Sample Type ID, more images can be added just selecting that ID without repeatedly adding these field values again and again.' style="margin-left: -5px;"></i>
+                    <select id='sample_type' name='sample_type_id' class="select custom-select" required>
+                        <option value="" selected>Please Select / Generate Sample Type ID</option>
+                        <option value="">Generate New Sample Type ID</option>
+
+                    </select>
+                </div>
+            </div>
+
+
+	     <div class="col-10 text-wrap" id="detail_SampleID">
+
+              </div>
+              <div  id="forNew_SampleID">
+
+            <div class="form-row">
+                <label>Mandatory Fields (Required for All Imaging Types):</label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Please do not left any cell blank, fill "N/A" for "Not Applicable" or "Not Available".' style="margin-left: -5px;"></i>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-3">                    
+                    <input type='text' class="form-control" name='organism_name[]' id="organism_name" placeholder="Scientific Name (Organism)*" onkeyup="search_taxon_id(this.value,1)" required list="suggestion-list">
+                    <datalist id="suggestion-list"></datalist>
+                    
+
+                </div>
+                <div class="form-group col-md-2">   
+                    <input type='text' class="form-control" name='taxon_id[]' placeholder="Taxon ID*" id='taxonid1' readonly required>
+                </div>
+                <div class="form-group col-md-2">   
+                    <input type='text' class="form-control" name='source_organ[]' id='source_organ' placeholder="Biological Entity*" required list="suggestion-list-organ">
+                    <datalist id="suggestion-list-organ"></datalist>
+                </div>
+                <div class="form-group col-md-.5">   
+		    <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Organ name (e.g., Brain, Lung, Liver, Kidney, Heart, Root, Shoot, Leaf, etc.).' style="margin-left: -5px;"></i>
+                </div>
+                <div class="form-group col-md-2">   
+                    <select name='laterality[]' class="select custom-select" id='laterality' required>
+                        <option value="">Select Laterality*</option>
+                        <option value="Not Applicable">Not Applicable</option>
+                        <option value="Left">Left</option>
+                        <option value="Right">Right</option>
+                        <option value="Both">Both Left and Right</option>
+                        <option value="Not Available">Not Available</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-2">   
+                    <input type='text' class="form-control" name='source_tissue[]' id='source_tissue' placeholder="Source Tissue*" required list="suggestion-list-tissue">
+                    <datalist id="suggestion-list-tissue"></datalist>
+                </div>
+                <div class="form-group col-md-2">   
+                    <input type='text' class="form-control" name='cell_line[]' id='cell_line' placeholder="Source Cell/cell-line*" required list="suggestion-list-cell-line">
+                    <datalist id="suggestion-list-cell-line"></datalist>
+                </div>
+                <div class="form-group col-md-2">   
+                    <input type='text' class="form-control" name='cell_organelle[]' id='cell_organelle' placeholder="Cell Organelle*" required list="suggestion-list-organelle">
+                    <datalist id="suggestion-list-organelle"></datalist>
+                </div>
+                <div class="form-group col-md-.5">   
+                  <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='The name of the Cell Organelle (e.g., Nucleus, Mitochondria, N/A) from which samples have been taken.' style="margin-left: -5px;"></i>
+                </div>
+                <div class="form-group col-md-2">   
+			<input type='number' class="form-control" name='images_num[]' id='images_num' placeholder="Number of Images*" required> 
+                </div>
+                <div class="form-group col-md-.5">   
+		    <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Number of images for which sample information to be filled.' style="margin-left: -5px;"></i>
+                </div>
+                {% comment %}
+                <div class="form-group col-md-8">   
+                    <input type="button" class="btn btn-dark" onclick="addElement()" value="Add Sample">
+                
+                    <input type="button" class="btn btn-danger" onclick="removeElement()" value="Remove Sample">                    
+                </div>     
+                {% endcomment %}           
+            </div>
+
+            </div>
+
+            <div id="content" class='form-row'></div>
+
+            <div class="form-row">
+                <div class="form-group col-md-10">
+			<label for="im_typ">Select from Study (Imaging Technology) Specific Fields: <a href="{% url 'master_value' %}" style="color: blue;" target="_blank">(Add more fields)</a></label>&nbsp;&nbsp; <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='User may select multiple fields from the combobox given below. However, the selection of "Study Accession" is must to see the imaging type/study-specific fields in the box given below. If the fields of your choice are not available in the selection box (even after selecting Study Accession), please click on "(Add more fields)" to request for addition of the field through a reuest form.' style="margin-left: -5px;"></i>  <br> <b>Note: </b>In case of medical images, "ICD-11 Code" can be retrieved from:<br> <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" style="color: blue;">https://icd.who.int/browse/2024-01/mms/en</a><br>
+                        <select id='im_typ' name='imaging_type_sp_fields' class="select custom-select" multiple size=10 style="width: 520px;" required>
+                            <option value="" selected>Please Select Study Accession to See Fields List</option>
+                     
+                        </select>
+                </div>
+            </div>            
+
+            <div class="form-group col-md-8"> 
+            
+		    <input type="submit" value="Generate Excel Template" class="btn btn-dark"  name="generate_template"/>&nbsp;&nbsp; <a href="https://ibdc.dbt.gov.in/media_download/example_files/SM_IBIAP_1000000050_HISTOS_1000000130_HISTOSMT_10000000020.xlsx" download><font color='blue'>(See Example Generated Excel Template?)</font></a>
+
+            </div>
+            
+        </form>
+
+	</div>
+
+            {% if uploaded_file_url %}
+
+            <div class="form-group col-md-3"> 
+
+                <br><p><a href="https://ibdc.dbt.gov.in/media_download/tmp_sample_templates/{{ uploaded_file_url }}" class="btn btn-danger" download><font color='white'>Download Generated Excel Template</font></a></p>
+
+            </div>
+                
+            {% endif %}        
+
+        <hr>
+
+    <table>
+        <tr>
+        <td align="center">
+            <b>II. Upload Data through Excel Template (to Save Sample Data in IBIA portal):</b><br><br>
+        </td>
+        </tr>
+    </table>    
+
+        <form id="myForm" action="" method="post" enctype="multipart/form-data">          
+
+    <div class="form-row">
+
+                <div class="form-group col-md-2">  
+                    <select id='stud_id2' class="select custom-select" name='study_id_excel' required>
+                    <option value="" selected>Select Study Accession*</option>
+                    {% for stud_arr in db_data %}
+                            <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-.5">   
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Registered Study in which samples to be included.' style="margin-left: -5px;"></i>
+                </div>
+            
+            
+            <div class="form-group col-md-3"> 
+
+                <input type = "file" style="margin-left:0%;" id="f02" class="form-control" title="Upload Excel File" name="sample_data" required />
+
+            </div>
+         
+            <div class="form-group col-md-6"> 
+
+            <input type="submit" value="Upload Excel Template Data" name="upload_template_data" class="btn btn-dark"/>&nbsp;&nbsp; <a href="https://ibdc.dbt.gov.in/media_download/example_files/Filled_SM_IBIAP_1000000050_HISTOS_1000000130_HISTOSMT_10000000020.xlsx" download><font color='blue'>(See Example Filled Excel Template?)</font></a>
+
+            </div>
+
+    </div> 
+
+        </form>    
+
+        <p></p>
+
+        <hr>
+
+        {% for row in excel_data %}
+            {% for cell in row %}
+                {{ cell }}&nbsp;&nbsp;
+            {% endfor %}
+            <br>
+        {% endfor %}
+            
+        
+    </div>
+
+    <script type="text/javascript">
+
+    // Search Organism name and auto-fill Taxon ID
+
+    
+      async function search_taxon_id(str,countr) {
+        //alert(str);
+        //alert(countr);
+      if (str.length==0) {
+        document.getElementById("taxonid"+countr).value = ''; 
+        //document.getElementById("taxonid"+countr).style.border="0px";
+        return;
+      }         
+        let url = 'https://www.ebi.ac.uk/ena/taxonomy/rest/scientific-name/'+str+' ';
+        let response_data = await fetch(url);  
+        let data = await response_data.json();
+        //alert(data);
+        if (response_data.status==200) {
+        //if (this.readyState==4 && this.status==200) {       
+                               
+          if(data != ''){
+            const all_res = data;   
+            //alert('Taxon ID Found');
+            taxonomy_id = all_res[0].taxId;
+            //alert(all_res[0].taxId);
+            document.getElementById("taxonid"+countr).value = ''; 
+            document.getElementById("taxonid"+countr).value = taxonomy_id;          
+            //document.getElementById("taxonid"+countr).style.border="1px solid #A5ACB2";
+          }          
+          else{
+            //alert('Taxon ID Not Found');
+            document.getElementById("taxonid"+countr).value = 'N/A';
+          }
+        }
+        
+      }
+    
+  $(document).ready(function() 
+            {    
+
+            $("input[name='organism_name[]'").keyup(function () {
+                var formId = $(this).attr("id");  // Get the ID of the current input element
+                console.log('formid:',formId)
+                // var url = $("#myForm" + formId).attr("data-provider-url");  // Get the URL of the corresponding form
+        
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subCountryId = $(this).val();  // get the selected country ID from the HTML input
+                // alert(subCountryId)
+
+                    $.ajax({                       // initialize an AJAX request
+                            //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                            url: "/ibia/file_upload1/ajax/load-provider/",
+                            data: {
+                            'project': subCountryId       // add the country id to the GET parameters
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        //  alert(data)
+                        // console.log('Data received:', data);
+                        //    $("#suggestions").html(data);  // replace the contents of the city input with the data that came from the server
+                        //   var suggestions = data.response.docs.map(doc => doc.autosuggest);
+                        var suggestions = data.split('\n').map(function(suggestion) {
+                        return suggestion.trim(); // Trim whitespace from each suggestion
+                         });
+
+                            // console.log('Suggestions:', suggestions);
+                            var datalist = $("#suggestion-list");
+                            datalist.empty();  // Clear previous suggestions
+    
+                                // Populate the datalist with the suggestions
+                            suggestions.forEach(function(suggestion) {
+                                    datalist.append("<option value='" + suggestion + "'>");
+                                });
+
+                            // Update input field value with the first suggestion
+                            if (suggestions.length > 0) {
+                                $(this).val(suggestions[0]);
+                                }
+    
+                    },
+                    error: function(error){
+                        
+                        //alert('something went wrong!');
+                    }
+                    
+                     });
+
+            });
+            
+            $("input[name='source_organ[]'").keyup(function () {
+                var formId = $(this).attr("id");  // Get the ID of the current input element
+                console.log('formid:',formId)
+                // var url = $("#myForm" + formId).attr("data-provider-url");  // Get the URL of the corresponding form
+        
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subCountryId = $(this).val();  // get the selected country ID from the HTML input
+                // alert(subCountryId)
+
+                    $.ajax({                       // initialize an AJAX request
+                            //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                            url: "/ibia/file_upload1/ajax/load-provider/",
+                            data: {
+                            'project': subCountryId       // add the country id to the GET parameters
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        //  alert(data)
+                        // console.log('Data received:', data);
+                        //    $("#suggestions").html(data);  // replace the contents of the city input with the data that came from the server
+                        //   var suggestions = data.response.docs.map(doc => doc.autosuggest);
+                        var suggestions = data.split('\n').map(function(suggestion) {
+                        return suggestion.trim(); // Trim whitespace from each suggestion
+                         });
+
+                            // console.log('Suggestions:', suggestions);
+                            var datalist = $("#suggestion-list-organ");
+                            datalist.empty();  // Clear previous suggestions
+    
+                                // Populate the datalist with the suggestions
+                            suggestions.forEach(function(suggestion) {
+                                    datalist.append("<option value='" + suggestion + "'>");
+                                });
+
+                            // Update input field value with the first suggestion
+          
+
+                            if (suggestions.length > 0) {
+                                $(this).val(suggestions[0]);
+                                }
+    
+                    },
+                    error: function(error){
+                        
+                        //alert('something went wrong!');
+                    }
+                    
+                     });
+
+            });
+
+
+            $("input[name='source_tissue[]'").keyup(function () {
+                var formId = $(this).attr("id");  // Get the ID of the current input element
+                console.log('formid:',formId)
+                // var url = $("#myForm" + formId).attr("data-provider-url");  // Get the URL of the corresponding form
+        
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subCountryId = $(this).val();  // get the selected country ID from the HTML input
+                // alert(subCountryId)
+
+                    $.ajax({                       // initialize an AJAX request
+                            //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                            url: "/ibia/file_upload1/ajax/load-provider/",
+                            data: {
+                            'project': subCountryId       // add the country id to the GET parameters
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        //  alert(data)
+                        // console.log('Data received:', data);
+                        //    $("#suggestions").html(data);  // replace the contents of the city input with the data that came from the server
+                        //   var suggestions = data.response.docs.map(doc => doc.autosuggest);
+                        var suggestions = data.split('\n').map(function(suggestion) {
+                        return suggestion.trim(); // Trim whitespace from each suggestion
+                         });
+
+                            // console.log('Suggestions:', suggestions);
+                            var datalist = $("#suggestion-list-tissue");
+                            datalist.empty();  // Clear previous suggestions
+    
+                                // Populate the datalist with the suggestions
+                            suggestions.forEach(function(suggestion) {
+                                    datalist.append("<option value='" + suggestion + "'>");
+                                });
+
+                            // Update input field value with the first suggestion
+                            if (suggestions.length > 0) {
+                                $(this).val(suggestions[0]);
+                                }
+    
+                    },
+                    error: function(error){
+                        
+                        //alert('something went wrong!');
+                    }
+                    
+                     });
+
+            });
+
+            $("input[name='cell_line[]'").keyup(function () {
+                var formId = $(this).attr("id");  // Get the ID of the current input element
+                console.log('formid:',formId)
+                // var url = $("#myForm" + formId).attr("data-provider-url");  // Get the URL of the corresponding form
+        
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subCountryId = $(this).val();  // get the selected country ID from the HTML input
+                // alert(subCountryId)
+
+                    $.ajax({                       // initialize an AJAX request
+                            //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                            url: "/ibia/file_upload1/ajax/load-provider/",
+                            data: {
+                            'project': subCountryId       // add the country id to the GET parameters
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        //  alert(data)
+                        // console.log('Data received:', data);
+                        //    $("#suggestions").html(data);  // replace the contents of the city input with the data that came from the server
+                        //   var suggestions = data.response.docs.map(doc => doc.autosuggest);
+                        var suggestions = data.split('\n').map(function(suggestion) {
+                        return suggestion.trim(); // Trim whitespace from each suggestion
+                         });
+
+                            // console.log('Suggestions:', suggestions);
+                            var datalist = $("#suggestion-list-cell-line");
+                            datalist.empty();  // Clear previous suggestions
+    
+                                // Populate the datalist with the suggestions
+                            suggestions.forEach(function(suggestion) {
+                                    datalist.append("<option value='" + suggestion + "'>");
+                                });
+
+                            // Update input field value with the first suggestion
+                            if (suggestions.length > 0) {
+                                $(this).val(suggestions[0]);
+                                }
+    
+                    },
+                    error: function(error){
+                        
+                        //alert('something went wrong!');
+                    }
+                    
+                     });
+
+            });
+
+            $("input[name='cell_organelle[]'").keyup(function () {
+                var formId = $(this).attr("id");  // Get the ID of the current input element
+                console.log('formid:',formId)
+                // var url = $("#myForm" + formId).attr("data-provider-url");  // Get the URL of the corresponding form
+        
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subCountryId = $(this).val();  // get the selected country ID from the HTML input
+                // alert(subCountryId)
+
+                    $.ajax({                       // initialize an AJAX request
+                            //url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                            url: "/ibia/file_upload1/ajax/load-provider/",
+                            data: {
+                            'project': subCountryId       // add the country id to the GET parameters
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        //  alert(data)
+                        // console.log('Data received:', data);
+                        //    $("#suggestions").html(data);  // replace the contents of the city input with the data that came from the server
+                        //   var suggestions = data.response.docs.map(doc => doc.autosuggest);
+                        var suggestions = data.split('\n').map(function(suggestion) {
+                        return suggestion.trim(); // Trim whitespace from each suggestion
+                         });
+
+                            // console.log('Suggestions:', suggestions);
+                            var datalist = $("#suggestion-list-organelle");
+                            datalist.empty();  // Clear previous suggestions
+    
+                                // Populate the datalist with the suggestions
+                            suggestions.forEach(function(suggestion) {
+                                    datalist.append("<option value='" + suggestion + "'>");
+                                });
+
+                            // Update input field value with the first suggestion
+                            if (suggestions.length > 0) {
+                                $(this).val(suggestions[0]);
+                                }
+    
+                    },
+                    error: function(error){
+                        
+                        //alert('something went wrong!');
+                    }
+                    
+                     });
+
+            });
+
+	   $("#res_domn").change(function () {
+                var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+                var subProjectId = $(this).val();  // get the selected country ID from the HTML input
+                
+                if (subProjectId === '') {
+                    // Clear the HTML content of instrument_type, instrument_manufacturer, and instrument_model
+                    $("#sample_type").html();
+                    $("#im_typ").html();
+
+                    location.reload();
+
+                }
+                else {
+                var subProjectIdParts = subProjectId.split('#');
+                var samplemaster=subProjectIdParts[2];
+                // Extract the study_id, assuming it's the second part after splitting
+                var studyId = subProjectIdParts[1];
+                    $.ajax({                       // initialize an AJAX request
+                        //  url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                          url: "/ibia/file_upload1/ajax/load-provider/",
+                          data: {
+                            'study_id': studyId ,      // add the country id to the GET parameters
+                            'samplemaster_id': samplemaster   
+                        },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                   
+                        var results = data.results;
+                        var results1 = data.results1;
+
+                        // Format results HTML
+                        if (results.length === 0) {
+                            var sampleTypeOptions = '<option value="" selected>Please Select / Generate Sample Type ID</option>' +
+                                                '<option value="">Generate New Sample Type ID</option>';
+                        }   
+                        else {
+                            var sampleTypeOptions = '<option value="" selected>Please Select / Generate Sample Type ID</option>' +
+                                                '<option value="">Generate New Sample Type ID</option>';
+                                                for (var i = 0; i < results.length; i++) {
+                            sampleTypeOptions += '<option value="' + results[i].Project_ID + '#' + results[i].Study_ID + '#' + results[i].Sample_Type_ID + '">' + results[i].Sample_Type_ID_Display + '</option>';
+                        }
+                        }            
+                        
+                    
+                        // Format results1 HTML
+                        var imTypOptions = '';
+                        for (var j = 0; j < results1.length; j++) {
+                            if (results1[j].Mandatory_Status === 1) {
+                                imTypOptions += '<option value="' + results1[j].Field_ID + '#' + results1[j].Information_Level + '#' + results1[j].Mandatory_Status + '#' + results1[j].Imaging_Type_ID + '" selected disabled>' + results1[j].Field_Name + '*</option>';
+                            } else if (results1[j].Mandatory_Status === 2) {
+                                imTypOptions += '<option value="' + results1[j].Field_ID + '#' + results1[j].Information_Level + '#' + results1[j].Mandatory_Status + '#' + results1[j].Imaging_Type_ID + '">' + results1[j].Field_Name + '</option>';
+                            }
+                        }
+                    
+                        // Update the HTML elements with the formatted data
+                        $("#sample_type").html(sampleTypeOptions);
+                        $("#im_typ").html(imTypOptions);
+                        
+                    
+                    },
+                    error: function(error){
+                        alert('something went wrong!');
+                    }
+
+                     });
+                    }
+
+            });
+
+            $('#detail_SampleID').hide();
+
+        // Add change event listener to the sample_type select element
+        $('#sample_type').change(function() {
+            var url = $("#myForm").attr("data-provider-url");  // get the url of the `load_cities` view
+            var selectedValue = $(this).val();
+            var subsampleID = selectedValue.split('#');
+
+            // Extract the study_id, assuming it's the second part after splitting
+            var SampleId = subsampleID[2];
+            // If the selected value is empty or equal to "Generate New Sample Type ID"
+            // then display the div with id 'forNew_SampleID', otherwise hide it
+            if (selectedValue === '' || selectedValue === 'Generate New Sample Type ID') {
+                $('#detail_SampleID').hide();
+                $('#forNew_SampleID').show();
+		$('#organism_name').attr("disabled", false);
+                $('#source_organ').attr("disabled", false);
+                $('#laterality').attr("disabled", false);
+                $('#source_tissue').attr("disabled", false);
+                $('#cell_line').attr("disabled", false);
+                $('#cell_organelle').attr("disabled", false);
+                $('#images_num').attr("disabled", false);
+            } else {
+                $('#organism_name').attr("disabled", true);
+                $('#source_organ').attr("disabled", true);
+                $('#laterality').attr("disabled", true);
+                $('#source_tissue').attr("disabled", true);
+                $('#cell_line').attr("disabled", true);
+                $('#cell_organelle').attr("disabled", true);
+                $('#images_num').attr("disabled", true);
+
+                $.ajax({
+                    //url: url,
+                    url: "/ibia/file_upload1/ajax/load-provider/",
+                    type: 'GET',
+                    data: {
+                        'sample_type_id': SampleId
+                    },
+                    success: function(response) {
+                        // Update the HTML content of the detail_SampleID div with the response data
+                        $('#detail_SampleID').html(response);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+                $('#detail_SampleID').show();
+                $('#forNew_SampleID').hide();
+
+            }
+        });
+
+        });
+   </script> 
+
+{% endblock %}
+
+

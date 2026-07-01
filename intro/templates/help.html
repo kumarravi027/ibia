@@ -1,0 +1,115 @@
+{% extends 'base_website.html' %}
+
+{% block content %}
+<section class="page-title">
+        
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="block">
+         
+          <ul class="list-inline">
+            <li class="list-inline-item">
+              <a href="#">Home</a>
+            </li>
+             <li class="list-inline-item">/</li>
+            <li class="list-inline-item">
+                Help
+            </li>
+          </ul>
+           <h1>Help</h1>
+        </div>
+      </div>
+    </div>
+ 
+</section>
+<section id="main">
+  <div class="container mt-12" >
+    <br>
+
+    <p style="font-size: 18px;text-align: justify; color: black;">
+    In the era of digital transformation, biological imaging has become one of the most powerful tools in the hands of scientists, clinicians, and researchers. From diagnosing complex diseases to monitoring crop health, a single image can reveal insights that once took weeks or months of lab work to uncover. Thus, imaging biological entities is essential to explore and understand the nature of complexity present in living organisms. As the saying goes, “a picture is worth a thousand words”—and in biology, an image can be worth even more. Biological images are not just visual aids—they are data-rich, multidimensional resources that capture the intricacies of life at the cellular, organismal, and ecosystem levels.<br>
+
+    Despite the growing volume of imaging data being generated, most of it remains underutilized, largely due to the lack of standardized platforms and metadata conventions. That’s where the Indian Biological Images Archive (IBIA) steps in. The IBIA is a comprehensive, scalable, and user-centric digital platform developed to:
+    <ul style="font-size: 18px; color: black;">
+	    <li>Capture, organize, and store biological images.</li>
+	    <li>Ensure data standardization (e.g., REMBI guidelines).</li>
+	    <li>Promote collaboration between the scientific community through data sharing.</li>
+	    <li>Provide benchmark datasets for training, validation and comparing AI/ML models.</li>
+	    <li>Facilitate the discovery and reuse of image data across domains.</li>
+	    <li>Ensure persistent availability of biological images data at a central portal (for open or controlled access).</li>
+    </ul>
+    <p style="font-size: 18px;text-align: justify; color: black;">From clinical studies to agricultural innovation, IBIA is designed to support a wide spectrum of disciplines and imaging modalities, including but not limited to:</p>
+    <ul style="font-size: 18px; color: black;">
+	    <li>Visible light photography</li>
+	    <li>Digital X-ray</li>
+	    <li>Histopathology</li>
+	    <li>Microscopy</li>
+	    <li>CT, PET, and MRI Scans</li>
+	    <li>Ultrasound, ECHO, ECG, EEG</li>
+	    <li>Mammography, Endoscopy</li>
+	    <li>Multispectral and hyperspectral Imaging</li>
+	    <li>Ophthalmic Imaging</li>
+	    <li>Unmanned Aerial Vehicle (UAV) images for agriculture</li>
+
+    </ul>
+<p style="font-size: 18px;text-align: justify; color: black;">The image data and metadata at IBIA can be organized into five well-defined sections:</p>
+
+<ol style="font-size: 18px; color: black;">
+<li>Project</li>
+<li>Study</li>
+<li>Sample</li>
+<li>Experiment</li>
+<li>Upload Images</li>
+</ol>
+
+	<p style="font-size: 18px;text-align: justify; color: black;">
+	Users can submit data through a flexible interface, with the ability to add custom metadata fields to ensure no detail is missed. This ensures every dataset is as rich and informative as possible, regardless of its source. Furthermore, the IBIA’s user-interface provide facilities to the data depositor, to check the image data upload status, the md5checksum validation of individual image files (to ensure the integrity of image data with the metadata and to avoid the data loss during data transfer through FTP), to preview the metadata upload status, before the final submission of a study. A submitted study can have either “Open Access” or “Managed Access”, a licence type associated with it, as suggested in the DBT’s FeED protocols. Moreover, all the user-submitted studies are carefully reviewed by the IBIA team and are either approved or rejected. The decision depends on the consideration of several factors such as the quality of data, relevance to the IBIA, importance of the data, etc. The approved studies are released to the public after reaching the study “Release Date”. For more details about the submission process, please refer to the subsequent sections. 
+	</p>
+    </p>
+
+  <center>
+    <!--h6 align='center'>(<a href="{{ MEDIA_URL }}example_files/IBIA_SOP_final.pdf" style='color: blue;' download>Download SOP for Images Data Submission to IBIA</a>)</h6-->
+    <h6>Click:-> <a href="{{ MEDIA_URL }}example_files/IBIA_SOP_final_22_07_2024.pdf" style='color: blue;' download>Download SOP for Images Data Submission to IBIA</a></h6>
+    <br>
+
+    <!--div class="video-container">
+        <iframe width="560" height="315"
+            src="https://www.youtube.com/watch?v=Ypc93U9ZIhw"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div-->
+<div class="row">
+   <a href="https://www.youtube.com/watch?v=Ypc93U9ZIhw" target="_blank" rel="noopener noreferrer" style='color: blue;'>
+  <img src="/static/images/IBIA_webinar_thumbnail.png" alt="" class="img-fluid w-100" style="max-width: 40%;">
+   <h6 style='color: blue;'>Open Webinar: Indian Biological Images Archive at Indian Biological Data Centre (IBDC)</h6>
+   </a>
+ </div>
+<div class="row">
+ </div>
+<div class="row">
+	<br>
+    <br>
+  <img src="/static/images/IBIA_overall_workflow2.png" alt="" class="img-fluid w-100 mt-5 d-block mx-auto" style="max-width: 80%;" >
+    <br>
+    <br>
+  <h4>Data submission workflow to be used by the submitters to submit data on IBIA portal.</h4>
+  <p style="font-size: 18px;text-align: justify; color: black;">As depicted in the figure above, the data submission on IBIA is a simple ten step process. The submitter has to Register on IBIA (if not already registered) which is followed by Login. After successful Login, the submitter need to submit/upload Project, Study, Samples and Experiments information on IBIA. Thereafter, actual image files are uploaded by submitter, through the IBIA "Upload Images" module, using the FTP credentials. As soon as all the images are uploaded successfully on IBIA, "Uploaded Images Status" option is used to verify the upload size (in terms of server disk space utilized). The submitter has to press "Start Validation" button to start and ensure the integrity and accuracy of upload. After successful validation of all the uploaded images, submitter should ensure about the upload of all required data through "Overall Upload Status" option provided on IBIA website. If all the required information is filled completely on "Project", "Study", "Sample", "Experiment" and "Upload Images"/"File Upload" sections, the submitter will finally confirm the submission on IBIA through "Complete Submission". An automatically generated email will be send to inform all the Authors/Collaborators and IBIA review committee, about the submission of the a new Study (only after the successful submission). Finally, submitted study passes through various quality, suitability, and integrity checks of IBIA to match the archive standards. Thus, the decision on a finally submitted study (approval/rejection) is made within seven working days by the IBIA review committee. After the decision, an approved study will be available in the IBIA's "Study Browse" list and an email will be sent immediately to the submitters about the review decision (approval/rejection) for the study. The studies with "Open Access" licence type will be available for the public use (after the "Study Release Date"). If the submitted study is Rejected, this will be unavailable to IBIA users. 
+  </div>
+  </center>
+
+  <!--img src="/static/images/IBIA_overall_workflow.png" alt="" class="img-fluid w-100" style="max-width: 100%;">
+  <h4>Overall workflow depicting the data submission and download process by users through IBIA portal.</h4>
+<p style="font-size: 18px;text-align: justify; color: black;">As depicted in the figure above, the data submitter / user may have data from one or more sources (such as patients, animals, agriculture, etc.). Registration on IBIA is a mandatory process (to submit any biological images data) which is followed by "Project" and "Study" data submission. A data submission request is sent (through an automatically generated email) to IBDC's submission review committee. A submission request is either "Approved" or "Rejected" by the review committee, based on the utility of the data for scientific community. After getting approval from the committee, the user has to submit "Samples", "Experiments" and "Upload Images" data on the Indian Biological Images Archive (IBIA) portal. The images data can be uploaded on the IBIA after login through a FTP client such as FileZilla. Data submission will be followed by quality chekcs (QCs) and validation by the submitter and IBDC staff. Thus, after passing the QCs and validation steps the data will be completely uploaded on the IBIA server. The download access for any uploaded data (if having controlled access) can be retrieved by IBIA user(s) after sending the data access request to IBIA review committee and geting approval (in a time bound manner) for the same. </p-->
+    
+    <br>
+    <br>
+    <br>
+    <br>
+ 
+  </div>
+</section>
+<br>
+{% endblock %}

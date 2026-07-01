@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+.venv/
+
+# Django
+db.sqlite3
+media/
+
+# IDE
+.vscode/
+.history/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Archives
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Large installers
+*.iso
+*.sh
+
+# Specific large files
+img_db_12052026.tar
+deepzoom/
+intro/scripts/deepzoom/
+for_abhay/
+
+# Git repositories inside project
+openslide-python/.git

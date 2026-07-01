@@ -1,0 +1,1 @@
+curl -L 'http://www.ebi.ac.uk/ols4/api/search?q={brain}&queryFields=label,synonym' -i -H 'Accept: application/json'

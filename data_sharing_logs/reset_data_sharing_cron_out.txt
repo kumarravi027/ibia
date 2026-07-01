@@ -1,0 +1,740 @@
+Thu 19 Dec 2024 04:09:01 PM IST
+Fri 20 Dec 2024 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 6
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 12
+Successfully deleted 6 rows from ActiveURl_IP_Perday.
+Sat 21 Dec 2024 12:00:01 AM IST
+Sun 22 Dec 2024 12:00:01 AM IST
+Mon 23 Dec 2024 12:00:01 AM IST
+Tue 24 Dec 2024 12:00:01 AM IST
+Wed 25 Dec 2024 12:00:01 AM IST
+Thu 26 Dec 2024 12:00:01 AM IST
+Fri 27 Dec 2024 12:00:01 AM IST
+Sat 28 Dec 2024 12:00:01 AM IST
+Sun 29 Dec 2024 12:00:01 AM IST
+Mon 30 Dec 2024 12:00:01 AM IST
+Tue 31 Dec 2024 12:00:01 AM IST
+Wed 01 Jan 2025 12:00:01 AM IST
+Thu 02 Jan 2025 12:00:01 AM IST
+Fri 03 Jan 2025 12:00:01 AM IST
+Sat 04 Jan 2025 12:00:01 AM IST
+Sun 05 Jan 2025 12:00:02 AM IST
+Mon 06 Jan 2025 12:00:01 AM IST
+Tue 07 Jan 2025 12:00:01 AM IST
+Wed 08 Jan 2025 12:00:01 AM IST
+Thu 09 Jan 2025 12:00:01 AM IST
+Fri 10 Jan 2025 12:00:01 AM IST
+Sat 11 Jan 2025 12:00:01 AM IST
+Sun 12 Jan 2025 12:00:01 AM IST
+Mon 13 Jan 2025 12:00:01 AM IST
+Tue 14 Jan 2025 12:00:02 AM IST
+Wed 15 Jan 2025 12:00:01 AM IST
+Thu 16 Jan 2025 12:00:01 AM IST
+Fri 17 Jan 2025 12:00:01 AM IST
+Sat 18 Jan 2025 12:00:01 AM IST
+Sun 19 Jan 2025 12:00:01 AM IST
+Mon 20 Jan 2025 12:00:01 AM IST
+Tue 21 Jan 2025 12:00:01 AM IST
+Wed 22 Jan 2025 12:00:01 AM IST
+Thu 23 Jan 2025 12:00:01 AM IST
+Fri 24 Jan 2025 12:00:01 AM IST
+Sat 25 Jan 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 15
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Sun 26 Jan 2025 12:00:01 AM IST
+Mon 27 Jan 2025 12:00:01 AM IST
+Tue 28 Jan 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 18
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Wed 29 Jan 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 6
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 24
+Successfully deleted 6 rows from ActiveURl_IP_Perday.
+Thu 30 Jan 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 25
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 31 Jan 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 8
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 33
+Successfully deleted 8 rows from ActiveURl_IP_Perday.
+Sat 01 Feb 2025 12:00:01 AM IST
+Sun 02 Feb 2025 12:00:01 AM IST
+Mon 03 Feb 2025 12:00:01 AM IST
+Tue 04 Feb 2025 12:00:01 AM IST
+Wed 05 Feb 2025 12:00:01 AM IST
+Thu 06 Feb 2025 12:00:01 AM IST
+Fri 07 Feb 2025 12:00:01 AM IST
+Sat 08 Feb 2025 12:00:01 AM IST
+Sun 09 Feb 2025 12:00:01 AM IST
+Mon 10 Feb 2025 12:00:01 AM IST
+Tue 11 Feb 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 35
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Wed 12 Feb 2025 12:00:01 AM IST
+Thu 13 Feb 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 37
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Fri 14 Feb 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 40
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Sat 15 Feb 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 4
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 44
+Successfully deleted 4 rows from ActiveURl_IP_Perday.
+Sun 16 Feb 2025 12:00:01 AM IST
+Mon 17 Feb 2025 12:00:01 AM IST
+Tue 18 Feb 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 46
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Wed 19 Feb 2025 12:00:01 AM IST
+Thu 20 Feb 2025 12:00:01 AM IST
+Fri 21 Feb 2025 12:00:01 AM IST
+Sat 22 Feb 2025 12:00:01 AM IST
+Sun 23 Feb 2025 12:00:01 AM IST
+Mon 24 Feb 2025 12:00:01 AM IST
+Tue 25 Feb 2025 12:00:01 AM IST
+Wed 26 Feb 2025 12:00:01 AM IST
+Thu 27 Feb 2025 12:00:01 AM IST
+Fri 28 Feb 2025 12:00:01 AM IST
+Sat 01 Mar 2025 12:00:01 AM IST
+Sun 02 Mar 2025 12:00:01 AM IST
+Mon 03 Mar 2025 12:00:01 AM IST
+Tue 04 Mar 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 48
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Wed 05 Mar 2025 12:00:01 AM IST
+Thu 06 Mar 2025 12:00:01 AM IST
+Fri 07 Mar 2025 12:00:01 AM IST
+Sat 08 Mar 2025 12:00:01 AM IST
+Sun 09 Mar 2025 12:00:01 AM IST
+Mon 10 Mar 2025 12:00:01 AM IST
+Tue 11 Mar 2025 12:00:01 AM IST
+Wed 12 Mar 2025 12:00:01 AM IST
+Thu 13 Mar 2025 12:00:01 AM IST
+Fri 14 Mar 2025 12:00:01 AM IST
+Sat 15 Mar 2025 12:00:01 AM IST
+Sun 16 Mar 2025 12:00:01 AM IST
+Mon 17 Mar 2025 12:00:01 AM IST
+Tue 18 Mar 2025 12:00:01 AM IST
+Wed 19 Mar 2025 12:00:01 AM IST
+Thu 20 Mar 2025 12:00:01 AM IST
+Fri 21 Mar 2025 12:00:01 AM IST
+Sat 22 Mar 2025 12:00:01 AM IST
+Sun 23 Mar 2025 12:00:02 AM IST
+Mon 24 Mar 2025 12:00:01 AM IST
+Tue 25 Mar 2025 12:00:01 AM IST
+Wed 26 Mar 2025 12:00:01 AM IST
+Thu 27 Mar 2025 12:00:01 AM IST
+Fri 28 Mar 2025 12:00:01 AM IST
+Sat 29 Mar 2025 12:00:01 AM IST
+Sun 30 Mar 2025 12:00:01 AM IST
+Mon 31 Mar 2025 12:00:01 AM IST
+Tue 01 Apr 2025 12:00:01 AM IST
+Wed 02 Apr 2025 12:00:01 AM IST
+Thu 03 Apr 2025 12:00:01 AM IST
+Fri 04 Apr 2025 12:00:01 AM IST
+Sat 05 Apr 2025 12:00:01 AM IST
+Sun 06 Apr 2025 12:00:01 AM IST
+Mon 07 Apr 2025 12:00:01 AM IST
+Tue 08 Apr 2025 12:00:01 AM IST
+Wed 09 Apr 2025 12:00:01 AM IST
+Thu 10 Apr 2025 12:00:01 AM IST
+Fri 11 Apr 2025 12:00:01 AM IST
+Sat 12 Apr 2025 12:00:01 AM IST
+Sun 13 Apr 2025 12:00:01 AM IST
+Mon 14 Apr 2025 12:00:01 AM IST
+Tue 15 Apr 2025 12:00:01 AM IST
+Wed 16 Apr 2025 12:00:01 AM IST
+Thu 17 Apr 2025 12:00:01 AM IST
+Fri 18 Apr 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 50
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Sat 19 Apr 2025 12:00:01 AM IST
+Sun 20 Apr 2025 12:00:01 AM IST
+Mon 21 Apr 2025 12:00:01 AM IST
+Tue 22 Apr 2025 12:00:01 AM IST
+Wed 23 Apr 2025 12:00:01 AM IST
+Thu 24 Apr 2025 12:00:01 AM IST
+Fri 25 Apr 2025 12:00:01 AM IST
+Sat 26 Apr 2025 12:00:01 AM IST
+Sun 27 Apr 2025 12:00:01 AM IST
+Mon 28 Apr 2025 12:00:01 AM IST
+Tue 29 Apr 2025 12:00:01 AM IST
+Wed 30 Apr 2025 12:00:01 AM IST
+Thu 01 May 2025 12:00:01 AM IST
+Fri 02 May 2025 12:00:01 AM IST
+Sat 03 May 2025 12:00:01 AM IST
+Sun 04 May 2025 12:00:01 AM IST
+Mon 05 May 2025 12:00:01 AM IST
+Tue 06 May 2025 12:00:01 AM IST
+Wed 07 May 2025 12:00:01 AM IST
+Thu 08 May 2025 12:00:01 AM IST
+Fri 09 May 2025 12:00:01 AM IST
+Sat 10 May 2025 12:00:01 AM IST
+Sun 11 May 2025 12:00:01 AM IST
+Mon 12 May 2025 12:00:01 AM IST
+Tue 13 May 2025 12:00:01 AM IST
+Wed 14 May 2025 12:00:01 AM IST
+Thu 15 May 2025 12:00:01 AM IST
+Fri 16 May 2025 12:00:01 AM IST
+Sat 17 May 2025 12:00:01 AM IST
+Sun 18 May 2025 12:00:01 AM IST
+Mon 19 May 2025 12:00:01 AM IST
+Tue 20 May 2025 12:00:01 AM IST
+Wed 21 May 2025 12:00:01 AM IST
+Thu 22 May 2025 12:00:01 AM IST
+Fri 23 May 2025 12:00:01 AM IST
+Sat 24 May 2025 12:00:01 AM IST
+Sun 25 May 2025 12:00:01 AM IST
+Mon 26 May 2025 12:00:01 AM IST
+Tue 27 May 2025 12:00:01 AM IST
+Wed 28 May 2025 12:00:01 AM IST
+Thu 29 May 2025 12:00:01 AM IST
+Fri 30 May 2025 12:00:01 AM IST
+Sat 31 May 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 53
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Sun 01 Jun 2025 12:00:01 AM IST
+Mon 02 Jun 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 54
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Tue 03 Jun 2025 12:00:01 AM IST
+Wed 04 Jun 2025 12:00:01 AM IST
+Thu 05 Jun 2025 12:00:01 AM IST
+Fri 06 Jun 2025 12:00:01 AM IST
+Sat 07 Jun 2025 12:00:01 AM IST
+Sun 08 Jun 2025 12:00:01 AM IST
+Mon 09 Jun 2025 12:00:01 AM IST
+Tue 10 Jun 2025 12:00:01 AM IST
+Wed 11 Jun 2025 12:00:01 AM IST
+Thu 12 Jun 2025 12:00:01 AM IST
+Fri 13 Jun 2025 12:00:01 AM IST
+Sat 14 Jun 2025 12:00:01 AM IST
+Sun 15 Jun 2025 12:00:01 AM IST
+Mon 16 Jun 2025 12:00:01 AM IST
+Tue 17 Jun 2025 12:00:01 AM IST
+Wed 18 Jun 2025 12:00:01 AM IST
+Thu 19 Jun 2025 12:00:01 AM IST
+Fri 20 Jun 2025 12:00:01 AM IST
+Sat 21 Jun 2025 12:00:01 AM IST
+Sun 22 Jun 2025 12:00:01 AM IST
+Mon 23 Jun 2025 12:00:01 AM IST
+Tue 24 Jun 2025 12:00:01 AM IST
+Wed 25 Jun 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 5
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 59
+Successfully deleted 5 rows from ActiveURl_IP_Perday.
+Thu 26 Jun 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 61
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Fri 27 Jun 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 10
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 71
+Successfully deleted 10 rows from ActiveURl_IP_Perday.
+Sat 28 Jun 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 72
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sun 29 Jun 2025 12:00:01 AM IST
+Mon 30 Jun 2025 12:00:01 AM IST
+Tue 01 Jul 2025 12:00:01 AM IST
+Wed 02 Jul 2025 12:00:01 AM IST
+Thu 03 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 73
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 04 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 74
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 05 Jul 2025 12:00:01 AM IST
+Sun 06 Jul 2025 12:00:01 AM IST
+Mon 07 Jul 2025 12:00:01 AM IST
+Tue 08 Jul 2025 12:00:01 AM IST
+Wed 09 Jul 2025 12:00:01 AM IST
+Thu 10 Jul 2025 12:00:01 AM IST
+Fri 11 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 75
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 12 Jul 2025 12:00:01 AM IST
+Sun 13 Jul 2025 12:00:01 AM IST
+Mon 14 Jul 2025 12:00:01 AM IST
+Tue 15 Jul 2025 12:00:01 AM IST
+Wed 16 Jul 2025 12:00:01 AM IST
+Thu 17 Jul 2025 12:00:01 AM IST
+Fri 18 Jul 2025 12:00:01 AM IST
+Sat 19 Jul 2025 12:00:01 AM IST
+Sun 20 Jul 2025 12:00:01 AM IST
+Mon 21 Jul 2025 12:00:01 AM IST
+Tue 22 Jul 2025 12:00:01 AM IST
+Wed 23 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 76
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 24 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 79
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Fri 25 Jul 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 6
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 85
+Successfully deleted 6 rows from ActiveURl_IP_Perday.
+Sat 26 Jul 2025 12:00:01 AM IST
+Sun 27 Jul 2025 12:00:01 AM IST
+Mon 28 Jul 2025 12:00:01 AM IST
+Tue 29 Jul 2025 12:00:01 AM IST
+Wed 30 Jul 2025 12:00:01 AM IST
+Thu 31 Jul 2025 12:00:01 AM IST
+Fri 01 Aug 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 86
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 02 Aug 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 87
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sun 03 Aug 2025 12:00:01 AM IST
+Mon 04 Aug 2025 12:00:01 AM IST
+Tue 05 Aug 2025 12:00:01 AM IST
+Wed 06 Aug 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 88
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 07 Aug 2025 12:00:01 AM IST
+Fri 08 Aug 2025 12:00:02 AM IST
+Sat 09 Aug 2025 12:00:01 AM IST
+Sun 10 Aug 2025 12:00:01 AM IST
+Mon 11 Aug 2025 12:00:01 AM IST
+Tue 12 Aug 2025 12:00:01 AM IST
+Wed 13 Aug 2025 12:00:01 AM IST
+Thu 14 Aug 2025 12:00:01 AM IST
+Fri 15 Aug 2025 12:00:02 AM IST
+Sat 16 Aug 2025 12:00:01 AM IST
+Sun 17 Aug 2025 12:00:01 AM IST
+Mon 18 Aug 2025 12:00:01 AM IST
+Tue 19 Aug 2025 12:00:01 AM IST
+Wed 20 Aug 2025 12:00:01 AM IST
+Thu 21 Aug 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 89
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 22 Aug 2025 12:00:01 AM IST
+Sat 23 Aug 2025 12:00:01 AM IST
+Sun 24 Aug 2025 12:00:01 AM IST
+Mon 25 Aug 2025 12:00:01 AM IST
+Tue 26 Aug 2025 12:00:01 AM IST
+Wed 27 Aug 2025 12:00:01 AM IST
+Thu 28 Aug 2025 12:00:01 AM IST
+Fri 29 Aug 2025 12:00:01 AM IST
+Sat 30 Aug 2025 12:00:01 AM IST
+Sun 31 Aug 2025 12:00:01 AM IST
+Mon 01 Sep 2025 12:00:01 AM IST
+Tue 02 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 91
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Wed 03 Sep 2025 12:00:01 AM IST
+Thu 04 Sep 2025 12:00:01 AM IST
+Fri 05 Sep 2025 12:00:01 AM IST
+Sat 06 Sep 2025 12:00:01 AM IST
+Sun 07 Sep 2025 12:00:01 AM IST
+Mon 08 Sep 2025 12:00:01 AM IST
+Tue 09 Sep 2025 12:00:01 AM IST
+Wed 10 Sep 2025 12:00:01 AM IST
+Thu 11 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 92
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 12 Sep 2025 12:00:01 AM IST
+Sat 13 Sep 2025 12:00:01 AM IST
+Sun 14 Sep 2025 12:00:01 AM IST
+Mon 15 Sep 2025 12:00:01 AM IST
+Tue 16 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 93
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Wed 17 Sep 2025 12:00:01 AM IST
+Thu 18 Sep 2025 12:00:01 AM IST
+Fri 19 Sep 2025 12:00:01 AM IST
+Sat 20 Sep 2025 12:00:01 AM IST
+Sun 21 Sep 2025 12:00:01 AM IST
+Mon 22 Sep 2025 12:00:01 AM IST
+Tue 23 Sep 2025 12:00:01 AM IST
+Wed 24 Sep 2025 12:00:01 AM IST
+Thu 25 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 95
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Fri 26 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 4
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 99
+Successfully deleted 4 rows from ActiveURl_IP_Perday.
+Sat 27 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 101
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Sun 28 Sep 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 102
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Mon 29 Sep 2025 12:00:01 AM IST
+Tue 30 Sep 2025 12:00:01 AM IST
+Wed 01 Oct 2025 12:00:01 AM IST
+Thu 02 Oct 2025 12:00:01 AM IST
+Fri 03 Oct 2025 12:00:01 AM IST
+Sat 04 Oct 2025 12:00:01 AM IST
+Sun 05 Oct 2025 12:00:01 AM IST
+Mon 06 Oct 2025 12:00:01 AM IST
+Tue 07 Oct 2025 12:00:01 AM IST
+Wed 08 Oct 2025 12:00:01 AM IST
+Thu 09 Oct 2025 12:00:01 AM IST
+Fri 10 Oct 2025 12:00:01 AM IST
+Sat 11 Oct 2025 12:00:01 AM IST
+Sun 12 Oct 2025 12:00:01 AM IST
+Mon 13 Oct 2025 12:00:01 AM IST
+Tue 14 Oct 2025 12:00:01 AM IST
+Wed 15 Oct 2025 12:00:01 AM IST
+Thu 16 Oct 2025 12:00:01 AM IST
+Fri 17 Oct 2025 12:00:01 AM IST
+Sat 18 Oct 2025 12:00:01 AM IST
+Sun 19 Oct 2025 12:00:01 AM IST
+Mon 20 Oct 2025 12:00:01 AM IST
+Tue 21 Oct 2025 12:00:01 AM IST
+Wed 22 Oct 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 104
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Thu 23 Oct 2025 12:00:01 AM IST
+Fri 24 Oct 2025 12:00:01 AM IST
+Sat 25 Oct 2025 12:00:01 AM IST
+Sun 26 Oct 2025 12:00:01 AM IST
+Mon 27 Oct 2025 12:00:01 AM IST
+Tue 28 Oct 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 105
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Wed 29 Oct 2025 12:00:01 AM IST
+Thu 30 Oct 2025 12:00:01 AM IST
+Fri 31 Oct 2025 12:00:02 AM IST
+Sat 01 Nov 2025 12:00:01 AM IST
+Sun 02 Nov 2025 12:00:01 AM IST
+Mon 03 Nov 2025 12:00:01 AM IST
+Tue 04 Nov 2025 12:00:01 AM IST
+Wed 05 Nov 2025 12:00:01 AM IST
+Thu 06 Nov 2025 12:00:01 AM IST
+Fri 07 Nov 2025 12:00:01 AM IST
+Sat 08 Nov 2025 12:00:01 AM IST
+Sun 09 Nov 2025 12:00:01 AM IST
+Mon 10 Nov 2025 12:00:01 AM IST
+Tue 11 Nov 2025 12:00:01 AM IST
+Wed 12 Nov 2025 12:00:01 AM IST
+Thu 13 Nov 2025 12:00:01 AM IST
+Fri 14 Nov 2025 12:00:01 AM IST
+Sat 15 Nov 2025 12:00:01 AM IST
+Sun 16 Nov 2025 12:00:01 AM IST
+Mon 17 Nov 2025 12:00:01 AM IST
+Tue 18 Nov 2025 12:00:01 AM IST
+Wed 19 Nov 2025 12:00:01 AM IST
+Thu 20 Nov 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 106
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 21 Nov 2025 12:00:01 AM IST
+Sat 22 Nov 2025 12:00:01 AM IST
+Sun 23 Nov 2025 12:00:01 AM IST
+Mon 24 Nov 2025 12:00:01 AM IST
+Tue 25 Nov 2025 12:00:01 AM IST
+Wed 26 Nov 2025 12:00:01 AM IST
+Thu 27 Nov 2025 12:00:01 AM IST
+Fri 28 Nov 2025 12:00:01 AM IST
+Sat 29 Nov 2025 12:00:01 AM IST
+Sun 30 Nov 2025 12:00:01 AM IST
+Mon 01 Dec 2025 12:00:01 AM IST
+Tue 02 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 13
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 119
+Successfully deleted 13 rows from ActiveURl_IP_Perday.
+Wed 03 Dec 2025 12:00:01 AM IST
+Thu 04 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 10
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 129
+Successfully deleted 10 rows from ActiveURl_IP_Perday.
+Fri 05 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 11
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 140
+Successfully deleted 11 rows from ActiveURl_IP_Perday.
+Sat 06 Dec 2025 12:00:01 AM IST
+Sun 07 Dec 2025 12:00:01 AM IST
+Mon 08 Dec 2025 12:00:01 AM IST
+Tue 09 Dec 2025 12:00:01 AM IST
+Wed 10 Dec 2025 12:00:01 AM IST
+Thu 11 Dec 2025 12:00:01 AM IST
+Fri 12 Dec 2025 12:00:01 AM IST
+Sat 13 Dec 2025 12:00:01 AM IST
+Sun 14 Dec 2025 12:00:01 AM IST
+Mon 15 Dec 2025 12:00:01 AM IST
+Tue 16 Dec 2025 12:00:01 AM IST
+Wed 17 Dec 2025 12:00:01 AM IST
+Thu 18 Dec 2025 12:00:01 AM IST
+Fri 19 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 5
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 145
+Successfully deleted 5 rows from ActiveURl_IP_Perday.
+Sat 20 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 147
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Sun 21 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 149
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Mon 22 Dec 2025 12:00:01 AM IST
+Tue 23 Dec 2025 12:00:01 AM IST
+Wed 24 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 151
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Thu 25 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 4
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 155
+Successfully deleted 4 rows from ActiveURl_IP_Perday.
+Fri 26 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 156
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 27 Dec 2025 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 157
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sun 28 Dec 2025 12:00:01 AM IST
+Mon 29 Dec 2025 12:00:01 AM IST
+Tue 30 Dec 2025 12:00:01 AM IST
+Wed 31 Dec 2025 12:00:01 AM IST
+Thu 01 Jan 2026 12:00:01 AM IST
+Fri 02 Jan 2026 12:00:01 AM IST
+Sat 03 Jan 2026 12:00:01 AM IST
+Sun 04 Jan 2026 12:00:01 AM IST
+Mon 05 Jan 2026 12:00:02 AM IST
+Tue 06 Jan 2026 12:00:01 AM IST
+Wed 07 Jan 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 158
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 08 Jan 2026 12:00:01 AM IST
+Fri 09 Jan 2026 12:00:01 AM IST
+Sat 10 Jan 2026 12:00:01 AM IST
+Sun 11 Jan 2026 12:00:01 AM IST
+Mon 12 Jan 2026 12:00:01 AM IST
+Tue 13 Jan 2026 12:00:01 AM IST
+Wed 14 Jan 2026 12:00:01 AM IST
+Thu 15 Jan 2026 12:00:01 AM IST
+Fri 16 Jan 2026 12:00:01 AM IST
+Sat 17 Jan 2026 12:00:01 AM IST
+Sun 18 Jan 2026 12:00:01 AM IST
+Mon 19 Jan 2026 12:00:01 AM IST
+Tue 20 Jan 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 5
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 163
+Successfully deleted 5 rows from ActiveURl_IP_Perday.
+Wed 21 Jan 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 166
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Thu 22 Jan 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 169
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Fri 23 Jan 2026 12:00:01 AM IST
+Sat 24 Jan 2026 12:00:01 AM IST
+Sun 25 Jan 2026 12:00:01 AM IST
+Mon 26 Jan 2026 12:00:01 AM IST
+Tue 27 Jan 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 170
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Wed 28 Jan 2026 12:00:01 AM IST
+Thu 29 Jan 2026 12:00:01 AM IST
+Fri 30 Jan 2026 12:00:01 AM IST
+Sat 31 Jan 2026 12:00:01 AM IST
+Sun 01 Feb 2026 12:00:01 AM IST
+Mon 02 Feb 2026 12:00:01 AM IST
+Tue 03 Feb 2026 12:00:01 AM IST
+Wed 04 Feb 2026 12:00:01 AM IST
+Thu 05 Feb 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 172
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Fri 06 Feb 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 4
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 176
+Successfully deleted 4 rows from ActiveURl_IP_Perday.
+Sat 07 Feb 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 2
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 178
+Successfully deleted 2 rows from ActiveURl_IP_Perday.
+Sun 08 Feb 2026 12:00:01 AM IST
+Mon 09 Feb 2026 12:00:01 AM IST
+Tue 10 Feb 2026 12:00:01 AM IST
+Wed 11 Feb 2026 12:00:01 AM IST
+Thu 12 Feb 2026 12:00:01 AM IST
+Fri 13 Feb 2026 12:00:01 AM IST
+Sat 14 Feb 2026 12:00:01 AM IST
+Sun 15 Feb 2026 12:00:01 AM IST
+Mon 16 Feb 2026 12:00:01 AM IST
+Tue 17 Feb 2026 12:00:01 AM IST
+Wed 18 Feb 2026 12:00:01 AM IST
+Thu 19 Feb 2026 12:00:01 AM IST
+Fri 20 Feb 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 179
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 21 Feb 2026 12:00:01 AM IST
+Sun 22 Feb 2026 12:00:01 AM IST
+Mon 23 Feb 2026 12:00:01 AM IST
+Tue 24 Feb 2026 12:00:01 AM IST
+Wed 25 Feb 2026 12:00:01 AM IST
+Thu 26 Feb 2026 12:00:01 AM IST
+Fri 27 Feb 2026 12:00:01 AM IST
+Sat 28 Feb 2026 12:00:01 AM IST
+Sun 01 Mar 2026 12:00:01 AM IST
+Mon 02 Mar 2026 12:00:01 AM IST
+Tue 03 Mar 2026 12:00:01 AM IST
+Wed 04 Mar 2026 12:00:01 AM IST
+Thu 05 Mar 2026 12:00:01 AM IST
+Fri 06 Mar 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 180
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 07 Mar 2026 12:00:01 AM IST
+Sun 08 Mar 2026 12:00:01 AM IST
+Mon 09 Mar 2026 12:00:01 AM IST
+Tue 10 Mar 2026 12:00:01 AM IST
+Wed 11 Mar 2026 12:00:01 AM IST
+Thu 12 Mar 2026 12:00:01 AM IST
+Fri 13 Mar 2026 12:00:01 AM IST
+Sat 14 Mar 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 181
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sun 15 Mar 2026 12:00:01 AM IST
+Mon 16 Mar 2026 12:00:01 AM IST
+Tue 17 Mar 2026 12:00:01 AM IST
+Wed 18 Mar 2026 12:00:01 AM IST
+Thu 19 Mar 2026 12:00:01 AM IST
+Fri 20 Mar 2026 12:00:01 AM IST
+Sat 21 Mar 2026 12:00:01 AM IST
+Sun 22 Mar 2026 12:00:01 AM IST
+Mon 23 Mar 2026 12:00:01 AM IST
+Tue 24 Mar 2026 12:00:01 AM IST
+Wed 25 Mar 2026 12:00:01 AM IST
+Thu 26 Mar 2026 12:00:01 AM IST
+Fri 27 Mar 2026 12:00:01 AM IST
+Sat 28 Mar 2026 12:00:01 AM IST
+Sun 29 Mar 2026 12:00:01 AM IST
+Mon 30 Mar 2026 12:00:01 AM IST
+Tue 31 Mar 2026 12:00:01 AM IST
+Wed 01 Apr 2026 12:00:01 AM IST
+Thu 02 Apr 2026 12:00:01 AM IST
+Fri 03 Apr 2026 12:00:01 AM IST
+Sat 04 Apr 2026 12:00:01 AM IST
+Sun 05 Apr 2026 12:00:01 AM IST
+Mon 06 Apr 2026 12:00:01 AM IST
+Tue 07 Apr 2026 12:00:01 AM IST
+Wed 08 Apr 2026 12:00:01 AM IST
+Thu 09 Apr 2026 12:00:01 AM IST
+Fri 10 Apr 2026 12:00:01 AM IST
+Sat 11 Apr 2026 12:00:01 AM IST
+Sun 12 Apr 2026 12:00:01 AM IST
+Mon 13 Apr 2026 12:00:01 AM IST
+Tue 14 Apr 2026 12:00:01 AM IST
+Wed 15 Apr 2026 12:00:01 AM IST
+Thu 16 Apr 2026 12:00:01 AM IST
+Fri 17 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 182
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 18 Apr 2026 12:00:01 AM IST
+Sun 19 Apr 2026 12:00:01 AM IST
+Mon 20 Apr 2026 12:00:01 AM IST
+Tue 21 Apr 2026 12:00:01 AM IST
+Wed 22 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 183
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 23 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 184
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 24 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 185
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Sat 25 Apr 2026 12:00:01 AM IST
+Sun 26 Apr 2026 12:00:01 AM IST
+Mon 27 Apr 2026 12:00:01 AM IST
+Tue 28 Apr 2026 12:00:01 AM IST
+Wed 29 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 186
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 30 Apr 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 187
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Fri 01 May 2026 12:00:01 AM IST
+Sat 02 May 2026 12:00:01 AM IST
+Sun 03 May 2026 12:00:02 AM IST
+Mon 04 May 2026 12:00:01 AM IST
+Tue 05 May 2026 12:00:01 AM IST
+Wed 06 May 2026 12:00:01 AM IST
+Thu 07 May 2026 12:00:01 AM IST
+Fri 08 May 2026 12:00:01 AM IST
+Sat 09 May 2026 12:00:01 AM IST
+Sun 10 May 2026 12:00:02 AM IST
+Mon 11 May 2026 12:00:01 AM IST
+Tue 12 May 2026 12:00:01 AM IST
+Wed 13 May 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 188
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Thu 14 May 2026 12:00:01 AM IST
+Fri 15 May 2026 12:00:01 AM IST
+Sat 16 May 2026 12:00:01 AM IST
+Sun 17 May 2026 12:00:01 AM IST
+Mon 18 May 2026 12:00:01 AM IST
+Tue 19 May 2026 12:00:01 AM IST
+Wed 20 May 2026 12:00:01 AM IST
+Thu 21 May 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 3
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 191
+Successfully deleted 3 rows from ActiveURl_IP_Perday.
+Fri 22 May 2026 12:00:01 AM IST
+Sat 23 May 2026 12:00:01 AM IST
+Sun 24 May 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 1
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 192
+Successfully deleted 1 rows from ActiveURl_IP_Perday.
+Mon 25 May 2026 12:00:01 AM IST
+Tue 26 May 2026 12:00:01 AM IST
+Number of rows in ActiveURl_IP_Perday before backup: 5
+Number of rows backed up to Backup_ActiveURl_IP_Perday: 197
+Successfully deleted 5 rows from ActiveURl_IP_Perday.
+Wed 27 May 2026 12:00:01 AM IST
+Thu 28 May 2026 12:00:01 AM IST
+Fri 29 May 2026 12:00:01 AM IST
+Sat 30 May 2026 12:00:01 AM IST
+Sun 31 May 2026 12:00:01 AM IST
+Mon 01 Jun 2026 12:00:01 AM IST

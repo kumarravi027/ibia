@@ -1,0 +1,107 @@
+{% load dictionary_extras %}
+<table border=1px; style="width: 100%;" align="center" id="table2" class="compact table-striped table-bordered">
+    <thead style="color: black !important;" >
+                        <tr>
+                            
+                            <th style="text-align: center;">
+                                <b>Sample ID</b>
+                            </th>
+                            <th style="text-align: center;">
+                                <b>Experiment Type ID</b>
+                            </th>
+                            <th style="text-align: center;">
+                                <b>Experiment ID</b>
+                            </th>
+                            {% for key, value in exp_customized_fld_nm_arr.items %}
+                            
+                                <th style="text-align: center;">
+                                    <b>
+                                       {{value}} 
+                                    </b>
+                                </th>
+                            
+                            {% endfor %}
+
+                        </tr>
+    </thead>
+
+    <tbody style="color: black !important;" >
+                    {% for k0e, v0e in page_objexp %} 
+                        <tr>
+                            <td valign='top' style="text-align: center;">                                        
+                                   {{v0e}}                                         
+                            </td>                                      
+                            <td valign='top' style="text-align: center;">                                        
+                   {{exp_ids_display_2|access:k0e|default:"N/A"}}                                         
+                            </td>                                      
+                            <td valign='top' style="text-align: center;">                                        
+                                   {{k0e}}                                         
+                            </td>                                      
+                                {% for key, value in exp_customized_fld_nm_arr.items %}
+                                <td valign='top' style="text-align: center;">
+                                    {% with k0e|add:'#'|add:key as fldvl2 %}
+                                        {{exp_ids_with_fld_codes_values|access:fldvl2|default:"N/A"}}                                             
+                                    {% endwith %}
+                                    
+                                </td>
+                                {% endfor %}                                     
+                        </tr>
+                    {% endfor %}
+    </tbody>
+
+             </table>
+             <ul class="pagination" >
+                {% if page_objexp.has_previous %}
+                    <li class="page-item">
+                        <a class="page-exp bg-dark text-white" href="?page=1{% if url %}&url={{ url }}{% endif %}">First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-exp bg-dark text-white" href="?page={{ page_objexp.previous_page_number }}{% if url %}&url={{ url }}{% endif %}">Previous</a>
+                    </li>
+                {% endif %}
+            
+                {% for page_num in page_rangeexp %}
+                    <li class="page-item {% if page_num == page_objexp.number %}active{% endif %}">
+                        <a class="page-exp bg-dark text-white" href="?page={{ page_num }}{% if url %}&url={{ url }}{% endif %}">{{ page_num }}</a>
+                    </li>
+                {% endfor %}
+            
+                {% if page_objexp.has_next %}
+                    <li class="page-item">
+                        <a class="page-exp bg-dark text-white" href="?page={{ page_objexp.next_page_number }}{% if url %}&url={{ url }}{% endif %}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-exp bg-dark text-white" href="?page={{ page_objexp.paginator.num_pages }}{% if url %}&url={{ url }}{% endif %}">Last</a>
+                    </li>
+                {% endif %}
+            </ul>
+            <script>
+                // Bind click event to pagination links
+                $('.page-exp').on('click', function (event) {
+                    event.preventDefault();
+                    
+                    var page = $(this).data('page');  // Get the page number from the data-page attribute
+                    var url = $(this).attr('href');   // Get the full URL with query params
+                    var tableType = 'Exp'; 
+                    // alert(url);
+                   
+                    $.ajax({
+                        url: url,  // URL with pagination params
+                        type: 'GET',
+                        data: {
+                            page: page,  // Pass the page number
+                            table: tableType,    
+                            url: new URLSearchParams(window.location.search).get('url')  // Include the `url` query parameter
+                        },
+                        success: function (response) {
+                            // $('#tableheadexp').hide();
+                            // $('#paginationexp').hide();
+                            // Update the table body with the new content
+                            $('#tableBodyexp').html(response.html);
+                        },
+                        error: function () {
+                            alert('Error while loading page');
+                        }
+                    });
+                });
+            </script>

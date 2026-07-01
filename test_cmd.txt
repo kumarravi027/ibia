@@ -1,0 +1,1 @@
+tar -zcvf /IBIA/IBIA_Bck/DB_backup/ibia_19_05_2025.tar.gz --exclude='data' ./

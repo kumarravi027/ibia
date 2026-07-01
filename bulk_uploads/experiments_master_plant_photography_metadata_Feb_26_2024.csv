@@ -1,0 +1,18 @@
+Apparatus Dimensions (Length* Breadth * Height),2,2,1,55
+Apparatus Background Colour,2,2,1,55
+Area of Space Occupied by Sample(s),2,2,1,55
+Light Source,1,1,1,55
+Camera Specifications,1,1,1,55
+Aperture Length,2,2,1,55
+Focal Length,2,2,1,55
+Metering Mode,2,2,1,55
+Type of Images,2,2,1,55
+Dataset Citation Details,1,2,1,55
+Data Repository Name (If already deposited somwhere),1,2,1,55
+Direct URL to Data Download (Other than IBIA portal),1,2,1,55
+Instructions for Accessing Image Data,1,2,1,55
+Brief Description of Apparatus Designed to Capture Images,1,2,1,55
+Images Pre-processing Description,1,2,1,55
+Division of Images Dataset (for AI-based studies),1,2,1,55
+Dataset Split Type (Training / Validation / Test),2,2,1,55
+Any Other Information,2,2,6,55

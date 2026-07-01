@@ -1,0 +1,202 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <!--link rel="stylesheet" type="text/css" href="{% static 'css/jquery.dataTables.min.css' %}"-->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/dataTables.dataTables.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/buttons.dataTables.css' %}">
+
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <!--script src="{% static 'js/dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/dataTables.buttons.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script-->
+
+    <!-- Progress bar modal -->
+<div id="progress-modal" class="modal">
+    <div class="modal-content">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <p>Downloading Images, please wait...</p>
+    </div>
+</div>
+
+{% comment %}
+<script type='text/javascript'>
+{% if  user.profile.group_id == 2%} {% comment %} For IBDC Review Committee Role {% endcomment %}
+{% comment %}
+	location.href = "{% url 'review_decision' %}"
+{% elif  user.profile.group_id == 3%} {% comment %} For IBDC Data Curator Role {% endcomment %}
+{% comment %}
+	location.href = "{% url 'sampleMaster_list' %}"
+{% elif user.is_superuser %} {% comment %} For IBDC Review Committee Role {% endcomment %}
+{% comment %}
+	location.href = "{% url 'super_user' %}"
+{% endif %}
+</script>
+{% endcomment %}
+    
+    <div class="container-fluid">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="{% url 'dashboard' %}">CAIB Data Summary</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Register New Data</a>
+            </li>
+        </ul>
+        <div class="row">
+            <div class="col-md-12">
+                <br>
+            </div>
+        </div>
+        {% comment %} <div class="row">
+            <div class="col-md-3 mb-3">
+                <div id="dash-card" class="card text-white bg-primary h-100" style="max-width: 18rem;">
+                    <div class="card-header font-weight-bold"><h5>Project</h5></div>
+                    <div class="card-body">
+                        <p class="card-text">Project Uploaded: 
+                            {{project_count}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div id="dash-card" class="card text-white bg-primary h-100" style="max-width: 18rem;">
+                    <div class="card-header font-weight-bold"><h5>Study</h5></div>
+                    <div class="card-body">
+                        <p class="card-text">Study Uploaded:
+                            {{study_count}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div id="dash-card" class="card text-white bg-primary h-100" style="max-width: 18rem;">
+                    <div class="card-header font-weight-bold"><h5>Samples</h5></div>
+                    <div class="card-body">
+                        <p class="card-text">Samples Uploaded: 
+                            {{samples_count}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div id="dash-card" class="card text-white bg-primary h-100" style="max-width: 18rem;">
+                    <div class="card-header font-weight-bold"><h5>Images</h5></div>
+                    <div class="card-body">
+                        <p class="card-text">Images Uploaded:
+                            {{exp_count}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div> {% endcomment %}
+
+        <div class="row">
+            <div class="col-md-12">
+		    <br><!-- Space for Graphs-->
+            </div>
+        </div>
+
+        <div class="table-responsive ml-1" id="uploaded-list">
+            
+
+             <br><br>
+
+            <table border=1px; width=100%; align="center" id="example" class="display">
+
+            <thead>
+
+                <tr>
+                    <th style='text-align: center;'>Patient ID</th>
+                    <th style='text-align: center;'>Gender</th>
+                    <th style='text-align: center;'>Hospital Name</th>
+                    <th style='text-align: center;'>Hospital Location</th>
+                    <th style='text-align: center;'>Marital Status</th>
+                    <th style='text-align: center;'>Cancer Type</th>
+                    <th style='text-align: center;'>Subcohort</th>
+                    <th style='text-align: center;'> Cancer Stage</th>
+                    <th style='text-align: center;'>Tumor Epicentre</th>
+                    <th style='text-align: center;'>State</th>
+                    <th style='text-align: center;'>Country</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for complete_patient_details_row in complete_patient_details_arr %}
+
+                <tr valign='top'>
+                    <td align="center">
+                        <a href="{% url 'caib_project_view' complete_patient_details_row.0 %}">
+                            <font color="blue">{{ complete_patient_details_row.0 }}</font>
+                        </a>
+                    </td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.1}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.2}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.3}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.4}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.5}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.6}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.7}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.8}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.9}}</font></td>
+                <td align='center'><font color='black'>{{complete_patient_details_row.10}}</font></td>
+                </tr>               
+
+                {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th style='text-align: center;'>Patient ID</th>
+                    <th style='text-align: center;'>Gender</th>
+                    <th style='text-align: center;'>Hospital Name</th>
+                    <th style='text-align: center;'>Hospital Location</th>
+                    <th style='text-align: center;'>Marital Status</th>
+                    <th style='text-align: center;'>Cancer Type</th>
+                    <th style='text-align: center;'>Subcohort</th>
+                    <th style='text-align: center;'> Cancer Stage</th>
+                    <th style='text-align: center;'>Tumor Epicentre</th>
+                    <th style='text-align: center;'>State</th>
+                    <th style='text-align: center;'>Country</th>
+                </tr>
+
+            </tfoot>
+
+            </table> 
+
+
+        </div>
+    </div>
+
+
+<script type="text/javascript">   
+new DataTable('#example');
+
+	/*
+new DataTable('#example', {
+    layout: {
+        topStart: {
+            buttons: ['copy', 'csv', 'excel', 'print']
+        }
+    }
+});
+*/
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% load static %}
+<div class="col-12 ml-2">
+    <br>
+    {% if project %}
+        <div class="row">
+            <div class="col">
+                <h1><legend class="heading border-bottom text-black">project Details</legend></h1>
+            </div>
+        </div>
+    {% else %}
+        <h3>No project uploaded yet.</h3>
+    {% endif %}
+    <section id="project" class="row">
+        <div class="col-10 text-wrap">
+            <p><b>Project uploaded by :</b>&emsp;{{ project.user.profile.first_name}}</p>
+            <p><b>Project ID :</b>&emsp;{{ project.project_id}}</p>
+            <p><b>Meta-Trait :</b>&emsp;{{ project.meta_trait}}</p>
+            <p><b>project Title :</b>&emsp;{{ project.title}}</p>
+            <p><b>Description :</b>&emsp;{{ project.thumbnail_image}}</p>
+            <div class="row">
+                <div class="col-4">
+                    <p><b>Start Date :</b>&emsp;{{ project.start_date}}</p>
+                </div>
+                <div class="col-4">
+                    <p><b>End Date :</b>&emsp;{{ project.end_date}}</p>
+                </div>
+            </div>
+            <p><b>Data Type :</b>&emsp;{{ project.data_type|capfirst}}</p>
+            <p><b>Location :</b>&emsp;{{ project.location}}</p>
+            <p><b>Description of experimental design :</b>&emsp;{{ project.description_experimental_design}}</p>   
+            <p><b>Growth Facility :</b>&emsp;{{ project.growth_facility}}</p>                
+             
+        </div>
+    </section>
+    <h3><legend class="heading border-bottom text-black mt-2">Growth and Environmental Conditions</legend></h3>
+        <section id="growth-conditions" class="row">
+            <div class="col-12 text-wrap">
+                <div class="row">
+                    <div class="col-6">
+                        <p><b>Temperature Lower Limit (°C) :</b>&emsp;{{ project.temperature_ll}}</p>
+                    </div>
+                    <div class="col-6">
+                        <p><b>Temperature Upper Limit (°C) </b>&emsp;{{ project.temperature_ul}}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <p><b>Light Intensity Lower Limit (lux) :</b>&emsp;{{ project.light_ll}}</p>
+                    </div>
+                    <div class="col-6">
+                        <p><b>Light Intensity Upper Limit (°C) </b>&emsp;{{ project.light_ul}}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <p><b>Humidity Lower Limit (°C) :</b>&emsp;{{ project.humidity_ll}}</p>
+                    </div>
+                    <div class="col-6">
+                        <p><b>Humidity Upper Limit (°C) </b>&emsp;{{ project.humidity_ul}}</p>
+                    </div>
+                </div>
+                <p><b>Other Conditions :</b>&emsp;{{ project.other_conditions}}</p>              
+            </div>
+        </section>
+        <h3><legend class="heading border-bottom text-black mt-2">Treatments</legend></h3>
+        <section id="treatment-conditions" class="row">    
+            {% if  project.treatment_set %}
+                <!-- Fetching related queries using model_set.all -->
+                {% for  treatment in  project.treatment_set.all %} 
+                    <div class="col-12 text-wrap">
+                        <p>Treatment {{ forloop.counter }}</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Treatment Type :</b>&emsp;{{ treatment.treatment_type}}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><b>Treatment Developmental Stage :</b>&emsp;{{ treatment.treatment_developmental_stage}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Treatment Name :</b>&emsp;{{ treatment.first_name}}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><b>Treatment Value </b>&emsp;{{ treatment.last_name}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Treatment Duration :</b>&emsp;{{ treatment.email}}</p>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Treatment Description :</b>&emsp;{{ treatment.middle_name}}</p>
+                            </div>
+                        </div>         
+                    </div> 
+                {% endfor %}
+            {% endif %}
+            <!-- Tolrent Check Render in PDF-->
+            {% if project.tolerant_check and project.susceptible_check %}
+            <div class="row">
+                <div class="col-6">
+                    <p><b>Tolerent Check :</b>&emsp;{{ project.tolerant_check}}</p>
+                    <p><b>Susceptible Check :</b>&emsp;{{ project.susceptible_check}}</p>
+                </div>
+            </div>     
+            {% endif %}
+                
+        </section>
+        <h3><legend class="heading border-bottom text-black mt-2">Traits</legend></h3>
+        <section id="treatment-conditions" class="row">    
+            {% if  project.trait_set %}
+                <!-- Fetching related queries using model_set.all -->
+                {% for  trait in  project.trait_set.all %} 
+                    <div class="col-12 text-wrap">
+                        <p>Trait {{ forloop.counter }}</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Trait Name :</b>&emsp;{{ trait.trait_id}}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><b>Observation Developmental Stage :</b>&emsp;{{ trait.observation_developmental_stage}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <p><b>Observed Plant Tissue :</b>&emsp;{{ trait.tissue}}</p>
+                            </div>
+                            <div class="col-6">
+                                <p><b>Method Name :</b>&emsp;{{ trait.method_ref}}</p>
+                            </div>
+                        </div>     
+                    </div> 
+                {% endfor %}
+            {% endif %}
+            <!-- Contributors Renders here-->
+            {% if project.contributors %}
+                <div class="row">
+                    <div class="col-6">
+                        <p><b>Contributors:</b>&emsp;{{ project.contributors}}</p>
+                    </div>
+                </div>     
+            {% endif %}              
+        </section>
+</div>

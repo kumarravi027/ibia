@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Integration</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            $("#cropForm").submit(async function (event) {
+                event.preventDefault();
+                $("#myText").html("");
+                var sCrop = $("#Crop_Name_Search").val();
+
+                try {
+                    var response = await fetch("/api/endpoint/", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ crop_name: sCrop })
+                    });
+
+                    var data = await response.json();
+                    if (data.success) {
+                        $("#myText").html(data.taxId);
+                    } else {
+                        $("#myText").html("Not Found");
+                    }
+                } catch (error) {
+                    $("#myText").html("Something went wrong");
+                    console.error("Something went wrong");
+                    console.error(error);
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <form id="cropForm">
+        <label for="Crop_Name_Search">Crop Name:</label>
+        <input type="text" id="Crop_Name_Search" name="crop_name" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="myText"></div>
+</body>
+</html>

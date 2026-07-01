@@ -1,0 +1,142 @@
+/* 
+CSS for styling the base_dashboard.html
+*/
+:root{
+	--offcanvas-width:259px;
+	--navbarHeight:56px;
+	--navColor:#ff6984;
+	--colorPrimary:#001D4C;
+	--colorSecondary:#ff6984;
+	--colorLight:#858585;
+}
+
+#main-content{
+	margin-top:var(--navbarHeight);
+	font-family: 'Roboto', sans-serif;
+	color: black;
+}
+body{
+	background-color:#faefef;
+	color:#555;
+	font-family: 'Roboto', sans-serif;
+	font-size:16px;
+	line-height:1.6em;
+	margin:0;
+}
+
+nav{
+	background-color: #001D4C;
+}
+.nav{
+	background-color: gray;
+}
+.nav-link {
+	color: #ffffff;
+  }
+a {
+	color: #ffffff;
+	
+  }
+.btn-success {
+	color: #fff;
+	background-color: #ff6984;
+	border-color: #ff6984;
+  }
+.btn-danger {
+	color: #fff;
+	background-color: #ff6984;
+	border-color: #ff6984;
+  }
+.btn-dark {
+	color: #fff;
+	background-color: #001D4C;
+	border-color: #001D4C;
+  }
+.bg-success {
+	background-color: #ff6984 !important;
+  }
+.bg-info {
+	background-color: #ff6984 !important;
+	color: #fff;
+  }
+
+div#navbar-container{
+	padding: 0 0 0 0;
+}
+/* keeping the navbar on top in fixed position */
+.navbar-fixed{
+	top:0;
+	position: fixed;
+	width: 100%;
+	z-index: 10;
+}
+.navbar-brand:hover{
+	color: var(--colorSecondary);
+}
+
+/* setting the offcanvas width */
+/* ensure that the offcanvas is always below the damn navbar */
+.sidebar-nav{
+	background-color:#001D4C;
+	width: var(--offcanvas-width);
+	top:var(--navbarHeight); 
+	height:calc(100% - var(--navbarHeight));
+}
+/* for the collapsible sidebar link */
+.sidebar-link{
+	background-color:#001D4C;
+	display: flex;
+	align-items: center;
+}
+/* to make the sidebar nav links highlighted on hover */
+.sidebar-nav a.nav-link:hover{
+	color: var(--colorSecondary) !important;
+}
+
+/* to show the active page on the dashboard (highlight background) */
+.sidebar-nav a.nav-link.px-3.active.active-page{
+	background: var(--colorSecondary);
+	color: var(--colorPrimary);
+}
+
+.sidebar-nav a.nav-link.px-3.active.active-page:hover{
+	color: black !important;
+}
+
+/* For profile and logout link */
+.navbar-nav a.nav-link.active:hover{
+	color: var(--colorSecondary) !important;
+}
+/* change table color on hover */
+
+tr:hover{
+	background-color: whitesmoke;
+}
+
+/* make sure that the offcanvas is always visible on large screens */
+@media (min-width:992px) {
+	body{
+		overflow: auto !important;
+	}
+
+	.offcanvas-backdrop::before{
+		display: none;
+	}
+	/* not displaying the close button on fullscreen */
+	.sidebar-nav .btn-close.btn-close-white.text-reset{
+		display: none;
+	}
+	/* changing default visibility of the offcanvas on large screens  */
+	.sidebar-nav{
+		transform:none;
+		visibility: visible !important;
+		top:var(--navbarHeight);
+		height:calc(100% - var(--navbarHeight));
+	}
+	/* changing main-content width on large screens */
+	#main-content{
+		margin-left:var(--offcanvas-width);
+		margin-top:var(--navbarHeight);
+	}
+}
+

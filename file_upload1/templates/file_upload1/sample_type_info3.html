@@ -1,0 +1,354 @@
+{% extends "base_dashboard.html" %}
+{% load dictionary_extras %}
+{% load static %}
+{% block content%}
+<style>
+   
+    @media print {
+        body * {
+        visibility: hidden;
+      }
+
+      #accordionPanelsStayOpenExample,
+      #accordionPanelsStayOpenExample * {
+        visibility: visible;
+      }
+
+      .accordion-collapse {
+        display: block !important;
+        visibility: visible !important;
+      }
+
+      .accordion-button.collapsed::after {
+        content: none !important;
+      }
+      /* Set all margins to 0 */
+  
+    #accordionPanelsStayOpenExample {
+      position: static;
+    }
+    .container {
+        left: 0px;
+        top: 0px;
+        position:absolute;       
+    }
+    .table-responsive {
+            overflow: auto !important;
+        }
+
+        .accordion-body {
+            page-break-inside: avoid; /* Ensure the entire accordion body stays on one page */
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px; /* Add some spacing between tables */
+        }
+
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .table thead tr {
+            background-color: #36425E;
+            color: white;
+            font-weight: bold;
+        }
+    }
+  
+    .content {
+      overflow: hidden;
+    }
+    .show-more {
+      cursor: pointer;
+      color: blue;
+    }
+    </style>
+
+<section >
+    <div class="container">
+        <div class="col-12 ml-2">
+            <br>
+            {% if sample_details_arr %}
+            <div class="row">
+                <a href="{{request.META.HTTP_REFERER}}">Go back</a>
+                <div class="col">
+                    <h3 class="row"><legend class="heading border-bottom text-black">Details</legend></h3>
+                </div>
+              
+            </div>
+        {% else %}
+            <h3>No samples uploaded yet.</h3>
+        {% endif %}
+           
+            <div class="accordion" id="accordionPanelsStayOpenExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingZero">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseZero" aria-expanded="false" aria-controls="panelsStayOpen-collapseZero">
+                        Sample(s) and Experiment(s)
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseZero" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingZero">
+                      <div class="accordion-body">
+                          <div class="col-10 text-wrap" style="overflow-x:auto;">
+
+                            {% for pro_id_stud_id in pro_id_stud_id_arr %} 
+                                <h6><b>Project ID: </b>{{pro_id_stud_id.Project_ID}}; <b>Study ID: </b>{{pro_id_stud_id.Study_ID}}; <b>Total Sample Records: </b>{{num_sample_rec_arr}}</h6>
+                                <br>
+                            {% endfor %}
+                            
+                            <b>Table 1. Sample details.</b>
+
+                            <table class="table table-bordered">
+                                <tr>
+                                    
+                                    <td>
+                                        <b>Sample ID</b>
+                                    </td>
+                                    {% for key, value in customized_fld_nm_arr.items %}
+                                    
+                                        <td>
+                                            <b>
+                                               {{value}} 
+                                            </b>
+                                        </td>
+                                    
+                                    {% endfor %}
+
+                                </tr>
+                            {% for k0 in sample_ids_display %} 
+                                <tr>
+                                    <td>                                        
+                                           {{k0}}                                         
+                                    </td>                                      
+                                        {% for key, value in customized_fld_nm_arr.items %}
+                                        <td>
+                                            {% with k0|add:'#'|add:key as fldvl %}
+                                                {{sample_ids_with_fld_codes_values|access:fldvl|default:"N/A"}}                                             
+                                            {% endwith %}
+                                            
+                                        </td>
+                                        {% endfor %}                                     
+                                </tr>
+                            {% endfor %}
+
+                            </table>
+
+
+                            <b>Table 2. Experiment details.</b>
+
+                            <table class="table table-bordered">
+                                <tr>
+                                    
+                                    <td>
+                                        <b>Experiment ID</b>
+                                    </td>
+                                    {% for key, value in exp_customized_fld_nm_arr.items %}
+                                    
+                                        <td>
+                                            <b>
+                                               {{value}} 
+                                            </b>
+                                        </td>
+                                    
+                                    {% endfor %}
+
+                                </tr>
+                            {% for k0e in exp_ids_display %} 
+                                <tr>
+                                    <td>                                        
+                                           {{k0e}}                                         
+                                    </td>                                      
+                                        {% for key, value in exp_customized_fld_nm_arr.items %}
+                                        <td>
+                                            {% with k0e|add:'#'|add:key as fldvl2 %}
+                                                {{exp_ids_with_fld_codes_values|access:fldvl2|default:"N/A"}}                                             
+                                            {% endwith %}
+                                            
+                                        </td>
+                                        {% endfor %}                                     
+                                </tr>
+                            {% endfor %}
+
+                            </table>
+
+
+
+
+
+                              
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingOne" style="font-size: 22px; margin-top: 0px;">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                    Study
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse " aria-labelledby="panelsStayOpen-headingOne">
+                        <div class="accordion-body">
+                            {% if project.study_set %}
+                            <table class="table table-bordered table-striped" style="overflow: auto;">
+                            <thead>
+                            <tr style="text-align: left;background-color: #36425E; color: white; font-weight: bold;">
+                            <th scope="col">Study uploaded by</th>
+                            <th scope="col">Study ID </th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Summary</th>
+                            <th scope="col">Keywords</th>
+                            <th scope="col">Modality Subtype</th>
+                            <th scope="col">Participant</th>
+                            <th scope="col">Release Date</th>
+                            </tr>
+                            </thead>
+                            <!-- Fetching related queries using model_set.all -->
+                            {% for study in project.study_set.all %} 
+                            <div class="col-10 text-wrap">
+                            <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td>{{ study.study_id}}</td>
+                            <td> {{ study.title}}</td>
+                            <td> {{ study.summary }}</td>
+                            <td> {{ study.keywords }}</td>
+                            <td> {{ study.modality_subtype }}</td>
+                            <td> {{ study.participant }}</td>
+                            <td> {{ study.release_date }}</td>
+                            </tr>
+                            </div>
+                            {% endfor %}
+                            </table>
+                            {% endif %}
+                            
+                            </div>
+                 
+                    </div>
+                    </div>
+                   
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingfour" style="font-size: 22px; margin-top: 0px;">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapsefour" aria-expanded="false" aria-controls="panelsStayOpen-collapsefour">
+                    Author List
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapsefour" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingfour">
+                    <div class="accordion-body">
+                    {% if project.collaborators_set %}
+                    <table class="table table-bordered table-striped" style="overflow: auto;">
+                    <thead>
+                    <tr style="text-align: left;background-color: #36425E; color: white; font-weight: bold;">
+                    <th scope="col">Sr.No</th>
+                    <th scope="col">First name </th>
+                    <th scope="col">Last name </th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">Designation</th>
+                    </tr>
+                    </thead>
+                    <!-- Fetching related queries using model_set.all -->
+                    {% for authorliststudy in project.treatment_set.all %} 
+                    <div class="col-10 text-wrap">
+                    <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ authorliststudy.first_name}}</td>
+                    <td> {{ authorliststudy.last_name }}</td>
+                    <td> {{ authorliststudy.email }}</td>
+                    <td> {{ authorliststudy.organization }}</td>
+                    <td> {{ authorliststudy.designation }}</td>
+                    </tr>
+                    </div>
+                    {% endfor %}
+                    </table>
+                    {% endif %}
+                    
+                    </div>
+                    </div>
+                    </div>
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingFive" style="font-size: 22px; margin-top: 0px;">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseFive" aria-expanded="false" aria-controls="panelsStayOpen-collapseFive">
+                    Sample(s) Details
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseFive" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingFive">
+                    <div class="accordion-body table-responsive ml-1">
+                    {% if msdescription.study.ftprun_set %}
+                    <table class="table table-bordered table-striped" style="overflow: auto;">
+                    <thead>
+                    <tr style="text-align: left;background-color: #36425E; color: white; font-weight: bold;">
+                    <th scope="col">ftprun ID </th>
+                    <th scope="col">Experiment Id </th>
+                    <th scope="col">Metabolite File</th>
+                    <th scope="col">MS/NMR File</th>
+                    </tr>
+                    </thead>
+                    <!-- Fetching related queries using model_set.all -->
+                    {% for ftprun in msdescription.study.ftprun_set.all %} 
+                    <div class="col-10 text-wrap">
+                    {% if ftprun.Status == "OK" %}
+                    <tr>
+                    <td>{{ ftprun.ftprun_id}}</td>
+                    <td> {{ ftprun.msdescription.MSDescription_id}}</td>
+                    {% if ftprun.MetaComp_document == 'NA' or ftprun.MetaComp_document == 'na' or ftprun.MetaComp_document == 'Na' or ftprun.MetaComp_document == '' %}
+                    <td> <a href="{% url 'download_meta_files' ftprun.pk %}"><b>{{ ftprun.MetaComp_document}}</b></a></td>
+                    {% else %}
+                    <td> </td>
+                    {% endif %}
+                    <td>
+                    {% now "Y-m-d" as todays_date %}
+                    {% if todays_date > ftprun.study.Release_Date|date:"Y-m-d" %}
+                    {% if ftprun.ftp_filename and ftprun.ftp_document %}
+                    <a href="{% url 'download_fileftp' ftprun.pk %}"><b>{{ ftprun.ftp_filename}}</b></a>
+                    {% else %}
+                    No files uploaded
+                    {% endif %}
+                    {% else %}
+                    {{ ftprun.ftp_filename}} (Control Access)
+                    {% endif %}
+                    </td>
+                    </tr>
+                    {% else %}
+                    {% endif %}
+                    </div>
+                    {% endfor %}
+                    </table>
+                    {% endif %}
+                    
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                    </div><!-- /.container -->
+                    </section>
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                    var contentCells = document.querySelectorAll('.content');
+                    contentCells.forEach(function (cell) {
+                    var fullContent = cell.getAttribute('data-full-content');
+                    var truncatedContent = truncateContent(fullContent, 15);
+                    cell.innerHTML = truncatedContent;
+                    if (fullContent.length > 15) {
+                    var showMoreLink = document.createElement('span');
+                    showMoreLink.className = 'show-more';
+                    showMoreLink.innerText = ' Show more';
+                    showMoreLink.addEventListener('click', function () {
+                    cell.innerHTML = fullContent;
+                    });
+                    cell.appendChild(showMoreLink);
+                    }
+                    });
+                    function truncateContent(content, limit) {
+                    var words = content.split(' ');
+                    var truncatedWords = words.slice(0, limit);
+                    return truncatedWords.join(' ') + (words.length > limit ? '...' : '');
+                    }
+                    });
+                    </script>
+                    
+
+{% endblock content%}

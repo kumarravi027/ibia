@@ -1,0 +1,229 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: New Sample</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_display' %}">Display Sample Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: New Experiment</a>
+        </li>
+        <!--li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_display' %}">Display Experiment Records</a>
+        </li-->
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Run Upload</a>
+        </li>
+        {% comment %} <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'generate_template' %}">Step 2: Generate/Download Template</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 3: Upload Data</a>
+        </li> {% endcomment %}
+    </ul>
+
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Uploaded Images Validation Status</h2>
+            <small>Note: Fields marked as * are required</small><br>
+        </div>
+          {% comment %} <form id="m-form" action="" method="post">
+            <div class="col-lg-10">
+                <script>
+                       $(document).ready(function() {
+                        function handleFieldVisibility() {
+                            var choice = $('#id_specimen_type').val();
+                      
+                          // Hide all conditional fields
+                          if (choice === '')
+                          $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                      
+                          // Show fields based on the selected choice
+                          else if (choice === 'Normal tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          } else if (choice === 'Cancer tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').show();
+                          }
+                          else if (choice === 'Diseased tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                          else if (choice === 'Others') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                        }
+                        handleFieldVisibility();
+                        $('#id_specimen_type').change(function() {
+                            handleFieldVisibility();
+                        });
+                        
+                      });
+                </script>
+            </div>
+            {% crispy sample_form %}
+            <!-- 3.Rendering Specific field of other_form/contriubutors-->
+            
+           <div class="col-lg-12">
+                <input id="submit-btn" type="submit" class="btn btn-dark", value="Submit"/>
+                <p><a style="color:#001D4C" href="{% url 'index' %}">Return to home</a></p>
+            </div>
+        </form> {% endcomment %}
+
+	<br>
+
+    <table>
+        <tr>
+        <td align="left"><br>
+            <b>Using this interface, the registered IBIA users can check their uploaded image files validation status (only after uploading the images files on IBIA through FTP).</b><br><br>
+        </td>
+        </tr>
+    </table>
+
+
+        <form id="myForm" action="" method="post" >
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    <label for="study_id">Select Study ID*</label> 
+                    <select id='stud_id' name='study_id' class="select custom-select" required>
+                        <option value="" selected>Please Select Study ID</option>
+                    {% for stud in stud_arr %}
+                            <option value="{{ stud.Study_ID }}">{{ stud.Study_ID }}</option>
+                    {% endfor %}
+                    </select>
+
+		</div>
+		</div>
+
+            <div id="content" class='form-row'></div>
+
+            <div class="form-group col-md-2"> 
+            
+                <input type="submit" value="Show Validation Status" class="btn btn-dark"  name="validation_status"/>
+
+            </div>
+            
+        </form>
+
+	{% if request.method == "POST" and 'validation_status' in request.POST %}
+            <div class="form-row">
+                <div class="form-group col-md-8">
+			<br>
+			<p><b>A detailed summary after the validation process is as given below:</p><br><br>
+				
+		<table border=1px; width=100%; align="center" id="example" class="display nowrap"> 
+		
+			<thead>
+				<tr><th>Project ID</th><th>Study ID</th><th>Sample ID</th><th>Experiment ID</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+			</thead>
+
+			<tbody>
+
+                    {% for updated_images_status in updated_images_status_arr %}
+
+		    <tr><td>{{updated_images_status.Project_ID}}</td><td>{{ updated_images_status.Study_ID }}</td><td>{{ updated_images_status.Sample_ID }}</td><td>{{ updated_images_status.Experiment_ID_Display}}</td><td>{{updated_images_status.images_fnm_path}}</td><td>{{updated_images_status.image_file_size}}</td><td>{{updated_images_status.images_md_checksum}}</td><td>{{updated_images_status.images_md_checksum_cal}}</td><td>{{updated_images_status.image_validation_status}}</td></tr>
+
+                    {% endfor %}
+
+			</tbody>
+
+			<tfoot>
+				<tr><th>Project ID</th><th>Study ID</th><th>Sample ID</th><th>Experiment ID</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+			</tfoot>
+
+		</table> 
+
+                </div>
+            </div>
+	{% endif %}
+
+
+	{% if request.method == "POST" and 'start_validation' in request.POST %}
+            <div class="form-row">
+                <div class="form-group col-md-8">
+			<p><b>The validation process has been started for Study ID: </b>{{study_id}}. Summary after validation is as follows:</p><br><br>
+			<b>Total Images: </b>{{total_images_cnt}}<br>
+			<b>No. of Images Validated Successfully: </b>{{validated_images_cnt}}<br>
+			<b>No. of Images with Failed Validation Status: </b>{{failed_images_cnt}}<br>
+			<b>No. of Images with Unmapped Validation Status: </b>{{unmapped_images_cnt}}<br>
+			<br>
+			<p><b>A detailed summary after the validation process is as given below:</p><br><br>
+				
+		<table border=1px; width=100%; align="center" id="example" class="display nowrap"> 
+		
+			<thead>
+				<tr><th>Project ID</th><th>Study ID</th><th>Sample ID</th><th>Experiment ID</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+			</thead>
+
+			<tbody>
+
+                    {% for updated_images_status in updated_images_status_arr %}
+
+		    <tr><td>{{updated_images_status.Project_ID}}</td><td>{{ updated_images_status.Study_ID }}</td><td>{{ updated_images_status.Sample_ID }}</td><td>{{ updated_images_status.Experiment_ID_Display}}</td><td>{{updated_images_status.images_fnm_path}}</td><td>{{updated_images_status.image_file_size}}</td><td>{{updated_images_status.images_md_checksum}}</td><td>{{updated_images_status.images_md_checksum_cal}}</td><td>{{updated_images_status.image_validation_status}}</td></tr>
+
+                    {% endfor %}
+
+			</tbody>
+
+			<tfoot>
+				<tr><th>Project ID</th><th>Study ID</th><th>Sample ID</th><th>Experiment ID</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+			</tfoot>
+
+		</table> 
+
+                </div>
+            </div>
+	{% endif %}
+
+        <hr>
+
+	<script type="text/javascript">
+
+		new DataTable('#example', {
+   			 scrollX: true
+		});
+
+	</script>
+
+	<style>
+		div.dt-container {
+        		width: 800px;
+	        	margin: 0 auto;
+    		}
+
+	</style>
+
+    </div>
+    </div>
+    </div>
+
+{% endblock %}
+

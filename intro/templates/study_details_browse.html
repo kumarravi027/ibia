@@ -1,0 +1,759 @@
+{% extends 'base_website.html' %}
+{% load dictionary_extras %}
+{% load static %}
+{% block content%}
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!--css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.0/font/bootstrap-icons.css">
+    <!-- <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"> -->
+    <!--fontawesome-->
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/fontawesome.css" integrity="sha384-eHoocPgXsiuZh+Yy6+7DsKAerLXyJmu2Hadh4QYyt+8v86geixVYwFqUvMU8X90l" crossorigin="anonymous"/>
+    <!--fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Roboto&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.3/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.1/css/buttons.dataTables.min.css">
+
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+
+    <script src="{% static 'js/dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/dataTables.buttons.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.dataTables.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jszip.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/pdfmake.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/vfs_fonts.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/buttons.html5.min.js' %}" type="text/javascript"></script>
+
+<section >
+    <div class="container">
+        <div class="col-12 ml-2">
+            <br>
+            {% if sample_details_arr %}
+            <div class="row">
+		    <a href="{{request.META.HTTP_REFERER}}"><font color='blue'>Go back</font></a>
+                <div class="col">
+                    <h3 class="row"><legend class="heading border-bottom text-black">Study Complete Details</legend></h3>
+                </div>
+              
+            </div>
+        {% else %}
+            <h3>No samples uploaded yet.</h3>
+        {% endif %}
+
+	<br>
+	<br>
+	<br>
+          <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingPecond">
+                      <button width="100%" class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapsePecond" aria-expanded="true" aria-controls="panelsStayOpen-collapsePecond">
+                        Project
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapsePecond" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingPecond">
+                      <div class="accordion-body">
+                          <div class="col-12 text-wrap" style="overflow-x:auto;">
+		{%for project in proj_details_arr %}
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td style="width: 30%;"><b>Project Accession:</b></td>
+                                    <td style="width: 70%;">{{ project.project_id }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Title:</b></td>
+                                    <td style="width: 70%;">{{ project.Project_Title }}</td>
+                                </tr>
+                                <tr>
+					<td style="width: 30%;"><b>Representative Image:</b></td>
+                                    {% if project.Thumnail_Image == ""%}
+                                        <td style="width: 70%;"><img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" width="100" height="100"></td>
+                                    {% elif project.Thumnail_Image == 'N/A' %}
+                                        <td style="width: 70%;"><img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" width="100" height="100"></td>
+                                    {% else %}
+                                        <td style="width: 70%;"><img src="{{ MEDIA_URL }}{{ project.Thumnail_Image }}" width="100" height="100"></td>
+                                    {% endif %}
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Description:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.Description }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Publications:</b></td>
+				        {% if "http://" in project.publication %}
+                      			<td style="width: 70%;"><a href="{{project.publication}}" target='_blank'><font color="blue">{{project.publication}}</font></a></td>
+                    			{% elif "https://" in project.publication %}
+                      			<td style="width: 70%;"><a href="{{project.publication}}" target='_blank'><font color="blue">{{project.publication}}</font></a></td>
+                    			{% elif "www." in project.publication %}
+                      			<td style="width: 70%;"><a href="{{project.publication}}" target='_blank'><font color="blue">{{project.publication}}</font></a></td>
+                    			{% else %}
+                      			<td style="width: 70%;">{{project.publication}}</td>
+                    			{% endif %}
+                                </tr>
+				<tr>
+                                    <td style="width: 30%;"><b>Associated Codes (URL only):</b></td>
+                                    <td style="width: 70%;">{{ project.associated_codes_repo|default:"N/A" }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Funding agency:</b></td>
+                                    <td style="width: 70%;">{{ project.funder }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Grant Number:</b></td>
+                                    <td style="width: 70%;">{{ project.grant_identifier }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td style="width: 30%;"><b>Ethics Statement:</b></td>
+                                    {% if project.ethics_statement == '' %}
+                                        <td style="width: 70%;">N/A</td>
+                                    {% elif project.ethics_statement == 'N/A' %}
+                                        <td style="width: 70%;">{{ project.ethics_statement }}</td>
+					{% else %}
+                                    <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ project.ethics_statement }}" download><font color='blue'>Download</font></a></td>
+                                    {% endif %}
+
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Any Other Information :</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.any_other_information }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Additional File:</b></td>
+                                    {% if project.project_additional_files == '' %}
+                                        <td style="width: 70%;">N/A</td>
+                                    {% elif project.project_additional_files == 'N/A' %}
+                                        <td style="width: 70%;">{{ project.project_additional_files }}</td>
+                                    {% else %}
+                                    <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ project.project_additional_files }}" download><font color='blue'>Download</font></a></td>
+                                    {% endif %}
+                                <tr>
+                                    <td style="width: 30%;"><b>Acknowledgments:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.acknowledgments }}</td>
+                                </tr>
+
+                            </table>
+		{% endfor %}
+
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingfour" style="font-size: 22px; margin-top: 0px;">
+                    <button class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapsefour" aria-expanded="false" aria-controls="panelsStayOpen-collapsefour">
+                    Authors/Collaborators
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapsefour" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingfour">
+                    <div class="accordion-body">
+                    {% if collaborators_arr %}
+                    <table class="table table-bordered table-striped" style="overflow: auto;">
+                    <thead>
+                    <tr style="text-align: left;background-color: #36425E; color: white; font-weight: bold;">
+                    <th scope="col">Sr.No</th>
+                    <th scope="col">First name </th>
+                    <th scope="col">Last name </th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">Designation</th>
+                    </tr>
+                    </thead>
+                    <!-- Fetching related queries using model_set.all -->
+                    {% for authorliststudy in collaborators_arr %} 
+                    <div class="col-10 text-wrap">
+                    <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ authorliststudy.first_name}}</td>
+                    <td> {{ authorliststudy.last_name }}</td>
+                    <td> {{ authorliststudy.email }}</td>
+                    <td> {{ authorliststudy.organization }}</td>
+                    <td> {{ authorliststudy.designation }}</td>
+                    </tr>
+                    </div>
+                    {% endfor %}
+                    </table>
+                    {% else %}
+		       <h6>Data not uploaded.</h6>
+                    {% endif %}
+                    
+                    </div>
+                    </div>
+                    </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingOne" style="font-size: 22px; margin-top: 0px;">
+                    <button class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="false" aria-controls="panelsStayOpen-collapseOne">
+                    Study
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                        <div class="accordion-body">
+                            {% if stdy_details_arr %}
+
+			                    {%for study in stdy_details_arr %}
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td style="width: 30%;"><b>Study Accession:</b></td>
+                                    <td style="width: 70%;">{{ study.study_id }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Title:</b></td>
+                                    <td style="width: 70%;">{{ study.title }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Imaging Type:</b></td>
+                                    <td style="width: 70%;">{{ img_typ_arr|access:study.Imaging_Type_ID_id|default:"N/A" }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Imaging Sub-type:</b></td>
+                                    <td style="width: 70%;">{{ study.modality_subtype }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Summary:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ study.summary }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Keywords:</b></td>
+                                    <td style="width: 70%;">{{ study.keywords }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Additional / Any Other Information:</b></td>
+                                    {% if study.study_additional_files == '' %}
+                                        <td style="width: 70%;">N/A</td>
+                                    {% elif study.study_additional_files == 'N/A' %}
+                                        <td style="width: 70%;">{{ study.study_additional_files }}</td>
+                                        {% else %}
+                                    <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ study.study_additional_files }}" download><font color='blue'>Download</font></a></td>
+                                    {% endif %}
+
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Release Date:</b></td>
+                                    <td style="width: 70%;">{{ study.release_date }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Access Licence Type:</b></td>
+				    {% if study.licence_type == 'OA' %}
+                                       <td style="width: 70%;">Open Access</td>
+				    {% elif study.licence_type == 'MA' %}
+                                       <td style="width: 70%;">Managed Access</td>
+				    {% endif %}
+                                </tr>
+                            </table>
+		{% endfor %}
+
+                    {% else %}
+		       <h6>Data not uploaded.</h6>
+           	    {% endif %}
+                            
+                            </div>
+                 
+                    </div>
+                    </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingZero">
+                      <button class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseZero" aria-expanded="false" aria-controls="panelsStayOpen-collapseZero">
+                        Sample(s)
+                      </button>
+                    </h2>
+
+                    <div id="panelsStayOpen-collapseZero" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingZero">
+                      <div class="accordion-body">
+                          <div class="col-12 text-wrap" style="overflow-x:auto;">
+        <style type="text/css">
+                .myTable { background-color:#eee;border-collapse:collapse; }
+                .myTable th { background-color:#000;color:white;width:10%; }
+        </style>
+
+            <div style="margin-top: 10px; color: black;">
+                            <b>Table 1. The sample types registered under this study are as follows:</b>
+
+        <table width=100%; align="center" class="myTable">
+
+            <thead align='center'>
+
+                <tr><th>Sample Type ID</th><th>Organism</th><th>Taxon ID</th><th>Biological Entity</th><th>Laterality</th><th>Source Tissue</th><th>Source Cell/Cell-line</th><th>Cell Organelle</th></tr>
+
+            </thead>
+
+            <tbody style="color: black !important;">
+
+                {% for samples_data_browse_arr in sample_commons_arr %}
+
+                <tr><td align='center'>{{samples_data_browse_arr.Sample_Type_ID_Display}}</td><td align='center'>{{samples_data_browse_arr.Organism_Name}}</td>
+                {% if samples_data_browse_arr.Taxon_ID != 'N/A'%}
+                <td align='center'><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={{samples_data_browse_arr.Taxon_ID}}" target="_blank"><font color='blue'>{{samples_data_browse_arr.Taxon_ID}}</font></a></td>
+                {% else %}
+                            <td align='center'>{{samples_data_browse_arr.Taxon_ID}}</td>
+                {% endif %}
+
+                            <td align='center'>{{samples_data_browse_arr.Source_Organ}}</td><td align='center'>{{samples_data_browse_arr.Laterality}}</td><td align='center'>{{samples_data_browse_arr.Source_Tissue}}</td><td align='center'>{{samples_data_browse_arr.Source_Cell}}</td><td align='center'>{{samples_data_browse_arr.Cell_Organelle}}</td></tr>
+
+                {% endfor %}
+
+            </tbody>
+
+            </table>
+
+
+<br>
+                            <b>Table 2. The samples registered under this study are as follows:</b>
+
+                    <table border=1px; style="width: 100%;" align="center" id="table1" class="display">
+			<thead style="color: black !important;">
+                                <tr>
+                                    
+                                    <th style="text-align: center;">
+                                        <b>Sample Type ID</b>
+                                    </th>
+                                    <th style="text-align: center;">
+                                        <b>Sample ID</b>
+                                    </th>
+                                    {% for key, value in customized_fld_nm_arr.items %}
+                                    
+                                        <th style="text-align: center;">
+                                            <b>
+                                               {{value}} 
+                                            </b>
+                                        </th>
+                                    
+                                    {% endfor %}
+
+                                </tr>
+			</thead>
+
+			<tbody style="color: black !important;">
+
+                            {% for k0, v0 in sample_ids_display.items %} 
+                                <tr>
+                                    <td style="text-align: center;">                                        
+                                           {{v0}}                                         
+                                    </td>                                      
+                                    <td style="text-align: center;">                                        
+                                           {{k0}}                                         
+                                    </td>                                      
+                                        {% for key, value in customized_fld_nm_arr.items %}
+                                        <td style="text-align: center;">
+                                            {% with k0|add:'#'|add:key as fldvl %}
+                                                {{sample_ids_with_fld_codes_values|access:fldvl|default:"N/A"}}                                             
+                                            {% endwith %}
+                                            
+                                        </td>
+                                        {% endfor %}                                     
+                                </tr>
+                            {% endfor %}
+			</tbody>
+
+                    </table>
+    </div>
+
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+          <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingSecond">
+                      <button class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseSecond" aria-expanded="false" aria-controls="panelsStayOpen-collapseSecond">
+                        Experiment(s)
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseSecond" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingSecond">
+                      <div class="accordion-body">
+                          <div class="col-12 text-wrap" style="overflow-x:auto;">
+
+        <style type="text/css">
+                .myTable { background-color:#eee;border-collapse:collapse; }
+                .myTable th { background-color:#000;color:white;width:10%; }
+                .myTable td, .myTable th { padding:5px;border:1px solid #000; color: black;}
+        </style>
+
+            <div style="margin-top: 25px; color: black;">
+                            <b>Table 3. The experiment types registered under this study are as follows:</b>
+
+        <table width=100%; align="center" class="myTable">
+
+            <thead align='center'>
+
+                <tr><th>Experiment Type ID</th><!--th>Image</th><th>Experimental Design</th><th>Acquired Images Annotation Description</th--><th>Instrument Name</th><th>Instrument Type</th><th>Manufacturer</th><th>Model</th></tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for exp_data_browse_arr in experiments_common_arr %}
+
+                {% comment %}
+                    <tr><td align='center'>{{exp_data_browse_arr.Project_ID}}</td><td align='center'>{{exp_data_browse_arr.Study_ID}}</td><td align='center'>{{exp_data_browse_arr.Sample_ID}}</td><td align='center'>{{exp_data_browse_arr.Experiment_ID_Display}}</td><td align='center'><img src="{{ MEDIA_URL }}histopathology_images/{{exp_data_browse_arr.images_fnm_path}}" width="150" height="150" /></td><!--td align='center'>{{exp_data_browse_arr.experimental_design}}</td><td align='center'>{{exp_data_browse_arr.images_annotations_desc}}</td--><td align='center'>{{exp_data_browse_arr.instrument_name}}</td><td align='center'>{{exp_data_browse_arr.instrument_manufacturer}}</td><td align='center'>{{exp_data_browse_arr.instrument_model}}</td></tr>
+                {% endcomment %}
+
+                    <tr><td align='center'>{{exp_data_browse_arr.Experiment_Type_ID_Display}}</td><!--td align='center'>{{exp_data_browse_arr.experimental_design}}</td><td align='center'>{{exp_data_browse_arr.images_annotations_desc}}</td--><td align='center'>{{exp_data_browse_arr.instrument_name}}</td><td align='center'>{{exp_data_browse_arr.instrument_type}}</td><td align='center'>{{exp_data_browse_arr.instrument_manufacturer}}</td><td align='center'>{{exp_data_browse_arr.instrument_model}}</td></tr>
+
+                {% endfor %}
+
+            </tbody>
+
+            </table>
+
+    </div>
+
+    <br>
+
+  <div style="margin-top: 10px; color: black;">
+
+                    {% for exp_data_browse_arr in experiments_common_arr %}
+    <br>
+
+        <table width=100%; align="center" class="myTable">
+
+                <thead align='center'>
+
+                        <th>Experimental Design Summary ({{exp_data_browse_arr.Experiment_Type_ID_Display}})</th>
+                </thead>
+            <tbody>
+                    <tr><td style="text-align: justify;">{{exp_data_browse_arr.experimental_design}}</td></tr>
+            </tbody>
+            </table>
+
+            <br>
+
+        <table width=100%; align="center" class="myTable">
+
+                <thead align='center'>
+
+                        <th>Acquired Images Annotation Description ({{exp_data_browse_arr.Experiment_Type_ID_Display}})</th>
+                </thead>
+            <tbody>
+                    <tr><td style="text-align: justify;">{{exp_data_browse_arr.images_annotations_desc}}</td></tr>
+            </tbody>
+            </table>
+
+                    {% endfor %}
+
+
+    <br>
+
+                            <b>Table 4. The experiments registered under this study are as follows:</b>
+
+                     <table border=1px; style="width: 100%;" align="center" id="table2" class="display compact">
+			<thead style="color: black !important;">
+                                <tr>
+                                    
+                                    <th style="text-align: center;">
+                                        <b>Sample ID</b>
+                                    </th>
+                                    <th style="text-align: center;">
+                                        <b>Experiment Type ID</b>
+                                    </th>
+                                    <th style="text-align: center;">
+                                        <b>Experiment ID</b>
+                                    </th>
+                                    {% for key, value in exp_customized_fld_nm_arr.items %}
+                                    
+                                        <th style="text-align: center;">
+                                            <b>
+                                               {{value}} 
+                                            </b>
+                                        </th>
+                                    
+                                    {% endfor %}
+
+                                </tr>
+			</thead>
+
+			<tbody style="color: black !important;">
+                            {% for k0e, v0e in exp_ids_display.items %} 
+                                <tr>
+                                    <td valign='top' style="text-align: center;">                                        
+                                           {{v0e}}                                         
+                                    </td>                                      
+                                    <td valign='top' style="text-align: center;">                                        
+					       {{exp_ids_display_2|access:k0e|default:"N/A"}}                                         
+                                    </td>                                      
+                                    <td valign='top' style="text-align: center;">                                        
+                                           {{k0e}}                                         
+                                    </td>                                      
+                                        {% for key, value in exp_customized_fld_nm_arr.items %}
+                                        <td valign='top' style="text-align: center;">
+                                            {% with k0e|add:'#'|add:key as fldvl2 %}
+                                                {{exp_ids_with_fld_codes_values|access:fldvl2|default:"N/A"}}                                             
+                                            {% endwith %}
+                                            
+                                        </td>
+                                        {% endfor %}                                     
+                                </tr>
+                            {% endfor %}
+			</tbody>
+
+                     </table>
+  </div>
+                              
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingFive" style="font-size: 22px; margin-top: 0px;">
+                    <button class="btn btn-info col-12 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseFive" aria-expanded="false" aria-controls="panelsStayOpen-collapseFive">
+                    Image Files
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseFive" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingFive">
+                    <div class="accordion-body table-responsive ml-1">
+                    {% if experiments_details_arr_2 %}
+                    <div class="col-12 text-wrap" style="overflow-x:auto;">
+                        <style type="text/css">
+                                .myTable { background-color:#eee;border-collapse:collapse; }
+                                .myTable th { background-color:#000;color:white;width:10%; }
+                        </style>
+                
+                    <div style="margin-top: 10px; color: black;">
+                    <table id='table5' style="width: 100%;" class="display table table-bordered table-striped" >
+                    <thead>
+                        <tr style="text-align: center;background-color: #36425E; color: white; font-weight: bold;">
+                            <th scope="col" style="text-align: center;">Experiment ID </th>
+                            <th scope="col" style="text-align: center;">Image File Name (with path) </th>
+                            <th scope="col" style="text-align: center;">Image Preview</th>
+                            <th scope="col" style="text-align: center;">Image Size</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: black !important;">
+                    <!-- Fetching related queries using model_set.all -->
+                    {% for images_arr in experiments_details_arr_2 %} 
+		    <tr><td align='center'>{{images_arr.Experiment_ID_Display}}</td><td>{{images_arr.images_fnm_path}}</td>
+
+	    {% if images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.dcm' %}   
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+			{% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+            {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:":1"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                    {% with _=new_path %}
+                    <td align='center'><img src="{{img_file_path_abs}}{{ new_path }}" width="100" height="100"><br><a href="{{img_file_path_abs}}{{ images_arr.images_fnm_path }}" download><font color='blue'>Download Image</font></a></td>
+                    <!--td align='center'><a href="https://ibdc.dbtindia.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbtindia.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{ images_arr.images_fnm_path }}" download><font color='blue'>Download Image</font></a></td-->
+                    {% endwith %}
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+        {% endwith %}
+	{% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.tif' %}
+                        {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+                        {% with abs_path_parts=img_file_path_abs|split:"/" %}
+                        {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                        {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                        {% with filename=path_parts|last %}
+                            {% with new_path=new_path_visualize|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                                {% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{new_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><font color='blue'><img src="{% static 'images/eye.png' %}" width="40" height="20" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                                {% endwith %}
+                            {% endwith %}
+                            {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.tiff' %}
+                        {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+                        {% with abs_path_parts=img_file_path_abs|split:"/" %}
+                        {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+                        {% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+                        {% with filename=path_parts|last %}
+                            {% with new_path=new_path_visualize|add:"/ConvertedImages/"|add:filename|slice:"0:-4"|add:"jpg" %}
+                                {% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{new_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><font color='blue'><img src="{% static 'images/eye.png' %}" width="40" height="20" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                                {% endwith %}
+                            {% endwith %}
+                            {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+                        {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.tiff1' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+			{% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+            {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:":-1"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-4"|add:"jpg" %}
+                    {% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+        {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.svs' %}
+            {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+			{% with new_path_visualize=path_parts|slice:"0:-1"|join:"/" %}
+            {% with filename=path_parts|last %}
+                {% with new_path=path_parts|slice:":2"|join:"/"|add:"/ConvertedImages/"|add:filename|slice:"0:-3"|add:"jpg" %}
+                    {% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{ new_path }}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path_visualize}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+        {% endwith %}
+	{% elif images_arr.images_fnm_path != '' and images_arr.Experiment_ID_Display|slice:":2" == "CT" and images_arr.images_fnm_path|endswith:'.zip' %}
+                {% with dicom_path_without_zip=images_arr.images_fnm_path|cut:".zip" %}
+                {% with combined=img_file_path_abs|add:dicom_path_without_zip %}
+                {% with clean_path=combined|slice:"1:" %}
+                <td align='center'><img src="{% static 'images/no_preview.png' %}" alt="Unable to preview image" width="100" height="100"><br><a href="{% url 'preview_image' clean_path|sign_path %}" target="_blank"><font color='blue'>👁️  View Images</font></a><!--br><a href="{% url 'patient_detail' clean_path|sign_path %}" target="_blank"><font color='blue'>👁️  Associated Metadata</font></a--><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+                {%comment%}<td align='center'><img src="{% static 'images/no_preview.png' %}" alt="Unable to preview image" width="100" height="100"><br><br><a href="{% url 'patient_detail' clean_path|sign_path %}" target="_blank"><font color='blue'>👁️  Associated Metadata</font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>{%endcomment%}
+                {% endwith %}
+                {% endwith %}
+                {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.jpg' %}
+	    {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+	    	{% with filename=path_parts|last %}
+			{% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+				{% with _=new_path %}
+				<td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+				{% endwith %}
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.JPG' %}
+	    {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+	    	{% with filename=path_parts|last %}
+			{% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+				{% with _=new_path %}
+				<td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+				{% endwith %}
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.jpeg' %}
+	    {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+	    	{% with filename=path_parts|last %}
+			{% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+				{% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+				{% endwith %}
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+	    {% elif images_arr.images_fnm_path != '' and images_arr.images_fnm_path|endswith:'.png' %}
+	    {% with path_parts=images_arr.images_fnm_path|split:"/" %}
+	    {% with abs_path_parts=img_file_path_abs|split:"/" %}
+	    {% with abs_path_parts_final=abs_path_parts|slice:"3:"|join:"/" %}
+	    	{% with filename=path_parts|last %}
+			{% with new_path=path_parts|slice:"0:-1"|join:"/" %}
+				{% with _=new_path %}
+                                <td align='center'><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"><img src="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" width="100" height="100"></a><br><a href="https://ibdc.dbt.gov.in/image_view/{{filename}}?path={{abs_path_parts_final}}{{new_path}}" target="_blank"><font color='blue'><img src="{% static 'images/eye.png' %}" title="Click to view zoomable image (after click, please use mouse wheel to Zoom In and Zoom Out the clicked image)"></font></a><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+				{% endwith %}
+                    {% endwith %}
+                {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% endwith %}
+            {% elif images_arr.images_fnm_path == '' %}
+                <td align='center'><img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" alt="Image doesn't exist on IBIA" width="100" height="100"></td>
+            {% else %}
+                <td align='center'><img src="{% static 'images/no_preview.png' %}" alt="Unable to preview image" width="100" height="100"><br><a href="{{img_file_path_abs}}{{images_arr.images_fnm_path}}" download><font color='blue'>Download Image</font></a></td>
+            {% endif %}
+
+			<td align='center'>{{images_arr.image_file_size}}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr style="text-align: center;background-color: #36425E; color: white; font-weight: bold;">
+                            <th scope="col" style="text-align: center;">Experiment ID </th>
+                            <th scope="col" style="text-align: center;">Image File Name (with path) </th>
+                            <th scope="col" style="text-align: center;">Image Preview</th>
+                            <th scope="col" style="text-align: center;">Image Size</th>
+                        </tr>
+                    </tfoot>
+                    </table>
+                </div>
+            </div>
+                    {% endif %}
+                    
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+
+		    <br>
+		    <br>
+		    <br>
+
+                    </div>
+                    </div><!-- /.container -->
+                    </section>
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                    var contentCells = document.querySelectorAll('.content');
+                    contentCells.forEach(function (cell) {
+                    var fullContent = cell.getAttribute('data-full-content');
+                    var truncatedContent = truncateContent(fullContent, 15);
+                    cell.innerHTML = truncatedContent;
+                    if (fullContent.length > 15) {
+                    var showMoreLink = document.createElement('span');
+                    showMoreLink.className = 'show-more';
+                    showMoreLink.innerText = ' Show more';
+                    showMoreLink.addEventListener('click', function () {
+                    cell.innerHTML = fullContent;
+                    });
+                    cell.appendChild(showMoreLink);
+                    }
+                    });
+                    function truncateContent(content, limit) {
+                    var words = content.split(' ');
+                    var truncatedWords = words.slice(0, limit);
+                    return truncatedWords.join(' ') + (words.length > limit ? '...' : '');
+                    }
+                    });
+                    </script>
+
+<script type="text/javascript">
+	//new DataTable('table.display');
+
+    new DataTable('table.display', {
+    layout: {
+        topStart: {
+            buttons: ['copy', 'csv', 'excel', 'print']
+        }
+    }
+    });
+
+</script>
+                    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+
+{% endblock content%}

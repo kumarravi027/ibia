@@ -1,0 +1,266 @@
+
+<html>
+<body>
+
+{% load static %}
+
+
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'review_status_user' %}">Step 3: IBIA Review Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'sample_upload' %}">Step 4: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'sample_display' %}">Display Sample Records</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 5: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 6: Upload Images</a>
+        </li>
+        {% comment %} <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'generate_template' %}">Step 2: Generate/Download Template</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_csv' %}">Step 3: Upload Data</a>
+        </li> {% endcomment %}
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Sample</h2>
+            <small>Fields marked as * are required</small>
+        </div>
+          {% comment %} <form id="m-form" action="" method="post">
+            <div class="col-lg-10">
+                <script>
+                       $(document).ready(function() {
+                        function handleFieldVisibility() {
+                            var choice = $('#id_specimen_type').val();
+                      
+                          // Hide all conditional fields
+                          if (choice === '')
+                          $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                      
+                          // Show fields based on the selected choice
+                          else if (choice === 'Normal tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          } else if (choice === 'Cancer tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').show();
+                          }
+                          else if (choice === 'Diseased tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                          else if (choice === 'Others') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                        }
+                        handleFieldVisibility();
+                        $('#id_specimen_type').change(function() {
+                            handleFieldVisibility();
+                        });
+                        
+                      });
+                </script>
+            </div>
+            {% crispy sample_form %}
+            <!-- 3.Rendering Specific field of other_form/contriubutors-->
+            
+           <div class="col-lg-12">
+                <input id="submit-btn" type="submit" class="btn btn-dark", value="Submit"/>
+                <p><a style="color:#001D4C" href="{% url 'index' %}">Return to home</a></p>
+            </div>
+        </form> {% endcomment %}
+
+
+        <form id="myForm" action="" method="post" >
+
+            <b>Select Study Accession:</b> <select id='res_domn' name='study_id' required>
+                <option value="" selected>Select Study Accession</option>
+            {% for stud_arr in db_data %}
+                    <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+            {% endfor %}
+            </select>
+            
+            <br><br>
+            
+            <b>Mandatory Fields (Required for All Imaging Types):</b> <br>
+            
+            <select id='comfi' name='common_fields' multiple size=8 style="width: 550px;" required>
+                <option value="" selected>Please Select Fields for Template Generation</option>
+            {% for fld in sample_fields %}  
+                    <option value="{{ fld.Field_ID }}#{{fld.Information_Level}}#{{fld.Mandatory_Status}}#{{ fld.Imaging_Type_ID }}">{{ fld.Field_Name }}*</option>
+                    {% comment %} #{{ fld.Form_Element_ID }}#{{ fld.Information_Level }}#{{fld.Field_Name}} {% endcomment %}
+            {% endfor %}
+            </select>
+            
+            
+            <br><br>
+            
+            <b>Select from Study (Imaging Technology) Specific Fields:</b> <br>
+            
+            <select id='im_typ' name='imaging_type_sp_fields' multiple size=10 style="width: 550px;" required>
+                <option value="" selected>Please Select Study Accession to See Fields List</option>
+            {% for fld in sample_fields %}  
+                {% if fld.Mandatory_Status == 1 %}
+                    <option value='{{ fld.Field_ID }}#{{fld.Information_Level}}#{{fld.Mandatory_Status}}#{{ fld.Imaging_Type_ID }}' selected disabled>{{ fld.Field_Name }}*</option>
+                {% elif fld.Mandatory_Status == 2 %}
+                    <option value='{{ fld.Field_ID }}#{{fld.Information_Level}}#{{fld.Mandatory_Status}}#{{ fld.Imaging_Type_ID }}'>{{ fld.Field_Name }}</option>
+                {% endif %}
+            
+            {% endfor %}
+            </select>
+            
+            <br><br>
+            
+            <input type="submit" value="Generate Excel Template" name="generate_template"/>
+            
+        </form>
+
+            {% if uploaded_file_url %}
+                <p><a href="{{ MEDIA_URL }}tmp_sample_templates/{{ uploaded_file_url }}" download>Download Excel Template</a></p>
+                
+            {% endif %}
+
+        <form id="myForm" action="" method="post" enctype="multipart/form-data">
+
+            <b>Select Study Accession:</b> <select id='stud_id2' name='study_id_excel' required>
+                <option value="" selected>Please Select Study ID</option>
+            {% for stud_arr in db_data %}
+                    <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+            {% endfor %}
+            </select>
+            
+            <br><br>
+
+            <b>Upload Excel Template File (to Save Sample Data in IBIA): </b> &nbsp;&nbsp;<input type = "file" style="margin-left:5%;" placeholder = "Select Excel File to Upload" name="sample_data" required>
+
+
+            <input type="submit" value="Upload Excel Template Data" name="upload_template_data"/>
+
+        </form>
+
+        <p></p>
+        <hr>
+
+        {% for row in excel_data %}
+            {% for cell in row %}
+                {{ cell }}&nbsp;&nbsp;
+            {% endfor %}
+            <br>
+        {% endfor %}
+            
+        
+    </div>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var $projvar = $("#res_domn");
+            var $uffvar = $("#im_typ");
+            var $options = $uffvar.find('option');
+            var $comf = $("#comfi");
+            var $options2 = $comf.find('option');
+
+            var mtch1 = '#54$';
+            // Createing a regular expression pattern for greedy matching
+                var pattern1 = new RegExp(mtch1, 'g');
+
+            // Filter options based on the pattern
+                $comf.find('option').each(function() {
+                    var optionValue = $(this).val();
+                    if (optionValue.match(pattern1) !== null) {
+                        $(this).show().prop('disabled', 'disabled').attr('selected',true);
+                    } else {
+                        $(this).hide();
+                    }
+                });
+    
+            $uffvar.val($uffvar.find('option:visible:first').val());
+            $projvar.on('change', function() {                
+
+                var stud_id = this.value;
+                //alert(stud_id);
+                var mtch = stud_id.split("#")[2];
+                var mtch2 = '#' + mtch + '$';
+                //$("#im_typ").prop("selectedIndex", 0);
+                
+                // Createing a regular expression pattern for greedy matching
+                var pattern = new RegExp(mtch2, 'g');
+    
+                // Filter options based on the pattern
+                $uffvar.find('option').each(function() {
+                    var optionValue = $(this).val();
+                    if (optionValue.match(pattern) !== null) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+    
+                
+            }).trigger('change');
+            // Reset the selected option
+            
+        });
+    </script>
+
+<!--script type="text/javascript">
+
+        $(document).ready(function() { 
+        /////////////////////////
+        //$("#res_domn").click(function(){
+        //$("#t1").html('You clicked the button');
+        
+            var $provvar = $("#res_domn");
+            $uffvar = $("#im_typ");    
+            $options = $uffvar.find('option');
+            $comf = $("#comfi");
+            $options2 = $comf.find('option');    
+            $provvar.on('change',function()
+            {
+                $comf.html($options2.filter('[value=54]'));
+                $uffvar.html($options.filter('[value="'+this.value+'"]'));
+                //$("#comfi").prop("selectedIndex", 0);
+                $("#im_typ").prop("selectedIndex", 0);
+            }).trigger('change');
+            
+            $('#comfi').find('option').each(function() {
+                $(this).attr('selected', 'selected');
+            });
+            
+        
+        });
+        /////////////////////
+        
+        function foo() {
+            // function body here
+            // for example
+            d = document.getElementById("res_domn").value;
+            alert(d);
+        }
+</script-->
+{% endblock %}
+
+</body>
+</html>

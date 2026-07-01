@@ -1,0 +1,1 @@
+update public.experiments_distinct_fields set "image_validation_status"='Ok' where "Study_ID"='CTS_1000000034' and "images_md_checksum"="images_md_checksum_cal"

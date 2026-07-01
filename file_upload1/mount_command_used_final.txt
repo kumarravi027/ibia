@@ -1,0 +1,5 @@
+mount --bind /IBIA /home/ibdc/ibia/media/data
+#!/bin/bash
+mount 172.23.0.4:/ibdc-scratch2/IBIA/IBIA /IBIA
+mount 172.23.0.4:/ibdc-scratch2/IBIA/IBIA /home/ibdc/ibia/media/data
+#exit 0

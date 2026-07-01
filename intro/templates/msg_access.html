@@ -1,0 +1,30 @@
+{% extends 'base_website.html' %}
+{% load static %}
+{% block content%}
+
+     <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <!-- bootstrap icons -->
+   
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+<section >
+    <div class="container">
+
+     
+        <div class="col-12 ml-2">
+            <br>
+          
+        {% if messages %}
+        <ul class="messages" style="padding-top: 109px; color: black; font-size: 24px;">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+ 
+	<br>
+	<br>
+	<br>
+    
+{% endblock content%}

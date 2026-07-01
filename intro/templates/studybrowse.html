@@ -1,0 +1,620 @@
+{% extends 'base_website.html' %}
+{% load dictionary_extras %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+  :root{
+    --primary:#006666;
+    --primary-light:#e6f2f2;
+    --gray:#f8f9fa;
+    --text:#2d3436;
+    --border:#dfe6e9;
+    --success:#28a745;
+    --warning:#fd7e14;
+  }
+
+  .ibia-wrapper{max-width:1400px;margin:2rem auto;padding:0 1rem;font-family:'Inter',sans-serif;}
+
+  .controls-panel{
+    background:#fff;padding:1.5rem;border-radius:12px;margin-bottom:2rem;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+    display:flex;flex-direction:column;gap:1rem;
+  }
+  .top-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;}
+  .search-box{flex-grow:1;position:relative;}
+  .search-box input{
+    width:100%;padding:0.75rem 1rem 0.75rem 2.5rem;
+    border:1px solid var(--border);border-radius:8px;font-size:1rem;
+  }
+  .search-box i{position:absolute;left:0.8rem;top:50%;transform:translateY(-50%);color:#95a5a6;}
+  .filter-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+  .filter-btn{
+    padding:0.5rem 1rem;border:1px solid var(--border);
+    background:#fff;border-radius:8px;font-size:0.85rem;
+    cursor:pointer;transition:0.2s;font-weight:600;
+  }
+  .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+  .dataset-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));}
+  .dataset-card{
+    background:#fff;border-radius:12px;overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:transform 0.2s ease;
+    display:flex;flex-direction:column;
+  }
+  .dataset-card:hover{transform:translateY(-5px);}
+
+  .card-img{height:180px;background:#eee;position:relative;overflow:hidden;}
+  .card-img img{width:100%;height:100%;object-fit:cover;}
+  .format-notice{
+    position:absolute;inset:0;background:rgba(0,0,0,0.6);color:#fff;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:10px;font-size:0.75rem;
+  }
+
+  .card-body{padding:1.25rem;flex-grow:1;display:flex;flex-direction:column;}
+
+  .badge-area{display:flex;gap:6px;margin-bottom:0.9rem;flex-wrap:wrap;align-items:center;}
+  .badge{padding:0.3rem 0.7rem;border-radius:20px;font-size:0.7rem;font-weight:800;text-transform:uppercase;}
+  .badge.OA{background:#d4edda;color:var(--success);}
+  .badge.MA{background:#fff3cd;color:var(--warning);}
+  .badge.doi{background:#e0f2fe;color:#0369a1;text-decoration:none;border:1px solid #bae6fd;}
+
+  .card-title{font-weight:800;font-size:1.08rem;line-height:1.35;margin-bottom:0.5rem;color:var(--text);}
+  .title-link{color:var(--text);text-decoration:none;display:block;}
+  .title-link:hover{text-decoration:underline;text-decoration-color:rgba(0,0,0,0.25);}
+
+  .id-link{font-size:0.85rem;margin-bottom:10px;display:block;color:var(--primary);font-weight:700;text-decoration:none;}
+  .id-link:hover{text-decoration:underline;}
+
+  .meta-row{
+    display:flex;justify-content:space-between;gap:10px;
+    font-size:0.8rem;color:#636e72;margin-bottom:10px;
+  }
+  .meta-row span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;}
+
+  .release-note{font-size:0.8rem;color:#636e72;margin-top:-6px;margin-bottom:10px;}
+
+  .stats-bar{
+    display:flex;justify-content:space-between;font-size:0.8rem;color:#636e72;
+    padding-top:10px;border-top:1px solid #f1f2f6;
+  }
+
+  .card-actions{display:flex;gap:6px;margin-top:1rem;}
+  .btn{
+    padding:0.6rem;border-radius:6px;font-weight:800;font-size:0.8rem;
+    cursor:pointer;border:none;text-align:center;text-decoration:none;transition:0.2s;
+  }
+  .btn-view{background:var(--primary);color:#fff;flex:2;}
+  .btn-data{background:var(--primary-light);color:var(--primary);flex:2;border:1px solid var(--primary);}
+  .btn-print{background:#f1f2f6;color:var(--text);flex:1;border:1px solid var(--border);}
+  .btn:hover{opacity:0.92;}
+  .btn.disabled,.btn[aria-disabled="true"]{opacity:0.55;cursor:not-allowed;pointer-events:none;}
+
+  .load-more-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:2rem 0 1rem;}
+  .load-more-btn{
+    padding:0.85rem 1.25rem;border-radius:10px;border:1px solid var(--border);
+    background:#fff;cursor:pointer;font-weight:900;color:var(--text);min-width:180px;
+  }
+  .load-more-btn:hover{background:#fbfbfb;}
+  .load-more-btn.hidden{display:none;}
+
+  .no-results{display:none;text-align:center;color:#636e72;padding:2rem 0;}
+  .no-results.active{display:block;}
+
+  /* Modal */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);
+    z-index:9999;align-items:center;justify-content:center;padding:1rem;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-box{
+    background:#fff;width:100%;max-width:900px;max-height:90vh;border-radius:12px;
+    position:relative;padding:1.5rem 1.5rem 1.25rem;overflow-y:auto;
+  }
+  .close-x{position:absolute;top:0.75rem;right:1rem;font-size:2rem;cursor:pointer;border:none;background:none;}
+  .modal-header h2{margin:0;color:var(--primary);padding-right:36px;}
+  .modal-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:1.5rem;}
+  @media (max-width:820px){.modal-grid{grid-template-columns:1fr;}}
+
+  .modal-sample-strip{margin-top:1.25rem;padding-top:1rem;border-top:1px solid #eee;}
+  .sample-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;}
+  .sample-tile{
+    flex:0 0 160px;height:110px;background:#f0f0f0;border-radius:10px;
+    overflow:hidden;scroll-snap-align:start;border:1px solid #eee;
+  }
+  .sample-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+</style>
+
+<div class="ibia-wrapper">
+  <div style="margin-bottom:1.5rem;">
+    <h2 style="color:var(--primary);font-weight:900;font-size:2rem;">Indian Biological Image Archive</h2>
+  </div>
+
+  <div class="controls-panel">
+    <div class="top-row">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="main-search" placeholder="Search by Project Title, Accession ID, or Keywords...">
+      </div>
+      <button class="btn btn-print" style="flex:0 0 150px;height:45px;" onclick="exportCSV()">
+        <i class="fas fa-file-csv"></i> Export CSV
+      </button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All Disciplines</button>
+      <button class="filter-btn" data-filter="medical">Medical Imaging</button>
+      <button class="filter-btn" data-filter="agriculture">Agriculture</button>
+      <button class="filter-btn" data-filter="OA">Open Access</button>
+      <button class="filter-btn" data-filter="MA">Managed Access</button>
+    </div>
+  </div>
+
+  <div class="no-results" id="no-results">No matching studies found.</div>
+
+  {% now "Y-m-d" as todays_date %}
+
+  <div class="dataset-grid" id="main-grid">
+    {% for study in observation_list %}
+      {% with release_str=study.release_date|date:"Y-m-d" %}
+
+        {# details URL always available #}
+        {% if study.no_images|add:0 > 10000 %}
+          {% url 'study_details_browse_l' study.study_id as detail_url %}
+        {% else %}
+          {% url 'study_details_browse' study.study_id as detail_url %}
+        {% endif %}
+
+        <div class="dataset-card"
+             data-title="{{ study.project__Project_Title|lower }}"
+             data-acc="{{ study.study_id|lower }}"
+             data-access="{{ study.licence_type }}"
+             data-release="{{ study.release_date|date:'Y-m-d' }}"
+             data-domain="{% if 'PPS' in study.study_id or 'Fruit' in study.project__Project_Title %}agriculture{% else %}medical{% endif %}">
+
+          <div class="card-img">
+            {% if study.project__Thumnail_Image == "" or study.project__Thumnail_Image == "N/A" %}
+              <img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" alt="Thumbnail">
+            {% elif "tif" in study.project__Thumnail_Image or "svs" in study.project__Thumnail_Image or "dcm" in study.project__Thumnail_Image %}
+              <div class="format-notice">Format Preview Unavailable<br>({{ study.project__Thumnail_Image }})</div>
+              <img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" style="opacity:0.3;" alt="Thumbnail">
+            {% else %}
+              <img src="{{ MEDIA_URL }}{{ study.project__Thumnail_Image }}" alt="Thumbnail">
+            {% endif %}
+          </div>
+
+          <div class="card-body">
+            <div class="badge-area">
+              <span class="badge {{ study.licence_type }}">
+                {% if study.licence_type == "OA" %}Open Access{% else %}Managed{% endif %}
+              </span>
+              {% if study.project__publication %}
+                <a href="{{ study.project__publication }}" target="_blank" class="badge doi" rel="noopener">
+                  <i class="fas fa-book"></i> DOI
+                </a>
+              {% endif %}
+            </div>
+
+            {# 1) Title always clickable (no gating) #}
+            <div class="card-title">
+              <a href="{{ detail_url }}"
+                 class="title-link"
+                 target="_blank"
+                 onclick="handleViewsClick(event, '{{ study.study_id }}', ibiaPath('{{ detail_url }}'))">
+                {{ study.project__Project_Title }}
+              </a>
+            </div>
+
+            <div class="meta-row">
+              <span title="Release date"><i class="fa-regular fa-calendar"></i> {{ study.release_date|date:"Y-m-d" }}</span>
+              <span title="Data size"><i class="fa-solid fa-database"></i> {{ study.images_dir_size|replace_units|default:"N/A" }}</span>
+            </div>
+
+            {# 2) ID always clickable (no gating) #}
+            <a href="{{ detail_url }}"
+               class="id-link"
+               target="_blank"
+               onclick="handleViewsClick(event, '{{ study.study_id }}', ibiaPath('{{ detail_url }}'))">
+              <i class="fas fa-fingerprint"></i> {{ study.study_id }}
+            </a>
+
+            {# Only show note if not released yet (but do NOT disable anything else) #}
+            {% if release_str and todays_date < release_str %}
+              <div class="release-note">Releases on {{ study.release_date|date:"Y-m-d" }}</div>
+            {% endif %}
+
+            <div class="stats-bar">
+              <span title="Images"><i class="fas fa-images"></i> {{ study.no_images|default:"0" }}</span>
+              <span title="Views"><i class="fas fa-eye"></i> {{ sdty_id_views_cnt|access_numeric:study.study_id|default:"0" }}</span>
+              <span title="Downloads"><i class="fas fa-download"></i> {{ sdty_id_download_cnt|access_numeric:study.study_id|default:"0" }}</span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-view"
+                      onclick="showQuickView('{{ study.study_id }}',
+                                             '{{ study.project__Project_Title|escapejs }}',
+                                             '{{ study.summary|escapejs }}',
+                                             '{% if study.project__Thumnail_Image and study.project__Thumnail_Image != 'N/A' %}{{ MEDIA_URL }}{{ study.project__Thumnail_Image }}{% else %}{{ MEDIA_URL }}/thumbnail/no_image1.png{% endif %}')">
+                Quick View
+              </button>
+
+              {% if study.licence_type|upper == "OA" %}
+                {% if not release_str or todays_date >= release_str %}
+                  <a href="#"
+                     class="btn btn-data js-data-download"
+                     data-study-id="{{ study.study_id }}"
+                     data-download-base="/ibia/media/data/{{ study.user__profile__ftp_username }}/IBIA/{{ study.project__project_id }}/{{ study.study_id }}">
+                    <i class="fas fa-download"></i> Data
+                  </a>
+                {% else %}
+                  <a href="#"
+                     class="btn btn-data disabled"
+                     aria-disabled="true"
+                     title="Data will be available after release date">
+                    <i class="fas fa-lock"></i> Data
+                  </a>
+                {% endif %}
+              {% else %}
+                <a href="{% url 'contact' %}"
+                   class="btn btn-data"
+                   title="Managed access: data provided after request approval"
+                   style="background:#fff3cd;color:#b45309;border-color:#fde68a;">
+                  <i class="fas fa-paper-plane"></i> Request
+                </a>
+              {% endif %}
+
+              <a href="{% url 'study_details_print' study.study_id %}" target="_blank" class="btn btn-print" title="Print Record">
+                <i class="fas fa-print"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+
+  <div class="load-more-wrap">
+    <button id="load-more-btn" class="load-more-btn">Load more</button>
+    <div id="scroll-sentinel" style="height:1px;width:100%;"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="quick-view-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="close-x" onclick="closeModal()" aria-label="Close">&times;</button>
+
+    <div class="modal-header">
+      <h2 id="modal-title"></h2>
+    </div>
+
+    <hr style="margin:1.2rem 0;border:0;border-top:1px solid #eee;">
+
+    <div class="modal-grid">
+      <div>
+        <h4 style="margin-bottom:0.5rem;">Summary</h4>
+        <p id="modal-desc" style="font-size:0.95rem;line-height:1.6;color:#444;text-align:justify;"></p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:0.5rem;">Study</h4>
+        <div id="modal-meta" style="font-size:0.9rem;color:#444;line-height:1.6;"></div>
+      </div>
+    </div>
+
+    <div class="modal-sample-strip">
+      <!--h4 style="margin:0 0 0.6rem;">Sample Images</h4-->
+      <div class="sample-row" id="modal-samples"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Download Links Modal (multi-part datasets) -->
+<div class="modal-overlay" id="download-links-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="close-x" onclick="closeDownloadLinksModal()" aria-label="Close">&times;</button>
+
+    <div class="modal-header">
+      <h2 id="dl-links-title">Download files</h2>
+    </div>
+
+    <hr style="margin:1.2rem 0;border:0;border-top:1px solid #eee;">
+
+    <div id="dl-links-sub" style="color:#636e72;font-size:0.9rem;line-height:1.5;"></div>
+
+    <div id="dl-links-body" style="margin-top:0.75rem;"></div>
+  </div>
+</div>
+
+<script>
+  // ===== Tracking =====
+  function handleDownloadClick(event, studyId, fileUrl) {
+    event.preventDefault();
+    fetch(`/ibia/increment-download-count/${studyId}/`)
+      .then(r => r.json())
+      .then(() => { window.location.href = fileUrl; })
+      .catch(() => { window.location.href = fileUrl; });
+  }
+
+  function handleViewsClick(event, studyId, fileUrl) {
+    event.preventDefault();
+    fetch(`/ibia/increment-views-count/${studyId}/`)
+      .then(r => r.json())
+      .then(() => { window.open(fileUrl, '_blank'); })
+      .catch(() => { window.open(fileUrl, '_blank'); });
+  }
+  function ibiaPath(p){
+  if (!p) return p;
+  if (p.startsWith('/ibia/')) return p;
+  if (!p.startsWith('/')) p = '/' + p;
+  return '/ibia' + p;
+  }
+
+  // ===== Special download filenames =====
+  const SPECIAL_DOWNLOADS = {
+    "PPS_1000000002": "iRSVPred_data.tar.gz",
+    "MAMOS_1000000004": "a_data.tar",
+    "PPS_1000000009": "FruitNet_Processed_Images.tar.gz",
+    "PPS_1000000011": "Indian_spices.tar.gz",
+    "PPS_1000000012": "BANANA.tar.gz",
+    "HISTOS_1000000013": "ORCHID_DB.tar.gz",
+    "HISTOS_1000000014": "thyroid_lesions.tar",
+    "OPTHS_1000000015": "Chaksu_DB.tar.gz",
+    "HISTOS_1000000016": "ftmp4cvtmb-1.zip",
+    "PPS_1000000020": "DRY_FRUIT_IMAGE_DATASET.tar.gz",
+    "PPS_1000000022": "Sugarcane_Leaf_Disease_Dataset.tar.gz",
+    "PPS_1000000023": "Sugarcane_Leaf_Image_Dataset.tar.gz",
+    "HISTOS_1000000025": "PKG-C-NMC_2019.tar.gz",
+    "HISTOS_1000000027": "all_data.tar.gz",
+    "HISTOS_1000000028": "all_data.tar.gz",
+    "PPS_1000000031": "Centella_asiatica.tar.gz",
+    "HISTOS_1000000032": "MiMM-SBILab.tar.gz",
+    "HISTOS_1000000033": "HISTOS_1000000033.tar.gz",
+    "MAMOS_1000000030": "MAMOS_1000000030.tar.gz",
+    "CTS_1000000034": "CTS_1000000034.tar.gz",
+    "XRS_1000000021": "XRS_1000000021.zip"
+  };
+
+  // ===== Multi-part dataset downloads (opens a download-links modal) =====
+  // Add new datasets here without touching HTML/cards.
+  // Each entry can use:
+  //   - file: appended to base path from data-download-base
+  //   - url: full URL (optional override)
+  const MULTI_DOWNLOADS = {
+    "HISTOS_1000000035": [
+      {
+        label: "Unlabeled",
+        size: "81GB",
+        file: "170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Unlabeled_zip_20241226073012977.zip"
+      },
+      {
+        label: "Part 1",
+        size: "176GB",
+        file: "170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_1_zip_20241226073023469.zip"
+      },
+      {
+        label: "Part 2",
+        size: "174GB",
+        file: "170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_2_zip_20241226073023471.zip"
+      },
+      {
+        label: "Part 3",
+        size: "154GB",
+        file: "170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_3_zip_20241226073023473.zip"
+      },
+      {
+        label: "Part 4",
+        size: "159GB",
+        file: "170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_4_zip_20241226073023476.zip"
+      }
+    ]
+   
+    // Example future additions:
+    // ,"PPS_1000000002": [
+    //   { label:"Part 1", size:"...", file:"file1.zip" },
+    //   { label:"Part 2", size:"...", file:"file2.zip" },
+    //   { label:"Part 3", size:"...", file:"file3.zip" }
+    // ]
+    // ,"MAMOS_1000000004": [
+    //   { label:"Chunk 1", size:"...", file:"chunk1.zip" },
+    //   { label:"Chunk 2", size:"...", file:"chunk2.zip" },
+    //   { label:"Chunk 3", size:"...", file:"chunk3.zip" },
+    //   { label:"Chunk 4", size:"...", file:"chunk4.zip" }
+    // ]
+  };
+
+  function closeDownloadLinksModal() {
+    document.getElementById('download-links-modal').classList.remove('active');
+  }
+
+  function openDownloadLinksModal(studyId, basePath) {
+    const modal = document.getElementById('download-links-modal');
+    const titleEl = document.getElementById('dl-links-title');
+    const subEl = document.getElementById('dl-links-sub');
+    const bodyEl = document.getElementById('dl-links-body');
+
+    const files = MULTI_DOWNLOADS[studyId] || [];
+    titleEl.innerText = `Download: ${studyId}`;
+    subEl.innerText = `This dataset has ${files.length} file(s). Download all parts.`;
+
+    const base = ibiaPath(basePath || '');
+
+    bodyEl.innerHTML = files.map((f, idx) => {
+      const url = f.url ? f.url : `${base}/${f.file}`;
+      const sizeTxt = f.size ? ` <span style="color:#636e72;font-size:0.85rem;">(${f.size})</span>` : '';
+      const labelTxt = f.label ? f.label : `File ${idx + 1}`;
+      const fileTxt = f.file ? f.file : f.url;
+
+      return `
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1f2f6;">
+          <div style="word-break:break-all;">
+            <b>${idx + 1}. ${labelTxt}</b>${sizeTxt}
+            <div style="color:#636e72;font-size:0.8rem;margin-top:4px;">${fileTxt}</div>
+          </div>
+          <a class="btn btn-data" href="#"
+             onclick="handleDownloadClick(event, '${studyId}', '${url}')">
+             <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+      `;
+    }).join('');
+
+    modal.classList.add('active');
+  }
+
+
+  // Wire OA "Data" buttons (only present when released)
+  document.querySelectorAll('.js-data-download').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const studyId = a.dataset.studyId;
+      const base = a.dataset.downloadBase;
+
+      // Multi-part datasets: open download-links modal
+      if (MULTI_DOWNLOADS[studyId]) {
+        e.preventDefault();
+        openDownloadLinksModal(studyId, base);
+        return;
+      }
+
+      // Single archive datasets: keep existing behavior
+      const filename = SPECIAL_DOWNLOADS[studyId] || "data.tar.gz";
+      const url = `${ibiaPath(base)}/${filename}`;
+      handleDownloadClick(e, studyId, url);
+    });
+  });
+
+// ===== Filtering + Load more + Infinite scroll =====
+  const PAGE_SIZE = 12;
+  let visibleCount = PAGE_SIZE;
+
+  const search = document.getElementById('main-search');
+  const filters = document.querySelectorAll('.filter-btn');
+  const cards = Array.from(document.querySelectorAll('.dataset-card'));
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const sentinel = document.getElementById('scroll-sentinel');
+  const noResults = document.getElementById('no-results');
+
+  function getActiveFilter() {
+    const activeBtn = document.querySelector('.filter-btn.active');
+    return activeBtn ? activeBtn.dataset.filter : 'all';
+  }
+
+  function getFilteredCards() {
+    const query = (search.value || '').toLowerCase().trim();
+    const activeFilter = getActiveFilter();
+
+    return cards.filter(card => {
+      const matchesSearch = card.dataset.title.includes(query) || card.dataset.acc.includes(query);
+      const matchesType = activeFilter === 'all' || card.dataset.access === activeFilter || card.dataset.domain === activeFilter;
+      return matchesSearch && matchesType;
+    });
+  }
+
+  function render(reset=false) {
+    const filtered = getFilteredCards();
+    if (reset) visibleCount = PAGE_SIZE;
+
+    cards.forEach(c => { c.style.display = 'none'; });
+    filtered.slice(0, visibleCount).forEach(c => { c.style.display = 'flex'; });
+
+    if (filtered.length === 0) noResults.classList.add('active');
+    else noResults.classList.remove('active');
+
+    if (filtered.length > visibleCount) {
+      loadMoreBtn.classList.remove('hidden');
+      loadMoreBtn.disabled = false;
+    } else {
+      loadMoreBtn.classList.add('hidden');
+      loadMoreBtn.disabled = true;
+    }
+  }
+
+  function loadMore() {
+    const filtered = getFilteredCards();
+    if (visibleCount >= filtered.length) return;
+    visibleCount += PAGE_SIZE;
+    render(false);
+  }
+
+  search.addEventListener('input', () => render(true));
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(true);
+    });
+  });
+
+  loadMoreBtn.addEventListener('click', loadMore);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !loadMoreBtn.classList.contains('hidden')) loadMore();
+    });
+  }, { root: null, rootMargin: '600px', threshold: 0.01 });
+
+  io.observe(sentinel);
+
+  render(true);
+
+  // ===== CSV Export =====
+  function exportCSV() {
+    const data = [["Study ID","Title","License","Release Date","Views","Downloads"]];
+    {% for study in observation_list %}
+    data.push([
+      "{{ study.study_id }}",
+      "{{ study.project__Project_Title|escapejs }}",
+      "{{ study.licence_type }}",
+      "{{ study.release_date|date:'Y-m-d' }}",
+      "{{ sdty_id_views_cnt|access_numeric:study.study_id|default:'0' }}",
+      "{{ sdty_id_download_cnt|access_numeric:study.study_id|default:'0' }}"
+    ]);
+    {% endfor %}
+    let csv = "data:text/csv;charset=utf-8," + data.map(e => e.join(",")).join("\n");
+    const link = document.createElement("a");
+    link.href = encodeURI(csv);
+    link.download = "IBIA_Archive_Export.csv";
+    link.click();
+  }
+
+  // ===== Modal =====
+  function showQuickView(id, title, desc, thumb) {
+    document.getElementById('modal-title').innerText = title;
+    document.getElementById('modal-desc').innerText = desc || "No summary available for this study.";
+
+    document.getElementById('modal-meta').innerHTML =
+      `<div><b>Study ID:</b> ${id}</div>
+       <div style="margin-top:6px;color:#636e72;font-size:0.85rem;">
+         Tip: Title/Study ID open the full record (views are tracked).
+       </div>`;
+
+    //const samples = document.getElementById('modal-samples');
+    //samples.innerHTML = '';
+    //for (let i = 0; i < 8; i++) {
+     // const tile = document.createElement('div');
+      // tile.className = 'sample-tile';
+      // tile.innerHTML = `<img src="${thumb}" alt="Sample image ${i+1}">`;
+      // samples.appendChild(tile);
+    // }
+
+    document.getElementById('quick-view-modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('quick-view-modal').classList.remove('active');
+  }
+
+  document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'quick-view-modal') closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+{% endblock %}
+```
+

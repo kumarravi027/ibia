@@ -1,0 +1,4 @@
+(ibiaenv) root@IBIA-V1:/home/ibdc/ibia# python3 manage.py sqlsequencereset file_upload1  (To see commands for auto_increment update for all DB tables)
+
+SELECT setval(pg_get_serial_sequence('"file_upload1_instrumenttype"','id'), coalesce(max("id"), 1), max("id") IS NOT null) FROM "file_upload1_instrumenttype";
+

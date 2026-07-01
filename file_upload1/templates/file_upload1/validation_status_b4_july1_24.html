@@ -1,0 +1,262 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% load dictionary_extras %}
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/jquery.dataTables.min.css' %}">
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 7: Uploaded Images Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'validation_status' %}">Step 8: Images Validation Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'data_upload_stat' %}">Step 9: Overall Upload Status</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'endorse_submission' %}">Step 10: Complete Submission</a>
+        </li>
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Step 8: Images Validation Status</h2>
+            <!--small>Fields marked as * are required</small-->
+        </div>
+          {% comment %} <form id="m-form" action="" method="post">
+            <div class="col-lg-10">
+                <script>
+                       $(document).ready(function() {
+                        function handleFieldVisibility() {
+                            var choice = $('#id_specimen_type').val();
+                      
+                          // Hide all conditional fields
+                          if (choice === '')
+                          $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                      
+                          // Show fields based on the selected choice
+                          else if (choice === 'Normal tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          } else if (choice === 'Cancer tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').show();
+                          }
+                          else if (choice === 'Diseased tissue') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                          else if (choice === 'Others') {
+                            $('#div_id_tumour_origin_site, #div_id_tumour_type, #div_id_tumour_histological_type,#div_id_tumour_segment_acceptable, #div_id_tumour_percent_tumour_nuclei, #div_id_tumour_percent_total_cellularity,#div_id_tumour_percent_necrosis').hide();
+                          }
+                        }
+                        handleFieldVisibility();
+                        $('#id_specimen_type').change(function() {
+                            handleFieldVisibility();
+                        });
+                        
+                      });
+                </script>
+            </div>
+            {% crispy sample_form %}
+            <!-- 3.Rendering Specific field of other_form/contriubutors-->
+            
+           <div class="col-lg-12">
+                <input id="submit-btn" type="submit" class="btn btn-dark", value="Submit"/>
+                <p><a style="color:#001D4C" href="{% url 'index' %}">Return to home</a></p>
+            </div>
+        </form> {% endcomment %}
+
+            <!--b>Select Study ID:</b> <select id='res_domn' name='study_id' required>
+                <option value="" selected>Please Select Study ID</option>
+            {% for stud_arr in db_data %}
+                    <option value="{{stud_arr.project_id}}#{{ stud_arr.study_id }}#{{stud_arr.Imaging_Type_ID}}">{{ stud_arr.study_id }}</option>
+            {% endfor %}
+            </select-->
+            
+    <table>
+        <tr>
+        <td><br>
+		<p style='text-align: justify;'>At this interface, the submitters can check their uploaded image files' validation status. Each uploaded and validated image may have any one of the following three status:<br><br>
+		(i) <span style='background-color: orange;'><b>&nbsp;&nbsp;Unmapped&nbsp;&nbsp;</b></span>&nbsp; (if validation process did not start by the submitter after uploading the image directory/folder/file).<br>
+		(ii) <span style='background-color: green; color: white;'><b> &nbsp;&nbsp;Ok&nbsp;&nbsp; </b></span>&nbsp; (if validated successfully during the validation process).<br>
+		(iii) <span style='background-color: red; color: white;'><b> &nbsp;&nbsp;Failed&nbsp;&nbsp; </b></span>&nbsp; (if not validated correctly because of mismatch between user "uploaded md5 checksum" and "IBIA server calculated md5 checksum" values).<br><br>
+		In case of images with "Ok" status, nothing (regarding the validation process) is required from the submitter, however, for the "Unmapped" images, the validation process needs to be started through "Step 7". For "Falied" images, the reason for failing must be detected followed by the correction and re-validation until the status of these images become "Ok".</p><br>
+        </td>
+        </tr>
+    </table>
+            
+            <br><br>
+
+	  <form id="myForm" action="" method="post" >
+            <div class="form-row">
+                <div class="form-group col-md-3">
+			<label for="study_id"><b>Select Study Accession*</b></label>&nbsp;&nbsp;
+                        <i class='bi bi-info-circle-fill' data-toggle='tooltip' data-placement='top' title='Select Study Accession for which "Images Validation Status" to be checked.' style="margin-left: -5px;"></i>
+                    <select id='stud_id' name='study_id' class="select custom-select" required>
+                        <option value="" selected>Please Select Study Accession</option>
+                    {% for stud in stud_arr %}
+                            <option value="{{ stud.Study_ID }}">{{ stud.Study_ID }}</option>
+                    {% endfor %}
+                    </select>
+
+                </div>
+                </div>
+
+            <div id="content" class='form-row'></div>
+
+            <div class="form-group col-md-2">
+
+                <input type="submit" value="Show Validation Status" class="btn btn-dark"  name="validation_status"/>
+
+            </div>
+
+        </form>
+
+        {% if request.method == "POST" and 'validation_status' in request.POST %}
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                        <br>
+			<p><b>The images validation status (for Study Accession: {{Study_ID}}) is as given below:</p><br>
+
+
+                <table border=1px; width=100%; align="center" id="example" class="display nowrap">
+
+                        <thead>
+                                <tr><th>Image</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+                        </thead>
+
+                        <tbody>
+                     
+                    {% for updated_images_status in updated_images_status_arr%}
+
+                    <tr>
+			{% if updated_images_status.images_fnm_path != '' and updated_images_status.images_fnm_path|endswith:'.dcm' %}
+                        <td align='center'><img src="{{ img_file_path_abs }}{{ updated_images_status.jpg_fnm_path }}" width="100" height="100"><br><a href="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" download><font color='blue'>Download</font></a></td>
+            {% elif updated_images_status.images_fnm_path != '' and updated_images_status.images_fnm_path|endswith:'.jpg' %}
+            <td align='center'><img src="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" width="100" height="100"><br><a href="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" download><font color='blue'>Download</font></a></td>
+            {% elif updated_images_status.images_fnm_path != '' and updated_images_status.images_fnm_path|endswith:'.jpeg' %}
+            <td align='center'><img src="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" width="100" height="100"><br><a href="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" download><font color='blue'>Download</font></a></td>
+            {% elif updated_images_status.images_fnm_path != '' and updated_images_status.images_fnm_path|endswith:'.png' %}
+            <td align='center'><img src="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" width="100" height="100"><br><a href="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" download><font color='blue'>Download</font></a></td>            
+            
+            {% else %}
+                            <td align='center'>N/A</td>
+                        {% endif %}
+
+			    <td>{{updated_images_status.images_fnm_path}}</td><td align='center'>{{updated_images_status.image_file_size}}</td><td>{{updated_images_status.images_md_checksum}}</td><td>{{updated_images_status.images_md_checksum_cal}}</td>
+                    
+		    {% if updated_images_status.image_validation_status == 'Ok' %}
+		    <td bgcolor='green' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% elif updated_images_status.image_validation_status == 'Failed' %}
+			<td bgcolor='red' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% else %}
+			<td bgcolor='orange' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% endif %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                        </tbody>
+
+                        <tfoot>
+                                <tr><th>Image</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+                        </tfoot>
+
+                </table>
+
+                </div>
+            </div>
+        {% endif %}
+
+	<br><br><br>
+
+
+	{% if request.method == "POST" and 'start_validation' in request.POST %}
+            <div class="form-row">
+                <div class="form-group col-md-8">
+			{% if total_images_cnt >= 1 %}
+			<p><b>The validation process has been started for Study ID: </b>{{study_id}}. <br><br><b>The overall validation results are as follows:</b></p>
+                        <b>No. of Images Processed: </b>{{total_images_cnt}}<br>
+			<font color='green'><b>No. of Images Validated Successfully: </b></font>{{validated_images_cnt}}<br>
+                        <font color='red'><b>No. of Images with Failed Validation Status: </b></font>{{failed_images_cnt}}<br>
+                        <font color='red'><b>No. of Images with Unmapped Validation Status: </b></font>{{unmapped_images_cnt}}<br>
+                        <br>
+                        <p><b>A detailed image-wise validation results are given below:</p>
+
+                <table border=1px; width=100%; align="center" id="example" class="display nowrap">
+
+                        <thead>
+				<tr><th>Image</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+                        </thead>
+
+                        <tbody>
+
+                    {% for updated_images_status in updated_images_status_arr %}
+
+                    <tr>
+			{% if updated_images_status.images_fnm_path != '' %}
+			<td align='center'><img src="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" width="100" height="100"><br><a href="{{ img_file_path_abs }}{{ updated_images_status.images_fnm_path }}" download><font color='blue'>Download</font></a></td>
+			{% else %}
+                            <td align='center'>N/A</td>
+                        {% endif %}
+
+			    <td>{{updated_images_status.images_fnm_path}}</td><td align='center'>{{updated_images_status.image_file_size}}</td><td>{{updated_images_status.images_md_checksum}}</td><td>{{updated_images_status.images_md_checksum_cal}}</td>
+                    
+		    {% if updated_images_status.image_validation_status == 'Ok' %}
+		    <td bgcolor='green' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% elif updated_images_status.image_validation_status == 'Failed' %}
+			<td bgcolor='red' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% else %}
+			<td bgcolor='orange' align='center'><font color='white'>{{updated_images_status.image_validation_status}}</font></td>
+		    {% endif %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                        </tbody>
+
+                        <tfoot>
+                                <tr><th>Image</th><th>Image File (with path)</th><th>Image File Size (on IBIA)</th><th>User Uploaded MD5 Checksum</th><th>System Generated MD5 Checksum</th><th>Image Validation Status</th></tr>
+                        </tfoot>
+
+                </table>
+
+		{% endif %}
+
+                </div>
+            </div>
+
+        {% endif %}
+
+        
+    </div>
+
+
+<script type="text/javascript">   
+
+    new DataTable('#example');
+
+</script>
+
+   
+{% endblock %}
+
+

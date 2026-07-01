@@ -1,0 +1,44 @@
+55,Plant Sex,2,2,1
+55,Plant Age (in days),2,2,1
+55,Cultivar,2,2,1
+55,Strain,2,2,1
+55,Geographic Location (country and/or sea),2,2,1
+55,Geographic Location (latitude),2,2,1
+55,Geographic Location (longitude),2,2,1
+55,Geographic Location (region and locality),2,2,1
+55,Estimated Size,2,2,1
+55,Plant Product Number,2,2,1
+55,Plant Product Weight,2,2,1
+55,Plant Product Weight Unit,2,2,1
+55,Plant Growth Stage (at time of image acquisition),2,2,1
+55,Observed Host Symbionts,2,2,1
+55,Pathogen Type,2,2,1
+55,Pathogen Scientific Name,2,2,1
+55,Disease Morphological Characteristics,2,2,1
+55,Disease Stage,2,2,1
+55,Disease Name,2,2,1
+55,Disease Type,2,2,1
+55,Sample Origin Site (Geographical Location),2,2,1
+55,Pests Abundance,1,2,1
+55,Pesticide Brand Name,2,2,1
+55,Pesticide Composition,2,2,1
+55,Pesticide Quantity,2,2,1
+55,Number of Pesticidal Spray (Prior to photography),2,2,1
+55,Field Condition,2,2,1
+55,Temperature (in degree celcius),2,2,1
+55,Humidity(%),2,2,1
+55,Soil pH,2,2,1
+55,Water TDS Level,2,2,1
+55,Composition of Soil,2,2,1
+55,Type of Fertilizer Used,2,2,1
+55,Fertilizer Brand,2,2,1
+55,Fertilizer Quantity,2,2,1
+55,Fertilizer Used after Sowing Seeds (in days),2,2,1
+55,Stress Type (at time of image acquisition),2,2,1
+55,Plant Growth Stage (at time of pesticide application),2,2,1
+55,Image Acquisition Date,2,2,1
+55,Rainfall Frequency,2,2,1
+55,Rainfall Quantity (mm),2,2,1
+55,Sample Storage Duration,2,2,1
+55,Sample Storage Temperature,2,2,1
+55,Sample Storage Location,2,2,1

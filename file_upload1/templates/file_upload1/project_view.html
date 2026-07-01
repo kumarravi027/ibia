@@ -1,0 +1,315 @@
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% block content%}
+<style>
+   
+    @media print {
+        body * {
+        visibility: hidden;
+      }
+
+      #accordionPanelsStayOpenExample,
+      #accordionPanelsStayOpenExample * {
+        visibility: visible;
+      }
+
+      .accordion-collapse {
+        display: block !important;
+        visibility: visible !important;
+      }
+
+      .accordion-button.collapsed::after {
+        content: none !important;
+      }
+      /* Set all margins to 0 */
+  
+    #accordionPanelsStayOpenExample {
+      position: static;
+    }
+    .container {
+        left: 0px;
+        top: 0px;
+        position:absolute;       
+    }
+    .table-responsive {
+            overflow: auto !important;
+        }
+
+        .accordion-body {
+            page-break-inside: avoid; /* Ensure the entire accordion body stays on one page */
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px; /* Add some spacing between tables */
+        }
+
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .table thead tr {
+            background-color: #36425E;
+            color: white;
+            font-weight: bold;
+        }
+    }
+  
+    .content {
+      overflow: hidden;
+    }
+    .show-more {
+      cursor: pointer;
+      color: blue;
+    }
+ 
+    </style>
+
+<section >
+    <div class="container">
+        <div class="col-12 ml-2">
+            <br>
+            {% if project %}
+            <div class="row">
+		    <a href="{{request.META.HTTP_REFERER}}"><font color='blue'>Go back</font></a>
+                <div class="col">
+                    <h3 class="row"><legend class="heading border-bottom text-black">Project Details</legend></h3>
+                </div>
+              
+            </div>
+        {% else %}
+            <h3>No project uploaded yet.</h3>
+        {% endif %}
+           
+            <div class="accordion" id="accordionPanelsStayOpenExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingZero">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseZero" aria-expanded="true" aria-controls="panelsStayOpen-collapseZero">
+                        Project
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseZero" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingZero">
+                      <div class="accordion-body">
+                          <div class="col-12 text-wrap">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td style="width: 30%;"><b>Project uploaded by:</b></td>
+                                    <td style="width: 70%;"> {{ project.user.profile.first_name }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Project ID:</b></td>
+                                    <td style="width: 70%;">{{ project.project_id }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Title:</b></td>
+                                    <td style="width: 70%;">{{ project.Project_Title }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Representative Image:</b></td>
+				    {% if project.Thumnail_Image == ""%}
+        				<td style="width: 70%;"><img src="{{ MEDIA_URL }}/thumbnail/2.png" width="100" height="100"></td>
+				    {% elif project.Thumnail_Image == 'N/A' %}
+        				<td style="width: 70%;"><img src="{{ MEDIA_URL }}/thumbnail/2.png" width="100" height="100"></td>
+				    {% else %}
+				    	<td style="width: 70%;"><img src="{{ MEDIA_URL }}{{ project.Thumnail_Image }}" width="100" height="100"></td>
+				    {% endif %}
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Description:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.Description }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Publications:</b></td>
+                                    <td style="width: 70%;">{{ project.publication }}</td>
+                                </tr>
+				<tr>
+                                    <td style="width: 30%;"><b>Associated Codes (URL only):</b></td>
+                                    <td style="width: 70%;">{{ project.associated_codes_repo |default:"N/A"}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Funding agency:</b></td>
+                                    <td style="width: 70%;">{{ project.funder }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Grant Number:</b></td>
+                                    <td style="width: 70%;">{{ project.grant_identifier }}</td>
+                                </tr>
+                               
+                                <tr>
+                                    <td style="width: 30%;"><b>Ethics Statement:</b></td>
+				    {% if project.ethics_statement == '' %}
+                                    	<td style="width: 70%;">N/A</td>
+				    {% elif project.ethics_statement == 'N/A' %}
+                                    	<td style="width: 70%;">{{ project.ethics_statement }}</td>
+				    {% else %}
+				    <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ project.ethics_statement }}" download><font color='blue'>Download</font></a></td>
+				    {% endif %}
+
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Any Other Information :</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.any_other_information }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Additional File:</b></td>
+				    {% if project.project_additional_files == '' %}
+                                    	<td style="width: 70%;">N/A</td>
+				    {% elif project.project_additional_files == 'N/A' %}
+                                    	<td style="width: 70%;">{{ project.project_additional_files }}</td>
+				    {% else %}
+				    <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ project.project_additional_files }}" download><font color='blue'>Download</font></a></td>
+				    {% endif %}
+                                <tr>
+                                    <td style="width: 30%;"><b>Acknowledgments:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ project.acknowledgments }}</td>
+                                </tr>
+                             
+                            </table>
+                              
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingfour" style="font-size: 22px; margin-top: 0px;">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapsefour" aria-expanded="false" aria-controls="panelsStayOpen-collapsefour">
+                            Author List
+                        </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapsefour" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingfour">
+                        <div class="accordion-body">
+                            {% if authorlist %}
+                            <table class="table table-bordered table-striped" style="overflow: auto;">
+                                <thead>
+                                    <tr style="text-align: left;background-color: #36425E; color: white; font-weight: bold;">
+                                        <th scope="col">Sr. No.</th>
+                                        <th scope="col">First name</th>
+                                        <th scope="col">Last name</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Organization</th>
+                                        <th scope="col">Designation</th>
+                                    </tr>
+                                </thead>
+                                <!-- Fetching related queries using model_set.all -->
+                                {% for authorliststudy in authorlist %}
+                                <div class="col-10 text-wrap">
+                                    <tr>
+                                        <th scope="row">{{ forloop.counter }}</th>
+                                        <td>{{ authorliststudy.first_name }}</td>
+                                        <td>{{ authorliststudy.last_name }}</td>
+                                        <td>{{ authorliststudy.email }}</td>
+                                        <td>{{ authorliststudy.organization }}</td>
+                                        <td>{{ authorliststudy.designation }}</td>
+                                    </tr>
+                                </div>
+                                {% endfor %}
+                            </table>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% if project.study_set %}
+                {% for study in project.study_set.all %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-heading{{ study.study_id }}" style="font-size: 22px; margin-top: 0px;">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse{{ study.study_id }}" aria-expanded="false" aria-controls="panelsStayOpen-collapse{{ study.study_id }}">
+                            Study: {{ study.study_id }}
+                        </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapse{{ study.study_id }}" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-heading{{ study.study_id }}">
+                        <div class="accordion-body">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td style="width: 30%;"><b>Study uploaded by:</b></td>
+                                    <td style="width: 70%;">{{ study.user.profile.first_name }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Study ID:</b></td>
+                                    {% if study.licence_type == "OA" %}
+				      {% if study.submitter_status == 'S' %}
+                                        <td><a href="{% url 'study_details' study.study_id %}" style="color: rgb(34, 15, 207);">{{ study.study_id }}</a></td>
+				      {% else %}
+                                        <td>{{ study.study_id }}</td>
+				      {% endif %}
+				      
+                                    {% elif study.licence_type == "MA" %}
+				    <td>{{ study.study_id }}<a href="{% url 'data_access_request' study.study_id %}" target="_blank"></td>
+                                    {% endif %}
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Title:</b></td>
+                                    <td style="width: 70%;">{{ study.title }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Summary:</b></td>
+                                    <td style="width: 70%; text-align: justify;">{{ study.summary }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Keywords:</b></td>
+                                    <td style="width: 70%;">{{ study.keywords }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Additional / Any Other Information:</b></td>
+                                    {% if study.study_additional_files == 'N/A' %}
+                                        <td style="width: 70%;">N/A</td>
+                                    {% else %}
+                                        <td style="width: 70%;"><a href="{{ MEDIA_URL }}{{ study.study_additional_files }}" download><font color='blue'>Download</font></a></td>
+                                    {% endif %}
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Modality Subtype:</b></td>
+                                    <td style="width: 70%;">{{ study.modality_subtype }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Participant:</b></td>
+                                    <td style="width: 70%;">{{ study.participant }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 30%;"><b>Release Date:</b></td>
+                                    <td style="width: 70%;">{{ study.release_date }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+                    </div>
+
+		    <br>
+		    <br>
+		    <br>
+		    <br>
+                    </div><!-- /.container -->
+                    </section>
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                    var contentCells = document.querySelectorAll('.content');
+                    contentCells.forEach(function (cell) {
+                    var fullContent = cell.getAttribute('data-full-content');
+                    var truncatedContent = truncateContent(fullContent, 15);
+                    cell.innerHTML = truncatedContent;
+                    if (fullContent.length > 15) {
+                    var showMoreLink = document.createElement('span');
+                    showMoreLink.className = 'show-more';
+                    showMoreLink.innerText = ' Show more';
+                    showMoreLink.addEventListener('click', function () {
+                    cell.innerHTML = fullContent;
+                    });
+                    cell.appendChild(showMoreLink);
+                    }
+                    });
+                    function truncateContent(content, limit) {
+                    var words = content.split(' ');
+                    var truncatedWords = words.slice(0, limit);
+                    return truncatedWords.join(' ') + (words.length > limit ? '...' : '');
+                    }
+                    });
+                    </script>
+                    
+
+{% endblock content%}

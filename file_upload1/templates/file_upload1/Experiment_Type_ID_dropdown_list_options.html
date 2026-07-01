@@ -1,0 +1,5 @@
+<option value="" selected>Please Select / Generate Experiment Type ID</option>
+<option value="">Generate New Experiment Type ID</option>
+{% for exp in results %}
+<option value="{{exp.Project_ID}}#{{ exp.Study_ID }}#{{exp.Experiment_Type_ID}}">{{ exp.Experiment_Type_ID_Display }}</option>
+{% endfor %}

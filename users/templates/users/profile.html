@@ -1,0 +1,30 @@
+{% extends "base_website.html" %}
+{% load static %}
+{% block content %}
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7;";>
+        <div class="row">
+            <div class="col-6">
+                <h1 class="heading">Profile for {{ user.username }}
+                </h1>
+            </div>
+            <div class="col">
+                <a href="{% url 'password_change' %}">Change Password</a>
+            </div>
+            <div class="col">
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col-6">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>First Name: </strong>{{user.profile.first_name}}</li>
+                    <li class="list-group-item"><strong>Last Name: </strong>{{user.profile.last_name}}</li>
+                    <li class="list-group-item"><strong>Email Id: </strong>{{user.profile.email}}</li>
+                    <li class="list-group-item"><strong>Institution: </strong>{{user.profile.organization}}</li>
+                    <!--get_designation_ display shows Labels instead of values-->
+                    <li class="list-group-item"><strong>Designation: </strong>{{user.profile.get_designation_display}}</li>
+                </ul>
+            </div>
+        </div>   
+    </div>
+{% endblock content %}

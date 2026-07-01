@@ -1,0 +1,38 @@
+{% extends "base_website.html" %}
+{% load static %}
+{% comment %} {% load crispy_forms_tags %} {% endcomment %}
+{% block content %}
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7; font-size: 14px;";>
+        <h1 class="heading">Services available for {{ user.username }}</h1>
+    </div>
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7; font-size: 14px;";>
+        <!--<div class="row justify-content-between">-->
+        <div class="row">
+            <div class="column">
+            <a href="{% url 'study_upload' %}">
+                <div class = "card">
+                <p><img src="{% static 'images/upload_file.png' %}" width="100" alt="Upload File Icon"></p>
+                <p class="cardheading">Upload Study</p>
+                </div>
+            </a>
+            </div>
+            <div class="column">
+                <a href="{% url 'upload_csv' %}">
+                    <div class = "card">
+                    <p><img src="{% static 'images/upload_csv.png' %}" width="100" alt="Upload File Icon"></p>
+                    <p class="cardheading">Upload Observation CSV</p>
+                    </div>
+                </a>
+                </div>
+            <div class="column">
+                <a href="{% url 'forum-index' %}">
+                    <div class = "card">
+                    <p><img src="{% static 'images/forum.png' %}" width="100" alt="Forum Icon"></p>
+                    <p class="cardheading">Discussion Forum</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <br>
+    </div>
+{% endblock content %}

@@ -1,0 +1,207 @@
+{% extends 'base_website.html' %}
+
+{% block content %}
+<section class="page-title">
+        
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="block">
+         
+          <ul class="list-inline">
+            <li class="list-inline-item">
+              <a href="#">Home</a>
+            </li>
+             <li class="list-inline-item">/</li>
+            <li class="list-inline-item">
+                News & Updates
+            </li>
+          </ul>
+           <h1>News & Updates</h1>
+        </div>
+      </div>
+    </div>
+
+
+ 
+</section>
+<section id="main">
+  <div class="container">
+    <br>
+
+    <style>
+        .scroll-vertical-wrapper {
+        height: 410px;              /* Set visible height */
+        overflow: hidden;
+        position: relative;
+        }
+
+        .scroll-vertical-text {
+        display: inline-block;
+        animation: scroll-down 10s linear infinite;
+        }
+
+        @keyframes scroll-down {
+        0% {
+            transform: translateY(100%);
+        }
+        100% {
+            transform: translateY(-100%);
+        }
+        }
+        .scroll-vertical-wrapper:hover .scroll-vertical-text {
+        animation-play-state: paused;
+        }
+
+    </style>
+
+<script>
+
+    function handleViewsClick(event, studyId, fileUrl) {
+        event.preventDefault();  // Prevent default link behavior (don't navigate immediately)
+
+        // Send an AJAX request to increment the views count
+        fetch(`/ibia/increment-views-count/${studyId}/`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // After updating the views count, trigger the file views
+                    // Use a hidden link or window.location.href to trigger the views
+                    //alert(fileUrl);
+                    window.open(fileUrl, '_blank');
+                } else {
+                    alert('Error: Could not increment views count');
+                }
+            })
+            .catch(error => {
+                alert('An error occurred while tracking the views.');
+                console.error(error);
+            });
+    }
+
+</script>
+
+    <div class="row">
+        <!-- First parallel div -->
+        <div class="col-md-8 g-4 text-black p-3">
+            <p style="font-size: 20px; color: black;"><b>Updates</b></p>
+
+        <p style="font-size: 16px;text-align: justify; color: black;">
+            <font style="color: #1b7bf7;"><b>Statistics for IBIA Available Now</b></font> <br>
+            
+	    We are pleased to announce that <a href="https://ibdc.dbt.gov.in/ibia/gstats.html" target="_blank">IBIA statistics</a> are now accessible on the website for users. 
+            
+            <br>            
+            
+        </p>
+
+        <p style="font-size: 16px;text-align: justify; color: black;">
+            <font style="color: #1b7bf7;"><b>Feedback Form Now Available</b></font> <br>
+            
+	    Submit your feedback through our online <a href="https://ibdc.dbt.gov.in/ibia/anonymous_feedback/" target="_blank">feedback form</a> and help us enhance our services. 
+            
+            <br>            
+            
+        </p>
+
+        <p style="font-size: 16px;text-align: justify; color: black;">
+                <font style="color: #1b7bf7;"><b>IBIA Study Cited in High-Impact Journal for Advancing AI in Thyroid Pathology</b></font> <br>
+                
+                We are pleased to announce that the IBIA study titled <b>"Utility of Artificial Intelligence in Differentiating Non-Invasive Follicular Thyroid Neoplasm with Papillary-like Nuclear Features from Other Follicular-Patterned Thyroid Benign and Malignant Lesions"</b> (IBIA Study Accession: <a href="{% url 'study_details_browse_l' 'HISTOS_1000000014' %}" onclick="handleViewsClick(event, 'HISTOS_1000000014', '{{ download_url }}/ibia/study_details_browse_l/HISTOS_1000000014')" target="_blank">HISTOS_1000000014</a>) has been cited in a recent publication in a high-impact scientific journal.<br><br>
+                The citing article, titled <a href="https://link.springer.com/article/10.1007/s12022-025-09865-0" target="_blank"><b>"A Novel Three-Stage AI-Assisted Approach for Accurate Differential Diagnosis and Classification of NIFTP and Thyroid Neoplasms"</b></a>, demonstrates the significance of the IBIA study in advancing the use of artificial intelligence to improve diagnostic precision in thyroid pathology.<br><br>
+                This citation underscores the growing recognition of IBIA’s contributions to the integration of AI in histopathological diagnostics and highlights the study’s influence on the development of innovative, clinically relevant AI-driven methodologies. 
+                
+                <br>            
+                
+        </p>
+        
+        <p style="font-size: 16px;text-align: justify; color: black;">
+                <font style="color: #1b7bf7;"><b>New Features Added to the IBIA</b></font> <br>
+                
+                Several new features such as quick/efficient loading of studies containing large number of records (through customized pagination), data usage or other statistics (no. of images, data size, no. of study views, no. of downloads, etc.), Help Desk, FAQs, etc., were added to the IBIA.  
+                
+                <br>            
+                
+        </p>
+        
+        <p style="font-size: 16px;text-align: justify; color: black;">
+                <font style="color: #1b7bf7;"><b>URL-based Data Sharing Facility Implemented</b></font> <br>
+                
+                The URL-based data sharing facility (for Managed Access datasets) has been implemented at IBIA. This will help in sharing the Managed Access datasets (during embargo period) with selected users such as collaborators, reviewers, team members, etc. 
+                
+                <br>            
+                
+        </p>
+        
+        <p style="font-size: 16px;text-align: justify; color: black;">
+            <font style="color: #1b7bf7;"><b>An Image Visualizer Implemented at IBIA</b></font> <br>
+            
+            <a href="https://tissuumaps.github.io/" target="_blank">TissUUmaps,</a> a browser-based tool for fast visualization and exploration of millions of data points overlaying a tissue sample. 
+            
+            <br>            
+            
+        </p>
+
+        <p style="font-size: 16px;text-align: justify; color: black;">
+            <font style="color: #1b7bf7;"><b>Indian Biological Images Archive (IBIA) Launched</b></font> <br>
+            
+            The IBIA was launched on August 12, 2024 for the public use. 
+            
+            <br>            
+            
+        </p>
+
+
+        </div>
+    
+        <!-- Second parallel div -->
+        <div class="col-md-4 text-black p-3">
+            <p style="font-size: 20px; color: black;"><b>News</b></p>
+
+          <div class="scroll-vertical-wrapper">
+            <div class="scroll-vertical-text">
+
+		<p style="color: black;"><b>📢 Coming Soon:</b> <a href="{% url 'caib' %}" target="_blank"> <b>CA</b>ncer <b>I</b>maging <b>B</b>iobank (CAIB) datasets </a>will soon be available through the Indian Biological Data Centre portal to support cancer imaging and AI-driven research.</p>
+
+            {% if latest_study %}
+
+	    {% if latest_study.no_images|add:0 > 10000 %}
+              <p style="color: black;"><b>🚀 Dataset of the month: </b><a href="{% url 'study_details_browse_l' latest_study.study_id %}" onclick="handleViewsClick(event, '{{ latest_study.study_id }}', '{{ download_url }}/ibia/study_details_browse_l/{{ latest_study.study_id }}')" target="_blank">{{ latest_study.title }}</a></p>
+	    {% else %}
+              <p style="color: black;"><b>🚀 Dataset of the month: </b><a href="{% url 'study_details_browse' latest_study.study_id %}" onclick="handleViewsClick(event, '{{ latest_study.study_id }}', '{{ download_url }}/ibia/study_details_browse/{{ latest_study.study_id }}')" target="_blank">{{ latest_study.title }}.</a></p>
+            {% endif %}
+
+            {% endif %}
+	    <p style="color: black;">🔔 <b>New! Feedback Form is Live.</b> <a href="https://ibdc.dbt.gov.in/ibia/anonymous_feedback/" target="_blank">Click here to share your feedback.</a></p>
+	      <p style="color: black;">🔔 <b>Explore IBIA Statistics in terms of:</b> <br><a href="https://ibdc.dbt.gov.in/ibia/gstats.html" target="_blank">Taxonomy / Anatomy</a><br>
+	      <a href="https://ibdc.dbt.gov.in/ibia/ustats.html" target="_blank">Contributors / Usage Rights</a><br>
+	      <a href="https://ibdc.dbt.gov.in/ibia/tstats.html" target="_blank">Technical Details</a><br>
+	      <a href="https://ibdc.dbt.gov.in/ibia/dstats.html" target="_blank">Archive Usage Metrics</a><br>
+	      </p>
+	      <p style="color: black;">🔔 <b>Department of Biotechnology (DBT), Government of India, released</b> <a href="https://ibdc.dbt.gov.in/ibia/media/example_files/Framework_for_Exchange_of_Data(FeED)_Protocol.pdf" target="_blank">Framework for Exchange of Data (FeED) Protocols guidelines </a>in January-2025.</p>
+              
+            </div>
+          </div>
+
+          </div>
+
+
+
+        </div>
+
+    </div>
+
+    
+        
+    
+
+    <br>
+    <br>
+    <br>
+ 
+  </div>
+
+
+
+</section>
+<br>
+{% endblock %}

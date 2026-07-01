@@ -1,0 +1,11 @@
+{% autoescape off %}
+Hi {{ user.username }},
+
+Your new account at Indian Biological Image Archive (IBIA), IBDC has been created.
+For the submission of Biological Image to IBDC IBIA (Indian Biological Image Archive) you can use your specified {{ user.username }} and password as user id for logging to the portal (IBIA).
+A user with following details has requested for account activation:
+
+Please click the following link to confirm the activation:
+http://{{ domain }}{% url 'activate' uidb64=uid token=token %}
+
+{% endautoescape %}

@@ -1,0 +1,6 @@
+
+tissuumaps_server -r -l 10.74.0.87 /IBIA/
+
+Template:
+/usr/local/lib/python3.9/dist-packages/tissuumaps/templates/tissuumaps.html
+

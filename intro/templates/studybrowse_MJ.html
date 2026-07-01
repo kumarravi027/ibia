@@ -1,0 +1,251 @@
+{% extends 'base_website.html' %}
+
+{% block content %}
+
+{% load static %}
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/buttons.dataTables.min.css' %}">
+
+<script src="{% static 'js/jquery-3.7.0.js' %}"></script>
+<script src="{% static 'js/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'js/jszip.min.js' %}"></script>
+<script src="{% static 'js/pdfmake.min.js' %}"></script>
+<script src="{% static 'js/vfs_fonts.js' %}"></script>
+<script src="{% static 'js/buttons.html5.min.js' %}"></script>
+
+<!-- Progress bar modal -->
+<div id="progress-modal" class="modal">
+    <div class="modal-content">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <p>Downloading, please wait...</p>
+    </div>
+</div>
+
+<section class="flat-recent-market" style="padding: 22px 0 93px;">
+    <fieldset class="border p-2" style="margin-left: 10px;">
+        <legend class="float-none w-auto p-2">Total submitted Files: {{ counttotal }}</legend>
+        <br/>
+        <div class="table-responsive ml-1" id="uploaded-list" style="margin-right: 35px; margin-left: 35px;">
+            <table class="table table-striped table-bordered display" style="border:1px; width:100%;" id="example">
+                <thead style="font-size: 16px;font-weight: bold;">
+                    <tr>
+                        <th scope="col">Project ID (Representative Image)</th>    
+                        <th scope="col">Project Title</th>
+                        <th scope="col">Project Description</th>
+                        <th scope="col">Study ID</th>
+                        <th scope="col">Study Title</th>
+                        <th scope="col">Study Summary</th>
+                        <th scope="col">Publication</th>
+                        <th scope="col">Organization</th>
+                        <th scope="col">Licence Type</th>
+                        <th scope="col">Study Release Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for study in observation_list %}
+                    <tr>
+                        {% if study.project__Thumnail_Image == "" %}
+			<td align='center'>
+				{{ study.project__project_id }}<br><br>
+				<img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" alt="Thumbnail" width="100" height="100">
+			   </td>
+                        {% else %}
+                           <td align='center'>
+				   {{ study.project__project_id }}<br><br>
+				   <img src="{{ MEDIA_URL }}{{ study.project__Thumnail_Image }}" alt="Thumbnail" width="100" height="100">
+			   </td>
+                        {% endif %}
+                        <td>{{ study.project__Project_Title }}</td>
+                        <td>
+                            <div class="show-read-more">
+                                <p class="content">{{ study.project__Description }}</p>
+                            </div>
+                        </td>
+                        <td align='center'>
+                            {% if study.licence_type == "OA" %}
+   			        <a href="#" class="download-link" data-study-id="{{ study.study_id }}" onclick="startDownload(event, '{{ study.study_id }}')">(Download Images)</a>
+                        	{% with download_url='/IBIA/'|add:study.user__profile__ftp_username|add:'/IBIA/'|add:study.project__project_id|add:'/'|add:study.study_id %}
+                        	   <!-- Download link uses JavaScript now -->
+                        	{% endwith %}
+                            {% elif study.licence_type == "MA" %}
+			       {{ study.study_id }}<br>
+                               <a href="{% url 'data_access_request' study.study_id %}" target="_blank">(Request Access)</a>
+                            {% endif %}
+                        </td>
+                        <td>{{ study.title }}</td>
+                        <td>
+                            <div class="show-read-more">
+                                <p class="content">{{ study.summary }}</p>
+                            </div>
+                        </td>
+                        {% if "http://" in study.project__publication or "https://" in study.project__publication or "www." in study.project__publication %}
+                        <td align='left'><a href="{{ study.project__publication }}" target='_blank'><font color="blue">{{ study.project__publication }}</font></a></td>
+                        {% else %}
+                        <td align='left'>{{ study.project__publication }}</td>
+                        {% endif %}
+                        <td>{{ study.user__profile__organization__name }}</td>
+                        <td align='center'>
+                            {% if study.licence_type == "OA" %}
+                               Open Access
+                            {% elif study.licence_type == "MA" %}
+                               Managed Access
+                            {% endif %}
+                        </td>
+                        <td align='center'>{{ study.release_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</section>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        var table = new DataTable('#example', {
+            dom: 'Bfrtip',
+            buttons: ['copy', 'csv', 'excel']
+        });
+
+        // Function to setup "Read more" functionality
+        function setupReadMore() {
+            var maxLength = 300;
+            table.cells().every(function() {
+                var cell = this.node(); // Get the cell node
+                var cellText = $(cell).text(); // Get the text content of the cell
+
+                // Check if the text is longer than 300 characters
+                if (cellText.length > maxLength) {
+                    var truncatedText = cellText.substring(0, maxLength); // Get the first 300 characters
+                    var remainingText = cellText.substring(maxLength); // Get the remaining characters
+
+                    // Store the full and truncated text in data attributes
+                    $(cell).data('full-text', cellText);
+                    $(cell).data('truncated-text', truncatedText + '... ');
+
+                    // Append 'Show More' link
+                    var showMoreLink = $('<span class="show-more" style="color: #2b4d9f; cursor: pointer;">Show More</span>').click(function() {
+                        $(cell).html($(cell).data('full-text') + ' <span class="show-less" style="color: #2b4d9f; cursor: pointer;">Show Less</span>');
+                    });
+                    $(cell).html($(cell).data('truncated-text')).append(showMoreLink); // Replace the cell content with the truncated text and 'Show More' link
+                }
+            });
+        }
+
+        // Apply setup initially
+        setupReadMore();
+
+        // Reapply setup after each table redraw
+        $('#example').on('draw.dt', function() {
+            setupReadMore();
+        });
+
+        // Handle click event for 'Show Less' link
+        $('#example').on('click', '.show-less', function() {
+            var cell = $(this).closest('td');
+            var truncatedText = $(cell).data('truncated-text'); // Get the truncated text stored in data attribute
+
+            // Append 'Show More' link
+            var showMoreLink = $('<span class="show-more" style="color: #2b4d9f; cursor: pointer;">Show More</span>').click(function() {
+                $(cell).html($(cell).data('full-text') + ' <span class="show-less" style="color: #2b4d9f; cursor: pointer;">Show Less</span>');
+            });
+            $(cell).html(truncatedText).append(showMoreLink); // Replace the cell content with the truncated text and 'Show More' link
+        });
+    });
+
+    // Function to handle download initiation
+    function startDownload(event, studyId) {
+        event.preventDefault();
+        $('#progress-modal').show();
+
+        $.ajax({
+            url: '/file_upload1/images_directory_download/' + studyId + '/', // Ensure the URL matches the pattern in urls.py
+            method: 'GET',
+            xhrFields: {
+                responseType: 'blob' // Set the response type to blob for file download
+            },
+            success: function(data, status, xhr) {
+                var filename = "";
+                var disposition = xhr.getResponseHeader('Content-Disposition');
+                if (disposition && disposition.indexOf('attachment') !== -1) {
+                    var matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(disposition);
+                    if (matches != null && matches[1]) {
+                        filename = matches[1].replace(/['"]/g, '');
+                    }
+                }
+                var blob = new Blob([data], { type: 'application/zip' });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                $('#progress-modal').hide();
+                location.reload(); // Refresh the page after download
+            },
+            error: function() {
+                $('#progress-modal').hide();
+                alert('Error downloading file');
+            }
+        });
+    }
+</script>
+
+<style>
+    .ellipsis {
+        display: inline;
+    }
+    .more-text {
+        display: none;
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .progress-bar {
+        width: 100%;
+        background-color: #f3f3f3;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .progress {
+        width: 100%;
+        height: 20px;
+        background-color: #4caf50;
+        animation: progress-animation 2s linear infinite;
+    }
+
+    @keyframes progress-animation {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+</style>
+
+{% endblock %}

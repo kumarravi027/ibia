@@ -1,0 +1,2 @@
+*/1 * * * * /home/ibdc/ibia/rcm_send_reminder.sh
+*/1 * * * * /home/ibdc/ibia/submitters_send_reminder.sh

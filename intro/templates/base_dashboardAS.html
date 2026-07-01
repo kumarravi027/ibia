@@ -1,0 +1,361 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>Indian Biological Images Archive</title>
+    <!-- Bootstrap CSS using bootstrap5-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!--css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_dashboard.css' %}">
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.0/font/bootstrap-icons.css">
+    <!-- <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}"> -->
+    <!--fontawesome-->
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/fontawesome.css" integrity="sha384-eHoocPgXsiuZh+Yy6+7DsKAerLXyJmu2Hadh4QYyt+8v86geixVYwFqUvMU8X90l" crossorigin="anonymous"/>
+    <!--fonts-->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Roboto&display=swap" rel="stylesheet"> 
+    <!-- jquery -->
+    <!--script src="{% static 'js/jquery-3.6.0.min.js' %}"></script-->
+    {% comment %}{% include 'session_security/all.html' %}{% endcomment %}
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar navbar-fixed navbar-expand-lg">
+        <div class="container-fluid" id="navbar-container">
+        <button class="navbar-toggler me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <span class="navbar-toggler-icon" data-bs-target="#offcanvasScrolling"></span>
+        </button>
+
+          <a class="navbar-brand fw-bolder me-auto" href="{% url 'index' %}">IBIA: Indian Biological Images Archive</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+            <!--
+                SEARCH BAR
+            <form class="d-flex">
+                {% comment %} adding margin and removing margin on large screens {% endcomment %}
+                <div class="input-group my-3 my-lg-0"> 
+                    <input type="text" class="form-control" placeholder="Search" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                    <button class="btn btn-primary" type="button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+            -->
+            <ul class="navbar-nav pl-2">
+                <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'profile' %}" id="user-profile">
+                        <i class="bi bi-person-circle"></i>
+                        <!--the below line can be a security risk, please check later-->
+                        {% if  user.profile.first_name%}
+                            <span>Welcome {{user.profile.first_name}}</span>
+                        {% else %}
+                            <span>{{user.username}}</span>
+                        {% endif %}
+                    </a>
+                <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'logout' %}" id="user-logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <!--the below line can be a security risk, please check later-->
+                        {% if  user.username%}
+				Logout
+                        {% endif %}
+                    </a>
+                </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+      {% comment %} navbar end {% endcomment %}
+    <!-- offcanvas -->
+    <div class="sidebar-nav offcanvas text-white offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-body p-0">
+            <nav class="body">
+            {% with request.resolver_match.url_name as url_name %}
+                <ul class="navbar-nav">
+                    <li>
+                        <div class="text-muted small fw-bold px-3">
+                            MAIN
+                        </div>
+                    </li>
+                    <li>
+                        <a href="{% url 'index' %}" class="nav-link px-3 active {% if url_name == 'index' %}active-page{% endif %}">
+                            <i class="bi bi-house-fill me-2"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'dashboard' %}" class="nav-link px-3 active {% if url_name == 'dashboard' %}active-page{% endif %}">
+                            <i class="bi bi-speedometer me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="my-2">
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <div class="text-muted small fw-bold px-3">
+                            Data Submission
+                        </div>
+                    </li>
+                    <a class="nav-link px-3 sidebar-link active" data-bs-toggle="collapse" href="#collapseNewUpload" role="button" aria-expanded="false" aria-controls="collapseNewUpload">
+                        <i class="bi bi-card-list me-2"></i>
+                        <span>Submit New Data</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+                    <div class="collapse" id="collapseNewUpload">
+                        <div class="navbar-nav ps-3">
+                            <a href="{% url 'project_upload' %}" class="nav-link px-3 active {% if url_name == 'project_upload' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Register New Projects</span>
+                            </a>
+                            <a href="{% url 'study_upload' %}" class="nav-link px-3 active {% if url_name == 'study_upload' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Register New Studies</span>
+                            </a>
+                            <a href="{% url 'sample_upload' %}" class="nav-link px-3 active {% if url_name == 'sample_upload' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Register New Samples</span>
+                            </a>
+                            <a href="{% url 'experiment_upload' %}" class="nav-link px-3 active {% if url_name == 'experiment_upload' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Register Experiments</span>
+                            </a>
+                            {% comment %} <a href="{% url 'generate_template' %}" class="nav-link px-3 active {% if url_name == 'generate_template' %}active-page{% endif %}">
+                                <i class="bi bi-download"></i>
+                                <span>Generate Template</span>
+                            </a>        {% endcomment %}                    
+                            <a href="{% url 'run_upload' %}" class="nav-link px-3 active {% if url_name == 'run_upload' %}active-page{% endif %}">
+                                <i class="bi bi-table me-2"></i>
+                                <span>Run Upload</span>
+                            </a>                             
+                        </div>
+                    </div>
+
+                    <li class="my-2">
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <div class="text-muted small fw-bold px-3">
+                            Data Browse
+                        </div>
+                    </li>
+                    <a class="nav-link px-3 sidebar-link active" data-bs-toggle="collapse" href="#collapseBrowse" role="button" aria-expanded="false" aria-controls="collapseBrowse">
+                        <i class="bi bi-card-list me-2"></i>
+                        <span>Browse Submitted Data</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+                    <div class="collapse" id="collapseBrowse">
+                        <div class="navbar-nav ps-3">
+                            <a href="{% url 'project_display' %}" class="nav-link px-3 active {% if url_name == 'project_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Projects</span>
+                            </a>
+                            <a href="{% url 'study_display' %}" class="nav-link px-3 active {% if url_name == 'study_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Studies</span>
+                            </a>
+                            <a href="{% url 'sample_display' %}" class="nav-link px-3 active {% if url_name == 'sample_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Samples</span>
+                            </a>
+                            <a href="{% url 'experiment_display' %}" class="nav-link px-3 active {% if url_name == 'experiment_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Experiments</span>
+                            </a>
+                            {% comment %} <a href="{% url 'generate_template' %}" class="nav-link px-3 active {% if url_name == 'generate_template' %}active-page{% endif %}">
+                                <i class="bi bi-download"></i>
+                                <span>Generate Template</span>
+                            </a>        {% endcomment %}                    
+                            <a href="{% url 'images_stats' %}" class="nav-link px-3 active {% if url_name == 'images_stats' %}active-page{% endif %}">
+                                <i class="bi bi-table me-2"></i>
+                                <span>Images Statistics</span>
+                            </a>                             
+                        </div>
+                    </div>
+
+
+                    <li class="my-2">
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <div class="text-muted small fw-bold px-3">
+                            Data Download
+                        </div>
+                    </li>
+                    <a class="nav-link px-3 sidebar-link active" data-bs-toggle="collapse" href="#collapseDownload" role="button" aria-expanded="false" aria-controls="collapseDownload">
+                        <i class="bi bi-card-list me-2"></i>
+                        <span>Download Submitted Data</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+                    <div class="collapse" id="collapseDownload">
+                        <div class="navbar-nav ps-3">
+                            <a href="{% url 'download_sample_ids' %}" class="nav-link px-3 active {% if url_name == 'download_sample_ids' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Download Sample IDs</span>
+                            </a>
+                            <a href="{% url 'download_templates' %}" class="nav-link px-3 active {% if url_name == 'download_templates' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Download Templates</span>
+                            </a>
+                            <!--a href="{% url 'study_display' %}" class="nav-link px-3 active {% if url_name == 'study_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Studies</span>
+                            </a>
+                            <a href="{% url 'sample_display' %}" class="nav-link px-3 active {% if url_name == 'sample_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Samples</span>
+                            </a>
+                            <a href="{% url 'experiment_display' %}" class="nav-link px-3 active {% if url_name == 'experiment_display' %}active-page{% endif %}">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>Browse Experiments</span>
+                            </a>
+                            {% comment %} <a href="{% url 'generate_template' %}" class="nav-link px-3 active {% if url_name == 'generate_template' %}active-page{% endif %}">
+                                <i class="bi bi-download"></i>
+                                <span>Generate Template</span>
+                            </a>        {% endcomment %}                    
+                            <a href="{% url 'run_upload' %}" class="nav-link px-3 active {% if url_name == 'run_upload' %}active-page{% endif %}">
+                                <i class="bi bi-table me-2"></i>
+                                <span>Browse Images</span>
+                            </a-->                             
+                        </div>
+                    </div>
+
+                    {% comment %} <li>
+                        <a href="{% url 'forum-index' %}" class="nav-link px-3 active {% if url_name == 'forum-index' %}active-page{% endif %}">
+                            <i class="bi bi-mailbox me-2"></i>
+                            <span>Discussion Forum</span>
+                        </a>
+                    </li> {% endcomment %}
+                    {% comment %} <li class="my-2">
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <div class="text-muted small fw-bold px-3">
+                            OTHER
+                        </div>
+                    </li>
+                    <li>
+                        <a class="nav-link px-3 sidebar-link active" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                            <i class="bi bi-card-list me-2"></i>
+                            <span>Browse Ontologies</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </a>
+                        <div class="collapse" id="collapseExample">
+                            <div class="navbar-nav ps-3">
+                                <a href="{% url 'metatrait_list' %}" class="nav-link px-3 active {% if url_name == 'metatrait_list' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>MetaTrait Ontology</span>
+                                </a>
+                                <a href="{% url 'developmental_stage_list' %}" class="nav-link px-3 active {% if url_name == 'developmental_stage_list' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Developmental Stage Ontology</span>
+                                </a>
+                                <a href="{% url 'trait_list' %}" class="nav-link px-3 active {% if url_name == 'trait_list' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Trait Ontology</span>
+                                </a>
+                                <a href="{% url 'tissue_list' %}" class="nav-link px-3 active {% if url_name == 'tissue_list' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Plant Tissue Ontology</span>
+                                </a>
+                                <a href="{% url 'method_list' %}" class="nav-link px-3 active {% if url_name == 'method_list' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Method Ontology</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>                       {% endcomment %}
+                    <li>
+                        {% comment %} <a class="nav-link px-3 sidebar-link active" data-bs-toggle="collapse" href="#ont_create" role="button" aria-expanded="false" aria-controls="collapseExample">
+                            <i class="bi bi-card-list me-2"></i>
+                            <span>Create Ontologies</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </a>
+                        <div class="collapse" id="ont_create">
+                            <div class="navbar-nav ps-3">
+                                <a href="{% url 'metatrait_create' %}" class="nav-link px-3 active {% if url_name == 'metatrait_create' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Create MetaTrait</span>
+                                </a>
+                                <a href="{% url 'growth_stage_create' %}" class="nav-link px-3 active {% if url_name == 'growth_stage_create' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Create Developmental Stage</span>
+                                </a>
+                                <a href="{% url 'variable_create' %}" class="nav-link px-3 active {% if url_name == 'variable_create' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Create Trait</span>
+                                </a>
+                                <a href="{% url 'tissue_create' %}" class="nav-link px-3 active {% if url_name == 'tissue_create' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Create Plant Tissue</span>
+                                </a>
+                                <a href="{% url 'method_create' %}" class="nav-link px-3 active {% if url_name == 'method_create' %}active-page{% endif %}" target="_blank">
+                                    <i class="bi bi-card-list"></i>
+                                    <span>Create Method Ontology</span>
+                                </a>
+                            </div>
+                        </div> {% endcomment %}
+                        {% comment %} <a href="{% url 'download_manual' %}" class="nav-link px-3 active" target="_blank">
+                            <i class="bi bi-file-earmark-arrow-down-fill"></i>
+                            <span>Download User Manual</span>
+                        </a>  
+                        <a href="https://docs.google.com/spreadsheets/d/1URl3bRi6AZT7qQatFR94QUiB-IpNEN65/edit?usp=sharing&ouid=101430680551730365485&rtpof=true&sd=true" class="nav-link px-3 active" target="_blank">
+                            <i class="bi bi-file-earmark-arrow-down-fill"></i>
+                            <span>Download RPDB-metadata-information</span>
+                        </a>  {% endcomment %}
+                    </li>                      
+                    <li class="my-2"> 
+                        <hr class="dropdown-divider">
+                    </li> 
+
+                    {% comment %} <li>
+                        <div class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle px-3 active {% if url_name == 'study_upload_2' %}active-page{% endif %}" id="OntologyDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-file-earmark-arrow-up-fill me-2"></i>
+                                <span>View Ontologies</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="OntologyDropdown">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                            </ul>
+                        </div>
+                    </li> {% endcomment %}
+                </ul>
+            {% endwith %}
+            </nav>
+        </div>
+    </div>
+    <div id="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                   <li class="ml-4">{{ message }}</li> 
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </div>
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <!--script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script-->
+    {% comment %} <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> {% endcomment %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip({
+                position: { my: "left+20 bottom+10 center"}
+            })
+          })
+    </script>
+
+</body>
+</html>

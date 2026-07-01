@@ -1,0 +1,10 @@
+import json
+
+# some JSON:
+x =  '[{"uri":null,"annotatedProperty":{"uri":"http://rdf.ebi.ac.uk/resource/zooma/69728F618328DF10F0CEA24674411D4E","propertyType":"organism","propertyValue":"Bos taurus"},"_links":{"olslinks":[{"href":"https://www.ebi.ac.uk/ols4/api/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCBITaxon_9913","semanticTag":"http://purl.obolibrary.org/obo/NCBITaxon_9913"}]},"semanticTags":["http://purl.obolibrary.org/obo/NCBITaxon_9913"],"replacedBy":[],"replaces":[],"derivedFrom":{"uri":"http://rdf.ebi.ac.uk/resource/zooma/atlas/DD91E8E1A10F1E6F6A8D5CFCD2CB8EB6","annotatedProperty":{"uri":"http://rdf.ebi.ac.uk/resource/zooma/69728F618328DF10F0CEA24674411D4E","propertyType":"organism","propertyValue":"Bos taurus"},"_links":{"olslinks":[{"href":"http://purl.obolibrary.org/obo/NCBITaxon_9913","semanticTag":"http://purl.obolibrary.org/obo/NCBITaxon_9913"}]},"semanticTags":["http://purl.obolibrary.org/obo/NCBITaxon_9913"],"replacedBy":[],"replaces":[],"annotatedBiologicalEntities":[{"uri":"http://rdf.ebi.ac.uk/resource/zooma/atlas/718044D8A018DB0303D8C08BBDA9A026","name":"bovine oocyte, biological rep 2","types":["http://www.w3.org/2002/07/owl#NamedIndividual","http://rdf.ebi.ac.uk/terms/zooma/Target"],"studies":[{"uri":"http://rdf.ebi.ac.uk/resource/zooma/atlas/24D6C37B6AE863CF697C01AD14A02D05","accession":"E-GEOD-18290","types":["http://www.w3.org/2002/07/owl#NamedIndividual","http://rdf.ebi.ac.uk/terms/zooma/DatabaseEntrySource"]}]}],"provenance":{"source":{"type":"DATABASE","name":"atlas","uri":"https://www.ebi.ac.uk/gxa"},"evidence":"MANUAL_CURATED","accuracy":"NOT_SPECIFIED","generator":"https://www.ebi.ac.uk/gxa","generatedDate":1710491291000,"annotator":"Laura Huerta","annotationDate":-61656271050000}},"confidence":"HIGH","annotatedBiologicalEntities":[],"provenance":{"source":{"type":"DATABASE","name":"zooma","uri":"www.ebi.ac.uk/spot/zooma"},"evidence":"ZOOMA_INFERRED_FROM_CURATED","accuracy":null,"generator":"ZOOMA","generatedDate":1710238928213,"annotator":"ZOOMA","annotationDate":1710238928213}}]'
+
+# parse x:
+y = json.loads(x)
+
+# the result is a Python dictionary:
+print(y["propertyType"]["organism"]) 

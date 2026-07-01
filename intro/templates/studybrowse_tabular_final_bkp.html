@@ -1,0 +1,396 @@
+{% extends 'base_website.html' %}
+{% load dictionary_extras %}
+
+{% block content %}
+
+{% load static %}
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/buttons.dataTables.min.css' %}">
+
+<script src="{% static 'js/jquery-3.7.0.js' %}"></script>
+<script src="{% static 'js/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'js/jszip.min.js' %}"></script>
+<script src="{% static 'js/pdfmake.min.js' %}"></script>
+<script src="{% static 'js/vfs_fonts.js' %}"></script>
+<script src="{% static 'js/buttons.html5.min.js' %}"></script>
+
+<script>
+    function handleDownloadClick(event, studyId, fileUrl) {
+        event.preventDefault();  // Prevent default link behavior (don't navigate immediately)
+        
+        // Send an AJAX request to increment the download count
+        fetch(`/ibia/increment-download-count/${studyId}/`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // After updating the download count, trigger the file download
+                    // Use a hidden link or window.location.href to trigger the download
+                    window.location.href = fileUrl;  // Initiates the download
+                } else {
+                    alert('Error: Could not increment download count');
+                }
+            })
+            .catch(error => {
+                alert('An error occurred while tracking the download.');
+                console.error(error);
+            });
+    }
+
+  function handleViewsClick(event, studyId, fileUrl) {
+        event.preventDefault();  // Prevent default link behavior (don't navigate immediately)
+
+        // Send an AJAX request to increment the views count
+        fetch(`/ibia/increment-views-count/${studyId}/`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // After updating the views count, trigger the file views
+                    // Use a hidden link or window.location.href to trigger the views
+                    //alert(fileUrl);
+                    window.open(fileUrl, '_blank');
+                } else {
+                    alert('Error: Could not increment views count');
+                }
+            })
+            .catch(error => {
+                alert('An error occurred while tracking the views.');
+                console.error(error);
+            });
+    }
+
+</script>
+
+<!-- Progress bar modal -->
+<div id="progress-modal" class="modal">
+    <div class="modal-content">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <p>Downloading Images, please wait...</p>
+    </div>
+</div>
+
+<section class="flat-recent-market" style="padding: 22px 0 93px;">
+    <fieldset class="border p-2" style="margin-left: 10px;">
+        <br/>
+        <br/>
+        <div class="table-responsive ml-1" id="uploaded-list" style="margin-right: 35px; margin-left: 35px;">
+        <br/>
+        <!--legend class="float-none w-auto p-2">Total submitted Files: {{ counttotal }}</legend-->
+	<div style="font-size: 0.95rem; color: black; margin-top: 1em;">
+  		<strong>Note:</strong><br>
+		  (i) The number of views is displayed <em>w.e.f.</em> 18/07/2025<br>
+		  (ii) The download count is displayed <em>w.e.f.</em> 21/11/2024<br>
+	</div>
+
+        <br/>
+            <table class="table table-striped table-bordered display" style="border:1px; width:100%; color: black;" id="example">
+                <thead style="font-size: 16px;font-weight: bold;">
+                    <tr>
+                        <th scope="col">Project Accession (Representative Image)</th>    
+                        <th scope="col">Project Title</th>
+                        <th scope="col">Project Description</th>
+                        <th scope="col">Study Accession</th>
+                        <th scope="col">Study Title</th>
+                        <th scope="col">Study Summary</th>
+                        <th scope="col">Publication</th>
+                        <th scope="col">Organization</th>
+                        <th scope="col">Licence Type</th>
+                        <th scope="col">Study Release Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for study in observation_list %}
+                    <tr>
+                        {% if study.project__Thumnail_Image == ""  or study.project__Thumnail_Image == "N/A"%}
+			<td align='center'>
+				{{ study.project__project_id }}<br><br>
+				<img src="{{ MEDIA_URL }}/thumbnail/no_image1.png" alt="Thumbnail" width="100" height="100">
+			   </td>
+                        {% elif "tif" in study.project__Thumnail_Image or "svs" in study.project__Thumnail_Image or "dcm" in study.project__Thumnail_Image %}
+			<td align='center'>
+				{{ study.project__project_id }}<br><br>
+				<font color='red'>Unsupported file format type (Representative Image)</font>
+			   </td>
+                        {% else %}
+                           <td align='center'>
+				   {{ study.project__project_id }}<br><br>
+				   <img src="{{ MEDIA_URL }}{{ study.project__Thumnail_Image }}" alt="Thumbnail" width="100" height="100">
+			   </td>
+                        {% endif %}
+                        <td>{{ study.project__Project_Title }}</td>
+                        <td style="text-align: justify;">
+                            <div class="show-read-more">
+                                <p class="content" style="color: black;">{{ study.project__Description }}</p>
+                            </div>
+                        </td>
+                        <td align='center'>
+                            {% if study.licence_type == "OA" %}
+			    	{% now "Y-m-d" as todays_date %}
+				{% if todays_date > study.release_date|date:"Y-m-d" %}
+				   {% comment %} <h1>It's not too late!</h1>{% endcomment %}
+				  {% if study.no_images|add:0 > 10000 %}
+					<a href="{% url 'study_details_browse_l' study.study_id %}"
+					   onclick="handleViewsClick(event, '{{ study.study_id }}', '/ibia{% url 'study_details_browse_l' study.study_id %}')"
+					   target="_blank">
+						{{ study.study_id }}
+					</a><br>
+				{% else %}
+					<a href="{% url 'study_details_browse' study.study_id %}"
+					   onclick="handleViewsClick(event, '{{ study.study_id }}', '/ibia{% url 'study_details_browse' study.study_id %}')"
+					   target="_blank">
+						{{ study.study_id }}
+					</a><br>
+				{% endif %}
+                        	   {% with download_url='/ibia/media/data/'|add:study.user__profile__ftp_username|add:'/IBIA/'|add:study.project__project_id|add:'/'|add:study.study_id %}
+				{% if study.study_id == "PPS_1000000002" %}
+				        <a href="{{ download_url }}/iRSVPred_data.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/iRSVPred_data.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/iRSVPred_data.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "MAMOS_1000000004" %}
+				        <a href="{{ download_url }}/a_data.tar" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/a_data.tar" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/a_data.tar')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000009" %}
+				        <a href="{{ download_url }}/FruitNet_Processed_Images.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/FruitNet_Processed_Images.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/FruitNet_Processed_Images.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000011" %}
+				        <a href="{{ download_url }}/Indian_spices.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/Indian_spices.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/Indian_spices.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000012" %}
+				        <a href="{{ download_url }}/BANANA.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/BANANA.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/BANANA.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000013" %}
+				        <a href="{{ download_url }}/ORCHID_DB.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/ORCHID_DB.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/ORCHID_DB.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000014" %}
+				        <a href="{{ download_url }}/thyroid_lesions.tar" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/thyroid_lesions.tar" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/thyroid_lesions.tar')">(Download Images)</a>
+				{% elif study.study_id == "OPTHS_1000000015" %}
+				        <a href="{{ download_url }}/Chaksu_DB.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/Chaksu_DB.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/Chaksu_DB.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000016" %}
+				        <a href="{{ download_url }}/ftmp4cvtmb-1.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/ftmp4cvtmb-1.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/ftmp4cvtmb-1.zip')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000020" %}
+				        <a href="{{ download_url }}/DRY_FRUIT_IMAGE_DATASET.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/DRY_FRUIT_IMAGE_DATASET.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/DRY_FRUIT_IMAGE_DATASET.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000022" %}
+				        <a href="{{ download_url }}/Sugarcane_Leaf_Disease_Dataset.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/Sugarcane_Leaf_Disease_Dataset.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/Sugarcane_Leaf_Disease_Dataset.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000023" %}
+				        <a href="{{ download_url }}/Sugarcane_Leaf_Image_Dataset.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/Sugarcane_Leaf_Image_Dataset.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/Sugarcane_Leaf_Image_Dataset.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000025" %}
+				        <a href="{{ download_url }}/PKG-C-NMC_2019.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/PKG-C-NMC_2019.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/PKG-C-NMC_2019.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000028" %}
+				        <a href="{{ download_url }}/all_data.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/all_data.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/all_data.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000027" %}
+				        <a href="{{ download_url }}/all_data.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/all_data.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/all_data.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "PPS_1000000031" %}
+				        <a href="{{ download_url }}/Centella_asiatica.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/Centella_asiatica.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/Centella_asiatica.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000032" %}
+				        <a href="{{ download_url }}/MiMM-SBILab.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/MiMM-SBILab.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/MiMM-SBILab.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000033" %}
+				        <a href="{{ download_url }}/HISTOS_1000000033.tar.gz" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/HISTOS_1000000033.tar.gz" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/HISTOS_1000000033.tar.gz')">(Download Images)</a>
+				{% elif study.study_id == "HISTOS_1000000035" %}
+					<b>Download Images:</b><br><a href="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Unlabeled_zip_20241226073012977.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Unlabeled_zip_20241226073012977.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Unlabeled_zip_20241226073012977.zip')">Unlabeled: 81GB</a><br>
+				        <a href="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_1_zip_20241226073023469.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_1_zip_20241226073023469.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_1_zip_20241226073023469.zip')">Part 1: 176GB</a><br>
+				        <a href="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_2_zip_20241226073023471.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_2_zip_20241226073023471.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_2_zip_20241226073023471.zip')">Part 2: 174GB</a><br>
+				        <a href="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_3_zip_20241226073023473.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_3_zip_20241226073023473.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_3_zip_20241226073023473.zip')">Part 3: 154GB</a><br>
+				        <a href="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_4_zip_20241226073023476.zip" class="download-link" data-study-id="{{ study.study_id }}" data-file="{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_4_zip_20241226073023476.zip" onclick="handleDownloadClick(event, '{{ study.study_id }}', '{{ download_url }}/170acc68-1288-499e-9a91-b951e569e70d_ac676a96-1f94-4c52-a83a-2eb204f71c91_DATASET-FILE_Labeled_Part_4_zip_20241226073023476.zip')">Part 4: 159GB</a>
+					{% comment %}
+					{% endcomment %}
+
+				{% endif %}
+                        	   {% endwith %}
+				   <br><a href="{% url 'study_details_print' study.study_id %}" target="_blank">(Print Records)</a><br>
+				{% else %}
+				   {{ study.study_id }}
+				{% endif %}
+                            {% elif study.licence_type == "MA" %}
+			       {{ study.study_id }}<br>
+                               <a href="{% url 'contact' %}" >(Request Access)</a>
+                            {% endif %}
+			    <br><b>Views: </b>{{ sdty_id_views_cnt|access_numeric:study.study_id|default:"0" }}<br><b>Images: </b>{{ study.no_images|default:"0" }}<br><b>Downloads: </b>{{ sdty_id_download_cnt|access_numeric:study.study_id|default:"0" }}<br><b>Data size:</b> {{ study.images_dir_size|replace_units|default:"N/A" }}
+                        </td>
+                        <td>{{ study.title }}</td>
+                        <td style="text-align: justify;">
+                            <div class="show-read-more">
+                                <p class="content" style="color: black;">{{ study.summary }}</p>
+                            </div>
+                        </td>
+                        {% if "http://" in study.project__publication or "https://" in study.project__publication or "www." in study.project__publication %}
+                        <td align='left'><a href="{{ study.project__publication }}" target='_blank'><font color="blue">{{ study.project__publication }}</font></a></td>
+                        {% else %}
+                        <td align='left'>{{ study.project__publication }}</td>
+                        {% endif %}
+				{% if study.study_id == "HISTOS_1000000014" %}
+				<td><ul><li>All India Institute of Medical Sciences (AIIMS), New Delhi</li><br><li>{{ study.user__profile__organization__name }}</li><ul></td>
+				{% elif study.study_id == "HISTOS_1000000025" %}
+				<td><ul><li>All India Institute of Medical Sciences (AIIMS), New Delhi</li><br><li>{{ study.user__profile__organization__name }}</li><ul></td>
+				{% elif study.study_id == "HISTOS_1000000028" %}
+				<td><ul><li>Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh</li><br><li>{{ study.user__profile__organization__name }}</li><ul></td>
+				{% elif study.study_id == "HISTOS_1000000027" %}
+				<td><ul><li>Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh</li><br><li>{{ study.user__profile__organization__name }}</li><ul></td>
+				{% else %}
+                        		<td>{{ study.user__profile__organization__name }}</td>
+				{% endif %}
+                        <td align='center'>
+                            {% if study.licence_type == "OA" %}
+                               Open Access
+                            {% elif study.licence_type == "MA" %}
+                               Managed Access
+                            {% endif %}
+                        </td>
+                        <td align='center'>{{ study.release_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+	<div style="font-size: 0.95rem; color: black; margin-top: 1em;">
+		If you are using any of the image dataset(s) from IBIA in your study or work, please cite us in the format given below and inform us at <a href="mailto:ibiasupport@ibdc.rcb.res.in">ibiasupport@ibdc.rcb.res.in</a>.<br><br>
+  		<strong>Citation:</strong> 
+		The data is available at the Indian Biological Images Archive (IBIA) of Indian Biological Data Centre (IBDC) https://ibdc.dbtindia.gov.in/ibia/ with IBIA Project accession no. IBIAP_xxxxxxxxxx and Study accession no. #S_xxxxxxxxxx.<br>
+<strong>Note:</strong> # represents the IBIA imaging type abbreviation.<br>
+<strong>Tip:</strong> Replace the placeholder accession numbers with the actual accession numbers assigned to your dataset when preparing manuscripts or supplementary materials.
+        </div>
+        </div>
+    </fieldset>
+</section>
+
+<script type="text/javascript">   
+    $(document).ready(function() {
+        var table = new DataTable('#example', {
+            dom: 'Bfrtip',
+            buttons: ['copy', 'csv', 'excel']
+        });
+
+        // Function to setup "Read more" functionality
+        function setupReadMore() {
+            var maxLength = 500;
+            table.cells().every(function() {
+                var cell = this.node(); // Get the cell node
+                var cellText = $(cell).text(); // Get the text content of the cell
+
+                // Check if the text is longer than 400 characters
+                if (cellText.length > maxLength) {
+                    var truncatedText = cellText.substring(0, maxLength); // Get the first 300 characters
+                    var remainingText = cellText.substring(maxLength); // Get the remaining characters
+
+                    // Store the full and truncated text in data attributes
+                    $(cell).data('full-text', cellText);
+                    $(cell).data('truncated-text', truncatedText + '... ');
+
+                    // Append 'Show More' link
+                    var showMoreLink = $('<span class="show-more" style="color: #2b4d9f; cursor: pointer;">Show More</span>').click(function() {
+                        $(cell).html($(cell).data('full-text') + ' <span class="show-less" style="color: #2b4d9f; cursor: pointer;">Show Less</span>');
+                    });
+                    $(cell).html($(cell).data('truncated-text')).append(showMoreLink); // Replace the cell content with the truncated text and 'Show More' link
+                }
+            });
+        }
+
+        // Apply setup initially
+        setupReadMore();
+
+        // Reapply setup after each table redraw
+        $('#example').on('draw.dt', function() {
+            setupReadMore();
+        });
+
+        // Handle click event for 'Show Less' link
+        $('#example').on('click', '.show-less', function() {
+            var cell = $(this).closest('td');
+            var truncatedText = $(cell).data('truncated-text'); // Get the truncated text stored in data attribute
+
+            // Append 'Show More' link
+            var showMoreLink = $('<span class="show-more" style="color: #2b4d9f; cursor: pointer;">Show More</span>').click(function() {
+                $(cell).html($(cell).data('full-text') + ' <span class="show-less" style="color: #2b4d9f; cursor: pointer;">Show Less</span>');
+            });
+            $(cell).html(truncatedText).append(showMoreLink); // Replace the cell content with the truncated text and 'Show More' link
+        });
+    });
+
+    // Function to handle download initiation
+    function startDownload(event, studyId) {
+        event.preventDefault();
+        $('#progress-modal').show();
+
+        $.ajax({
+            url: '/ibia/file_upload1/images_directory_download/' + studyId + '/', // Ensure the URL matches the pattern in urls.py
+            method: 'GET',
+            xhrFields: {
+                responseType: 'blob' // Set the response type to blob for file download
+            },
+            success: function(data, status, xhr) {
+                var filename = "";
+                var disposition = xhr.getResponseHeader('Content-Disposition');
+                if (disposition && disposition.indexOf('attachment') !== -1) {
+                    var matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(disposition);
+                    if (matches != null && matches[1]) {
+                        filename = matches[1].replace(/['"]/g, '');
+                    }
+                }
+                var blob = new Blob([data], { type: 'application/zip' });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                $('#progress-modal').hide();
+                location.reload(); // Refresh the page after download
+            },
+            error: function() {
+                $('#progress-modal').hide();
+                alert('Error downloading file');
+            }
+        });
+    }
+
+</script>
+
+<style>
+    .ellipsis {
+        display: inline;
+    }
+    .more-text {
+        display: none;
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .progress-bar {
+        width: 100%;
+        background-color: #f3f3f3;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .progress {
+        width: 100%;
+        height: 20px;
+        background-color: #4caf50;
+        animation: progress-animation 2s linear infinite;
+    }
+
+    @keyframes progress-animation {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+</style>
+
+{% endblock %}
+

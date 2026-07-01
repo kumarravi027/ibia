@@ -1,0 +1,110 @@
+
+{% extends "base_dashboard.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'file_upload1/css/metaform.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style_actual_dashboard.css' %}">
+    
+    <script src="{% static 'file_upload1/main.js' %}" defer></script>
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery.dataTables.min.js' %}" type="text/javascript"></script>
+    <script src="{% static 'js/jquery-3.7.0.js' %}" type="text/javascript"></script>
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+           <a class="nav-link" aria-current="page" href="{% url 'dashboard' %}">Data Summary</a> 
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'project_upload' %}">Step 1: Register New Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'study_upload' %}">Step 2: Register New Study</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'sample_upload' %}">Step 3: Register New Samples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'experiment_upload' %}">Step 4: Register New Experiments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'run_upload' %}">Step 5: Upload Images</a>
+        </li>
+	<li class="nav-item">
+            <a class="nav-link" aria-current="page" href="{% url 'upload_status' %}">Step 6: Uploaded Images Status</a>
+        </li>
+    </ul>
+    <div class="container-fluid text-black mt-0" id="metaform2">
+        <div id="alert-box">
+            {{ form.non_field_errors }}
+        </div>
+        <div class="col-lg-10">
+            <br>
+            <h2 class="form_title">Download List of Sample Type IDs, Sample IDs and Sample Identifiers (in Excel file):</h2>
+            <!--small>Fields marked as * are required</small-->
+        </div>
+
+        <form id="myForm" action="" method="post" >
+
+            <br><br>
+	    The IBIA Sample IDs given below will be required during the "Experiments" information submission.
+            <br><br>
+            <table border=1px; width=100%; align="center" id="example" class="display">
+
+            <thead>
+
+                <tr><th style="text-align: center;">Study Accession</th><th style="text-align: center;">Sample Type IDs, Sample IDs and Sample Identifiers</th></tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for sample_ids_arr in sample_ids %}
+
+                    <tr>
+
+                    <td align='center'>{{sample_ids_arr.Study_ID}}</td><td align='center'>
+                    
+                    {% for key, value in exl_fnm_arr.items %}
+                        {% if key == sample_ids_arr.Study_ID %}
+                            <a href="https://ibdc.dbt.gov.in/media_download/download_sample_ids/{{value}}" download><font color='blue'>Download Excel file</font></a>
+                        {% endif %}
+
+                    {% endfor %}
+
+                    </td>
+
+                    </tr>
+
+                 {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+
+                <tr><th style="text-align: center;">Study Accession</th><th style="text-align: center;">Sample Type IDs, Sample IDs and Sample Identifiers</th></tr>
+
+            </tfoot>
+
+            </table>         
+          
+            
+        </form>          
+        
+    </div>
+
+
+<script type="text/javascript">   
+
+    new DataTable('#example');
+
+</script>
+
+   
+{% endblock %}
+

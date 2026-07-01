@@ -1,0 +1,41 @@
+2,De-identified Hospital ID,2,1,1
+2,De-identified Patient ID,2,1,1
+2,Date of Procedure,2,1,1
+2,Presentation,2,1,1
+2,Site of Biopsy / Tumor Epicentre,2,1,1
+2,Site of Biopsy / Tumor Epicentre ICDO3 CODE,2,1,1
+2,Type of Material,2,1,1
+2,Invasive Tumor Present,2,1,1
+2,Histological Type ICDO3 CODE,2,1,1
+2,Histological Grade,2,1,1
+2,Histological Patterns,2,1,1
+2,Tumor Present ,2,1,1
+2,Histological type,2,1,1
+2,Histological grade,2,1,1
+2,Tumor size ( largest dimension(mm)),2,1,1
+2,Depth of Invasion(mm),2,2,1
+2,Pathologic Response to NACT ,2,2,1
+2,Pathologic Response (% viable),2,2,1
+2,Predominant pattern of invasion,2,2,1
+2,Worst pattern of invasion ,2,2,1
+2,Bone involvement ,2,2,1
+2,Cartilage involvement,2,2,1
+2,Skin involvement,2,2,1
+2,Lymphatic emboli,2,2,1
+2,Vascular emboli,2,2,1
+2,Perineurial invasion,2,2,1
+2,Margin status,2,2,1
+2,Resection status ,2,2,1
+2,No. of margins invloved,2,2,1
+2,Distance of closest margin (if free of tumor),2,2,1
+2,Regional node involvement ,2,2,1
+2,No of regional nodes examined,2,2,1
+2,No of regional nodes involved ,2,2,1
+2,Size of largest metastases (mm),2,2,1
+2,Extranodal extension (ENE) ,2,2,1
+2,Largest Dimension of ENE(mm),2,2,1
+2,Pathologic distant metastases,2,2,1
+2,Site of distant metastases,2,2,1
+2,TNM 8th edition (pT),2,2,1
+2,TNM 8th edition (pN),2,2,1
+2,TNM 8th edition (pM),2,2,1

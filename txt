@@ -1,0 +1,22 @@
+TRUNCATE public.file_upload1_instrumenttype
+ public.file_upload1_sample_excel_template_file_record
+ public.file_upload1_samples_common_fields
+ public.samples_distinct_fields
+ public.file_upload1_exp_excel_template_file_record
+ public.experiments_distinct_fields
+ public.file_upload1_experiments_common_fields
+ public.file_upload1_adminmastertable
+ public.file_upload1_excel_file_upload_download
+ public.users_profile
+ public.file_upload1_users_ftp_acc_info
+ public.file_upload1_observation
+ public.file_upload1_experiment
+ public.exp_excel_template_file_upload
+ public.django_admin_log
+ public.auth_user_user_permissions
+ public.data_access_request
+ public.file_upload1_project
+ public.file_upload1_collaborators
+ public.file_upload1_study
+ public.auth_user
+ public.auth_user_groups RESTART IDENTITY;

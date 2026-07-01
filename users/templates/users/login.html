@@ -1,0 +1,32 @@
+{% extends "base_website.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+    <div class="container py-2" style= "margin-top: 7% ; margin-bottom: 3%; background-color: #f7f7f7; font-size: 14px;";>
+        
+            <form method="POST">
+                {% csrf_token %}
+                <legend class="heading border-bottom mb-4">Login</legend>
+                <!-- <legend>Log In</legend> -->
+                    {{ form|crispy }}
+                
+                <div class="col-sm-12  ml-3">
+                    <button class="btn btn-primary" type="submit">Login</button>
+                </div>
+            </form>
+            <div>
+                <p>
+                    <small class="col-sm-12 ml-3">Forgot Password?
+                        <a href="{% url 'password_reset' %}">Reset Now</a> 
+                    </small>
+                <br>
+                    <small class="col-sm-12 ml-3">Don't have an account?
+                        <a href="{% url 'register' %}">Register Now</a>                  
+                    </small>
+                    <small class="col-sm-12 ml-3">Resend activation link to admin?
+                        <a href="{% url 'resend_activation'%}">Resend Link</a>                  
+                    </small>
+                </p>
+            </div>
+    </div>
+{% endblock content %}
